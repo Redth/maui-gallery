@@ -1,16 +1,19 @@
 <ContentPage x:Class="MauiGallery.Features.Search.SearchPage"
              x:DataType="SearchViewModel"
              Title="Search"
+             HideSoftInputOnTapped="True"
              Style="{StaticResource PageChrome}">
     <Grid RowDefinitions="Auto,*">
         <SearchBar Text="{Binding Query}"
                    Placeholder="Search controls and APIs"
                    Margin="8,8,8,0"
                    BackgroundColor="Transparent"
+                   SearchButtonPressed="OnSearchButtonPressed"
                    AutomationId="search-box"
                    SemanticProperties.Description="Search the gallery" />
         <CollectionView Grid.Row="1"
                         ItemsSource="{Results}"
+                        KeyboardDismissal.OnScroll="True"
                         AutomationId="search-results">
             <CollectionView.Header>
                 <Label Text="{ResultsTitle}" Style="{StaticResource TextOverline}" Padding="16,16,16,4" />
