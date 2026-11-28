@@ -1,0 +1,32 @@
+name: Linux
+
+# Builds the Linux version of the gallery (src/MauiGallery.Linux, on the GTK4 backend from dotnet/maui-labs). Build
+# only: running it needs a display, GTK 4 and WebKitGTK, which the build itself doesn't.
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - run: dotnet build src/MauiGallery.Linux --configuration Release
