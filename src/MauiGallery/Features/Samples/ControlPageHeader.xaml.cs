@@ -28,7 +28,9 @@ public partial class ControlPageHeader : ContentView
         DeviceInfo.Platform == DevicePlatform.Android ? "Android"
         : DeviceInfo.Platform == DevicePlatform.MacCatalyst ? "macOS"
         : DeviceInfo.Platform == DevicePlatform.WinUI ? "Windows"
-        : "iOS";
+        : DeviceInfo.Platform == DevicePlatform.iOS ? "iOS"
+        // Other heads (the browser, native macOS) aren't in the mappings, which list the four .NET MAUI platforms.
+        : string.Empty;
 
     private void UpdateMappings()
     {

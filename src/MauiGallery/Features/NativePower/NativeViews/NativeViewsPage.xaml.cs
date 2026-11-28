@@ -89,6 +89,17 @@ public sealed partial class NativeViewsPage : SamplePage
             return button;
         };
         PlatformOnlySample.Release = view => view.OnNotify -= OnColorButtonNotify;
+#elif MACOS
+        PlatformOnlyCaption.Text = "Highlight color";
+        PlatformOnlySample.WidthRequest = 44;
+        PlatformOnlySample.HeightRequest = 28;
+        PlatformOnlySample.Create = _ =>
+        {
+            var well = new AppKit.NSColorWell { Color = AppKit.NSColor.SystemPink, SupportsAlpha = false };
+            well.Activated += OnColorWellChanged;
+            return well;
+        };
+        PlatformOnlySample.Release = view => ((AppKit.NSColorWell)view).Activated -= OnColorWellChanged;
 #endif
     }
 
@@ -116,6 +127,14 @@ public sealed partial class NativeViewsPage : SamplePage
         {
             var rgba = button.GetRgba();
             PlatformOnlyExample.Output = $"ColorDialogButton.Rgba: {new Color(rgba.Red, rgba.Green, rgba.Blue).ToArgbHex()}";
+        }
+    }
+#elif MACOS
+    private void OnColorWellChanged(object? sender, EventArgs e)
+    {
+        if (sender is AppKit.NSColorWell { Color: { } color })
+        {
+            PlatformOnlyExample.Output = $"NSColorWell.Color: {Microsoft.Maui.Graphics.Platform.NSColorExtensions.AsColor(color).ToArgbHex()}";
         }
     }
 #endif

@@ -92,7 +92,7 @@
                 <BorderlessEntry x:Name="SearchEntry"
                                  Grid.Column="1"
                                  Placeholder="Search the gallery"
-                                 SemanticProperties.Hint="{OnPlatform MacCatalyst='Shortcut: Command K', iOS='Shortcut: Command K', WinUI='Shortcut: Control K', Default=''}"
+                                 SemanticProperties.Hint="{OnPlatform MacCatalyst='Shortcut: Command K', macOS='Shortcut: Command K', iOS='Shortcut: Command K', WinUI='Shortcut: Control K', Default=''}"
                                  Text="{Binding Query}"
                                  ReturnCommand="{Binding OpenFirstResultCommand}"
                                  FontFamily="{StaticResource FontRegular}"
@@ -112,7 +112,7 @@
                         BackgroundColor="{DynamicResource ColorSurfaceAlt}"
                         VerticalOptions="Center"
                         InputTransparent="True"
-                        IsVisible="{OnPlatform MacCatalyst=True, iOS=True, WinUI=True, Default=False}"
+                        IsVisible="{OnPlatform MacCatalyst=True, macOS=True, iOS=True, WinUI=True, Default=False}"
                         AutomationId="sidebar-search-shortcut"
                         AutomationProperties.IsInAccessibleTree="False">
                     <Border.Triggers>
@@ -120,7 +120,7 @@
                             <Setter Property="IsVisible" Value="False" />
                         </DataTrigger>
                     </Border.Triggers>
-                    <Label Text="{OnPlatform MacCatalyst='⌘K', iOS='⌘K', Default='Ctrl+K'}"
+                    <Label Text="{OnPlatform MacCatalyst='⌘K', macOS='⌘K', iOS='⌘K', Default='Ctrl+K'}"
                            FontSize="12"
                            TextColor="{DynamicResource ColorTextSecondary}" />
                 </Border>

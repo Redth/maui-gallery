@@ -1,0 +1,38 @@
+name: macOS (AppKit)
+
+# Builds the native macOS version of the gallery (src/MauiGallery.MacOS, on the .NET MAUI macOS backend from
+# dotnet/maui-labs). Build only: it isn't packaged or published yet.
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  XCODE_VERSION: '27.2'
+
+jobs:
+  build:
+    name: Build
+    # .NET 11 for macOS requires Xcode 27.2, available on the xcode-27 image.
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - name: Select Xcode
+        run: sudo xcode-select --switch /Applications/Xcode_${{ env.XCODE_VERSION }}.app
+      # The backend comes from NuGet; the macos workload provides the AppKit bindings and app bundling.
+      - run: dotnet workload install macos
+      - run: dotnet build src/MauiGallery.MacOS -f net11.0-macos --configuration Release

@@ -15,7 +15,7 @@
                             CSharpSource="PlatformCodeRuntime.cs.txt">
                 <VerticalStackLayout Spacing="12" WidthRequest="{OnIdiom Phone=260, Default=340}">
                     <Label x:Name="RuntimeGreeting"
-                           Text="{OnPlatform iOS='Hello from iOS', Android='Hello from Android', MacCatalyst='Hello from the Mac', WinUI='Hello from Windows'}"
+                           Text="{OnPlatform iOS='Hello from iOS', Android='Hello from Android', MacCatalyst='Hello from the Mac', macOS='Hello from the Mac (AppKit)', WinUI='Hello from Windows'}"
                            FontSize="{OnIdiom Phone=18, Default=22}"
                            FontAttributes="Bold"
                            AutomationId="sample-platform-runtime-greeting" />
