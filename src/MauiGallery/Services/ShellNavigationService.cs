@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 namespace MauiGallery.Services;
 
 /// <summary>Shell navigation that targets the window the user is working in.</summary>
-public sealed partial class ShellNavigationService(ActiveWindowTracker windows, ILogger<ShellNavigationService> logger) : INavigationService
+public sealed partial class ShellNavigationService(ActiveWindowTracker windows, IPlatformNotes notes, ILogger<ShellNavigationService> logger) : INavigationService
 {
     /// <summary>
     /// With the sidebar, items always open in the Controls section so the sidebar selection and back stack stay
@@ -35,6 +35,12 @@ public sealed partial class ShellNavigationService(ActiveWindowTracker windows, 
         {
             // A page that fails to load must not take the app down. Log it so DevFlow and the route crawler see it.
             LogNavigationFailed(logger, ex, route);
+
+            // When the platform is known not to support the page, say why instead of doing nothing.
+            if (notes.Find(route[(route.LastIndexOf('/') + 1)..]) is { } note)
+            {
+                await shell.DisplayAlertAsync(note.Title, note.Message, "OK");
+            }
         }
     }
 

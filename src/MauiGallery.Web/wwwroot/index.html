@@ -10,11 +10,11 @@
     <link rel="icon" href="favicon.svg" />
     <style>
         /* The gallery palette (DesignSystem/Tokens) for the chrome the web backend draws itself:
-           navigation bar, flyout, dialogs and native inputs. html:root outranks the backend's :root rules. */
+           navigation bar, flyout, menus, dialogs and native inputs. html:root outranks the backend's :root rules.
+           The font stays the platform's: samples render with platform defaults, and the chrome sets Inter itself. */
         html:root {
             --maui-bg: #F6F5FA; --maui-fg: #17151E; --maui-surface: #FFFFFF; --maui-accent: #512BD4; --maui-accent-fg: #FFFFFF;
             --maui-flyout-bg: #F6F5FA; --maui-navbar-bg: #F6F5FA;
-            --maui-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
         }
         @media (prefers-color-scheme: dark) {
             html:root:not([data-maui-theme="light"]) {

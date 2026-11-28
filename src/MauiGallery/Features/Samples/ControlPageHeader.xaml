@@ -53,6 +53,26 @@
                Style="{StaticResource TextBodySecondary}"
                FontSize="16" />
 
+        <!-- What differs on the platform the app runs on (IPlatformNotes); hidden when nothing does. -->
+        <Border IsVisible="{HasPlatformNote}"
+                Padding="16,12"
+                StrokeThickness="1"
+                StrokeShape="{StaticResource ShapeCard}"
+                Stroke="{DynamicResource ColorWarning}"
+                BackgroundColor="{DynamicResource ColorWarningSubtle}"
+                AutomationId="page-platform-note">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                <Label Style="{StaticResource TextIcon}"
+                       Text="{x:Static FluentIconsRegular.Warning24}"
+                       TextColor="{DynamicResource ColorWarning}"
+                       VerticalOptions="Start" />
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label Text="{Binding PlatformNote.Title}" Style="{StaticResource TextBodyStrong}" />
+                    <Label Text="{Binding PlatformNote.Message}" Style="{StaticResource TextBodySecondary}" />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
         <!-- Wide: every platform. Narrow: this platform's native type, with the others behind a disclosure. -->
         <VerticalStackLayout IsVisible="{HasNativeMappings}">
             <FlexLayout x:Name="AllMappings"

@@ -74,6 +74,7 @@ public static class MauiProgram
         .AddSingleton<INavigationService, ShellNavigationService>()
         .AddSingleton<IWindowService, WindowService>()
         .AddSingleton<IDialogService, DialogService>()
+        .AddSingleton<IPlatformNotes, WebPlatformNotes>()
         .AddSingleton<GalleryWindowFactory>()
         .AddSingleton<DeepLinkRouter>()
         .AddSingleton<SamplePageServices>()
