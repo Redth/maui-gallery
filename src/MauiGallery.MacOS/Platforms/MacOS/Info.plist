@@ -4,6 +4,9 @@
 <dict>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.developer-tools</string>
+	<!-- macOS reads NSLocationUsageDescription; macOS 11 and later also read the when-in-use key. -->
+	<key>NSLocationUsageDescription</key>
+	<string>The Geolocation and Geocoding samples show your location on screen. It stays on your device: the gallery doesn't store it, and only sends it to the system's address lookup when you ask for your address.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>The Geolocation and Geocoding samples show your location on screen. It stays on your device: the gallery doesn't store it, and only sends it to the system's address lookup when you ask for your address.</string>
 	<key>NSCameraUsageDescription</key>
