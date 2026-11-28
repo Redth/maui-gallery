@@ -3,7 +3,12 @@
              Title="Search"
              HideSoftInputOnTapped="True"
              Style="{StaticResource PageChrome}">
-    <Grid RowDefinitions="Auto,*">
+    <!--
+        Layouts keep out of the safe area by default (SafeAreaEdges Container), which on iOS includes the floating tab
+        bar, so the results stopped above it. Leave the bottom edge open so the list scrolls behind the tab bar, like
+        the ScrollView on every other page.
+    -->
+    <Grid RowDefinitions="Auto,*" SafeAreaEdges="Container,Container,Container,None">
         <SearchBar Text="{Binding Query}"
                    Placeholder="Search controls and APIs"
                    Margin="8,8,8,0"
