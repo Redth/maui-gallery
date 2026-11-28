@@ -54,13 +54,12 @@ public sealed class BorderlessEntry : Entry
                     () => loadedTextBox.IsTabStop = true);
             }
 #elif WEB
-            // The <input>'s own border, background and focus ring; the surrounding frame draws the chrome.
+            // The <input>'s own border and background; the surrounding frame draws the chrome. The backend's focus ring
+            // stays, so keyboard focus is still visible.
             if (handler.PlatformView is Microsoft.Maui.Platform.Web.WebElement input)
             {
                 input.SetStyle("border", "none");
                 input.SetStyle("background", "transparent");
-                input.SetStyle("box-shadow", "none");
-                input.SetStyle("outline", "none");
                 input.SetStyle("padding-inline", "0");
             }
 #endif

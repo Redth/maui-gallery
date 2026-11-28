@@ -28,7 +28,6 @@ public sealed class PlainEntry : Entry
             {
                 input.SetStyle("border", "none");
                 input.SetStyle("background", "transparent");
-                input.SetStyle("box-shadow", "none");
             }
 #endif
         });

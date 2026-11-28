@@ -59,12 +59,9 @@ public static class MauiProgram
         return app;
     }
 
+    // UseWebEssentials registers the browser's Preferences, Browser, Clipboard, AppInfo and DeviceInfo, and .NET MAUI
+    // connects their static facades when the app is built, so only the messenger is registered here.
     private static IServiceCollection AddPlatformServices(this IServiceCollection services) => services
-        .AddSingleton(Preferences.Default)
-        .AddSingleton(Browser.Default)
-        .AddSingleton(Clipboard.Default)
-        .AddSingleton(AppInfo.Current)
-        .AddSingleton(DeviceInfo.Current)
         .AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
 
     private static IServiceCollection AddAppServices(this IServiceCollection services, GalleryCatalog catalog) => services

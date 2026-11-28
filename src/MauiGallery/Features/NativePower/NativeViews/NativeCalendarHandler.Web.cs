@@ -46,10 +46,19 @@ public sealed partial class NativeCalendarHandler : WebElementHandler<NativeCale
 
     private void OnValueChanged(string value)
     {
+        if (VirtualView is not { } calendar)
+        {
+            return;
+        }
+
         if (DateTime.TryParseExact(value, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))
         {
-            VirtualView?.SelectedDate = date;
+            calendar.SelectedDate = date;
         }
+
+        // A cleared field, or a date outside the range that SelectedDate coerced back, leaves SelectedDate unchanged
+        // and runs no mapping: show the selection again so the input and the calendar agree.
+        PlatformView.SetProperty("value", Format(calendar.SelectedDate));
     }
 
     private static string Format(DateTime date) => date.ToString(DateFormat, CultureInfo.InvariantCulture);
