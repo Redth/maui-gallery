@@ -81,8 +81,8 @@ internal sealed class LinuxPlatformNotes : IPlatformNotes
             $"{Backend} has no HybridWebView handler, so this page explains the control instead of showing it."),
         ["permissions"] = new(
             "Permission checks don't work on Linux",
-            $"{Backend} doesn't implement Permissions.CheckStatusAsync or RequestAsync, so every permission on this page "
-            + "reads as Unknown. Desktop Linux apps don't ask for runtime permissions this way."),
+            $"{Backend} doesn't implement Permissions.CheckStatusAsync or RequestAsync. They throw, and the backend ends "
+            + "the app on an unhandled exception, so opening this page closes the gallery on Linux for now."),
         ["preferences-and-secure-storage"] = new(
             "SecureStorage needs a keyring on Linux",
             "SecureStorage stores secrets through libsecret's secret-tool in a Secret Service keyring such as GNOME Keyring "
