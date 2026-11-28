@@ -336,6 +336,10 @@ of the App Asset Library but still serves.
    gh secret set GOOGLE_PLAY_SERVICE_ACCOUNT_JSON --env google-play < ~/Downloads/my-project-0123456789ab.json
    ```
 
+   Done for this repository (November 2026): service account `play-upload@maui-gallery.iam.gserviceaccount.com`
+   in the `maui-gallery` Cloud project, with **Release apps to testing tracks** for this app only. It can't release
+   to production: promote a tested release in the Play Console, or grant that permission and pick `production`.
+
 If your Cloud organization blocks service account keys, use
 [workload identity federation](https://github.com/google-github-actions/auth#workload-identity-federation-through-a-service-account)
 instead: allow this repository to impersonate the service account, set the `GOOGLE_PLAY_WORKLOAD_IDENTITY_PROVIDER`
