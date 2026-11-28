@@ -53,6 +53,16 @@ public sealed class BorderlessEntry : Entry
                     Microsoft.UI.Dispatching.DispatcherQueuePriority.Low,
                     () => loadedTextBox.IsTabStop = true);
             }
+#elif WEB
+            // The <input>'s own border, background and focus ring; the surrounding frame draws the chrome.
+            if (handler.PlatformView is Microsoft.Maui.Platform.Web.WebElement input)
+            {
+                input.SetStyle("border", "none");
+                input.SetStyle("background", "transparent");
+                input.SetStyle("box-shadow", "none");
+                input.SetStyle("outline", "none");
+                input.SetStyle("padding-inline", "0");
+            }
 #endif
         });
     }

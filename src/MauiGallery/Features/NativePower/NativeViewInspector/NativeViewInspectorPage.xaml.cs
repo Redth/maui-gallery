@@ -69,14 +69,29 @@ public sealed partial class NativeViewInspectorPage : SamplePage
         }
 
         HandlerName.Text = handler.GetType().Name;
-        PlatformChain.Text = string.Join(Environment.NewLine, TypeChain(platformView.GetType()));
+        PlatformChain.Text = string.Join(Environment.NewLine, TypeChain(platformView));
         ContainerName.Text = handler.ContainerView?.GetType().Name ?? "None";
         InspectorExample.Output = $"Added to the native layout: {(handler.ContainerView ?? platformView).GetType().Name}";
     }
 
     /// <summary>The type and its base types, up to the platform's root view type.</summary>
-    private static IEnumerable<string> TypeChain(Type type)
+    private static IEnumerable<string> TypeChain(object platformView)
     {
+#if WEB
+        // On the web, .NET MAUI's WebElement wraps an HTML element: show the element's DOM interfaces.
+        if (platformView is Microsoft.Maui.Platform.Web.WebElement element)
+        {
+            yield return $"{nameof(Microsoft.Maui.Platform.Web.WebElement)} (.NET MAUI), wrapping {DomInfo.Tag(element)}";
+            foreach (var name in DomInfo.InterfaceChain(element))
+            {
+                yield return $"↳ {name} (DOM)";
+            }
+
+            yield break;
+        }
+#endif
+
+        var type = platformView.GetType();
         var prefix = string.Empty;
         for (Type? current = type; current is not null; current = current.BaseType)
         {

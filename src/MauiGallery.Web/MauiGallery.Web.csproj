@@ -1,0 +1,97 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!--
+    The gallery in the browser, on WebAssembly, through the Platform.Maui.Web backend
+    (https://github.com/shinyorg/mauiplatforms). Every control is a real DOM element laid out by .NET MAUI.
+
+    This project owns no pages: it links the app's XAML and C# from ../MauiGallery, leaving the Platforms folder,
+    MauiProgram.cs and the BlazorWebView sample behind, and adds its own startup (Program.cs, MauiProgram.cs) and
+    the Platforms/Web partial class implementations.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>MauiGallery</RootNamespace>
+    <AssemblyName>MauiGallery</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationTitle>.NET MAUI Gallery</ApplicationTitle>
+    <ApplicationId>com.jfversluis.mauigallery</ApplicationId>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <IsPackable>false</IsPackable>
+    <!-- Keep full exception messages in trimmed builds. -->
+    <UseSystemResourceKeys>false</UseSystemResourceKeys>
+
+    <MauiXamlInflator>SourceGen</MauiXamlInflator>
+    <MauiStrictXamlCompilation>true</MauiStrictXamlCompilation>
+    <!-- Resources come from the app project, below. -->
+    <EnableDefaultMauiResourceItems>false</EnableDefaultMauiResourceItems>
+    <!-- The app's .css files are web content (HybridWebView), not .NET MAUI style sheets. -->
+    <EnableDefaultCssItems>false</EnableDefaultCssItems>
+
+    <!--
+      Warnings the shared code raises only in this head:
+      - CA1416: IconFont.Maui.FluentIcons (below) is built for the native platforms and marked as such, so every glyph
+        constant reads as platform-specific. Drop this once the package has a net10.0 build.
+      - IL2026: with no target platform at compile time, the XAML source generator emits the runtime
+        OnPlatformExtension and OnIdiomExtension instead of resolving them; the Release publish is tested with them.
+      - IDE0005: usings that only the native #if branches need.
+    -->
+    <NoWarn>$(NoWarn);CA1416;IL2026;IDE0005</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <!-- AOT-compile to WebAssembly on publish (wasm-tools workload). Code AOT can't handle falls back to the interpreter. -->
+    <RunAOTCompilation>true</RunAOTCompilation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\MauiGallery\**\*.cs"
+             Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\MauiProgram.cs;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\BlazorWebView\**;..\MauiGallery\Features\Media\MediaSamples.cs"
+             Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <MauiXaml Include="..\MauiGallery\**\*.xaml"
+              Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\BlazorWebView\**"
+              Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\MauiGallery\Features\**\*.xaml.txt;..\MauiGallery\Features\**\*.cs.txt"
+                      LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="..\MauiGallery\Features\Media\Image\Assets\night_sky.png"
+                      LogicalName="MauiGallery.Images.night_sky.png" />
+
+    <MauiIcon Include="..\MauiGallery\Resources\AppIcon\appicon.svg" />
+    <MauiImage Include="..\MauiGallery\Resources\Images\*" />
+    <MauiFont Include="..\MauiGallery\Resources\Fonts\*" />
+    <MauiAsset Include="..\MauiGallery\Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" />
+    <PackageReference Include="Microsoft.Maui.Controls.Maps" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Platform.Maui.Web" />
+    <PackageReference Include="Platform.Maui.Web.Essentials" />
+    <PackageReference Include="Platform.Maui.Web.Maps" />
+  </ItemGroup>
+
+  <!--
+    IconFont.Maui.FluentIcons ships its assembly for the native target frameworks only, but the assembly is plain .NET
+    MAUI code (glyph constants and UseFluentIcons). Download the package without restoring it, reference one of its
+    builds, and register its fonts the way its build targets do on the other platforms.
+  -->
+  <PropertyGroup>
+    <FluentIconsVersion>1.1.1</FluentIconsVersion>
+    <FluentIconsRoot>$(NuGetPackageRoot)iconfont.maui.fluenticons/$(FluentIconsVersion)/</FluentIconsRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageDownload Include="IconFont.Maui.FluentIcons" Version="[$(FluentIconsVersion)]" />
+    <Reference Include="IconFont.Maui.FluentIcons" HintPath="$(FluentIconsRoot)lib/net10.0-android36.0/IconFont.Maui.FluentIcons.dll" />
+    <MauiFont Include="$(FluentIconsRoot)buildTransitive/Fonts/FluentSystemIcons-Regular.ttf" Alias="FluentIcons" />
+    <MauiFont Include="$(FluentIconsRoot)buildTransitive/Fonts/FluentSystemIcons-Filled.ttf" Alias="FluentIconsFilled" />
+    <MauiFont Include="$(FluentIconsRoot)buildTransitive/Fonts/FluentSystemIcons-Light.ttf" Alias="FluentIconsLight" />
+    <MauiFont Include="$(FluentIconsRoot)buildTransitive/Fonts/FluentSystemIcons-Resizable.ttf" Alias="FluentIconsResizable" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MauiGallery.Core\MauiGallery.Core.csproj" />
+  </ItemGroup>
+
+</Project>

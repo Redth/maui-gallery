@@ -14,6 +14,17 @@
     <PackageVersion Include="IconFont.Maui.FluentIcons" Version="1.1.1" />
   </ItemGroup>
 
+  <PropertyGroup>
+    <MauiWebVersion Condition="'$(MauiWebVersion)' == ''">0.7.0-beta3</MauiWebVersion>
+  </PropertyGroup>
+
+  <ItemGroup Label="Web">
+    <!-- The browser (WebAssembly) head, src/MauiGallery.Web: https://github.com/shinyorg/mauiplatforms -->
+    <PackageVersion Include="Platform.Maui.Web" Version="$(MauiWebVersion)" />
+    <PackageVersion Include="Platform.Maui.Web.Essentials" Version="$(MauiWebVersion)" />
+    <PackageVersion Include="Platform.Maui.Web.Maps" Version="$(MauiWebVersion)" />
+  </ItemGroup>
+
   <ItemGroup Label="Debug-only tooling">
     <PackageVersion Include="Microsoft.Maui.DevFlow.Agent" Version="0.1.0-preview.9.26258.5" />
     <PackageVersion Include="Microsoft.Maui.DevFlow.Blazor" Version="0.1.0-preview.9.26258.5" />

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <!-- Relative URLs resolve against this; the Web workflow sets it to the GitHub Pages path. -->
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>.NET MAUI Gallery</title>
+    <meta name="description" content="Explore every .NET MAUI control, API and pattern, with live samples and source, running in your browser on WebAssembly." />
+    <link rel="icon" href="favicon.svg" />
+    <style>
+        /* The gallery palette (DesignSystem/Tokens) for the chrome the web backend draws itself:
+           navigation bar, flyout, dialogs and native inputs. html:root outranks the backend's :root rules. */
+        html:root {
+            --maui-bg: #F6F5FA; --maui-fg: #17151E; --maui-surface: #FFFFFF; --maui-accent: #512BD4; --maui-accent-fg: #FFFFFF;
+            --maui-flyout-bg: #F6F5FA; --maui-navbar-bg: #F6F5FA;
+            --maui-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+        @media (prefers-color-scheme: dark) {
+            html:root:not([data-maui-theme="light"]) {
+                --maui-bg: #0E0C13; --maui-fg: #F4F2FA; --maui-surface: #17151E; --maui-accent: #9B87F5; --maui-accent-fg: #0E0C13;
+                --maui-flyout-bg: #0E0C13; --maui-navbar-bg: #0E0C13;
+            }
+        }
+        html:root[data-maui-theme="dark"] {
+            --maui-bg: #0E0C13; --maui-fg: #F4F2FA; --maui-surface: #17151E; --maui-accent: #9B87F5; --maui-accent-fg: #0E0C13;
+            --maui-flyout-bg: #0E0C13; --maui-navbar-bg: #0E0C13;
+        }
+        html, body { background: var(--maui-bg); }
+        #maui-loading {
+            position: fixed; inset: 0; display: grid; place-items: center;
+            font: 15px system-ui, sans-serif; color: #6B6780;
+        }
+    </style>
+    <script type="module" src="./main.js"></script>
+</head>
+<body>
+    <div id="maui-loading">Loading the .NET MAUI Gallery…</div>
+</body>
+</html>

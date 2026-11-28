@@ -26,7 +26,9 @@ public static class PlatformApisCoreSamples
         services.TryAddSingleton(Sms.Default);
         services.TryAddSingleton(Preferences.Default);
         services.TryAddSingleton(SecureStorage.Default);
-        services.TryAddSingleton(VersionTracking.Default);
+        // Resolved after the app is built: VersionTracking.Default reads AppInfo when it's created, and backends that
+        // provide Essentials through DI (the web, GTK, AppKit) only connect the facades when the app is built.
+        services.TryAddSingleton(_ => VersionTracking.Default);
         services.TryAddSingleton(TextToSpeech.Default);
         services.TryAddSingleton(Screenshot.Default);
         services.TryAddSingleton(FilePicker.Default);

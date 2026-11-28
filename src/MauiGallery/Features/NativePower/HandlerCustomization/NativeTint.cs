@@ -48,6 +48,14 @@ public static class NativeTint
             {
                 handler.PlatformView.SelectionHighlightColor = new Microsoft.UI.Xaml.Media.SolidColorBrush(color.ToWindowsColor());
             }
+#elif WEB
+            // The caret, and the focus ring and other accents the browser draws for the <input>.
+            if (handler.PlatformView is Microsoft.Maui.Platform.Web.WebElement input)
+            {
+                var css = color?.ToRgbaHex(includeAlpha: true);
+                input.SetStyle("caret-color", css);
+                input.SetStyle("accent-color", css);
+            }
 #endif
         });
 }

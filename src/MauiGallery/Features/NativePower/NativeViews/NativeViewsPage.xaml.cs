@@ -65,6 +65,20 @@ public sealed partial class NativeViewsPage : SamplePage
             return rating;
         };
         PlatformOnlySample.Release = view => ((Microsoft.UI.Xaml.Controls.RatingControl)view).ValueChanged -= OnRatingValueChanged;
+#elif WEB
+        PlatformOnlyCaption.Text = "Highlight color";
+        PlatformOnlySample.WidthRequest = 44;
+        PlatformOnlySample.HeightRequest = 44;
+        PlatformOnlySample.Create = _ =>
+        {
+            var picker = new Microsoft.Maui.Platform.Web.WebElement("input");
+            picker.SetAttribute("type", "color");
+            picker.SetAttribute("aria-label", "Highlight color");
+            picker.SetProperty("value", "#FF2D55");
+            _colorInputSubscription = picker.OnValue("input", value => PlatformOnlyExample.Output = $"input.value: {value.ToUpperInvariant()}");
+            return picker;
+        };
+        PlatformOnlySample.Release = _ => _colorInputSubscription?.Dispose();
 #endif
     }
 
@@ -82,5 +96,8 @@ public sealed partial class NativeViewsPage : SamplePage
 #elif WINDOWS
     private void OnRatingValueChanged(Microsoft.UI.Xaml.Controls.RatingControl sender, object args) =>
         PlatformOnlyExample.Output = string.Create(CultureInfo.InvariantCulture, $"RatingControl.Value: {sender.Value}");
+#elif WEB
+    // The color input's "input" event subscription, released with the view.
+    private IDisposable? _colorInputSubscription;
 #endif
 }
