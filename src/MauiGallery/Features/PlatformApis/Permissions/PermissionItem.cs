@@ -56,11 +56,5 @@ public sealed partial class PermissionItem(string name, Permissions.BasePermissi
         {
             Message = "Not available on this device";
         }
-        catch (NotImplementedException)
-        {
-            // .NET MAUI's platform-neutral Essentials (NotImplementedInReferenceAssemblyException), on heads whose
-            // backend doesn't provide Permissions.
-            Message = "Not implemented on this platform";
-        }
     }
 }
