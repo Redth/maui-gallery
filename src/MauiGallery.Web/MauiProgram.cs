@@ -12,6 +12,7 @@ using MauiGallery.Features.Search;
 using MauiGallery.Features.Settings;
 using MauiGallery.Services;
 using Microsoft.Maui.Essentials.Web;
+using Microsoft.Maui.Foldable;
 using Microsoft.Maui.Platform.Web.Hosting;
 
 namespace MauiGallery;
@@ -30,6 +31,7 @@ public static class MauiProgram
             .UseMauiAppWeb<App>()
             .UseWebEssentials()
             .UseMauiMapsWeb()
+            .UseFoldable()
             .UseFluentIcons()
             .ConfigureFonts(fonts =>
             {
