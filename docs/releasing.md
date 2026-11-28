@@ -208,7 +208,7 @@ These repository secrets let the build jobs sign. Set them once, and again when 
 | `APPLE_INSTALLER_CERTIFICATE_P12_BASE64` | The **Mac Installer Distribution** certificate (shown as "3rd Party Mac Developer Installer") as `.p12`, base64 encoded. Signs the `.pkg` |
 | `APPLE_INSTALLER_CERTIFICATE_PASSWORD` | Optional: its password, if it differs from `APPLE_CERTIFICATE_PASSWORD` |
 | `APPLE_PROVISIONING_PROFILE_IOS_BASE64` | An **App Store Connect** distribution profile for iOS, App ID `com.jfversluis.mauigallery`, base64 encoded |
-| `APPLE_PROVISIONING_PROFILE_MAC_BASE64` | A **Mac App Store Connect** distribution profile for Mac Catalyst, the same App ID, base64 encoded |
+| `APPLE_PROVISIONING_PROFILE_MAC_BASE64` | A **Mac App Store Connect** distribution profile with the **Mac** configuration (not Mac Catalyst), the same App ID, base64 encoded |
 
 1. In [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources), make sure the App ID
    `com.jfversluis.mauigallery` exists. It's a universal App ID (iOS, macOS and more), so the Mac Catalyst app
@@ -216,7 +216,11 @@ These repository secrets let the build jobs sign. Set them once, and again when 
 2. Create the two certificates in Xcode (Settings > Accounts > Manage Certificates > + > Apple Distribution, then
    Mac Installer Distribution) and export each from Keychain Access as `.p12` with a password.
 3. Create two distribution profiles for the App ID: **App Store Connect** (iOS) and **Mac App Store Connect**
-   (macOS, type Mac Catalyst), and download them.
+   (macOS), and download them. For the Mac profile choose the **Mac** configuration, not Mac Catalyst. The .NET
+   runtime loads its native libraries (`libcoreclr.dylib` and others in `Contents/MonoBundle`) through
+   `@executable_path`, and macOS refuses that for an app signed with a Mac Catalyst profile: the TestFlight or App
+   Store build then quits at launch with "Library not loaded ... security policy does not allow @ path expansion"
+   ([dotnet/macios#14686](https://github.com/dotnet/macios/issues/14686)). App Store Connect accepts either.
 4. Store them:
 
    ```bash
@@ -238,7 +242,7 @@ dotnet publish src/MauiGallery -f net11.0-ios -c Release -p:RuntimeIdentifier=io
   -p:CodesignKey=<SHA-1> -p:CodesignProvision="MAUI Gallery iOS App Store"
 dotnet publish src/MauiGallery -f net11.0-maccatalyst -c Release -p:ApplicationVersion=<build> -p:CreatePackage=true \
   -p:EnableCodeSigning=true -p:EnablePackageSigning=true -p:CodesignKey=<SHA-1> \
-  -p:CodesignProvision="MAUI Gallery Mac Catalyst App Store" \
+  -p:CodesignProvision="MAUI Gallery Mac App Store" \
   -p:PackageSigningKey="3rd Party Mac Developer Installer: Gerald Versluis (AY5KBJ6RN9)"
 ```
 
