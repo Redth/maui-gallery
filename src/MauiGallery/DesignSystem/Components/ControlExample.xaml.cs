@@ -463,26 +463,46 @@ public partial class ControlExample : ContentView
     private void OnRtlClicked(object? sender, EventArgs e)
     {
         var rtl = StageHost.FlowDirection != FlowDirection.RightToLeft;
+        var itemsViews = StageHost.GetVisualTreeDescendants().OfType<ItemsView>().ToList();
+        var carouselPositions = itemsViews.OfType<CarouselView>().Select(c => (Carousel: c, c.Position)).ToList();
 
         // Explicitly LeftToRight, not back to MatchParent: on iOS and Mac Catalyst, .NET MAUI only passes an explicit
         // direction on to child views, so after MatchParent the sample would keep its inherited right-to-left layout.
         StageHost.FlowDirection = rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-        RefreshItemsViewsFlowDirection();
+        RefreshItemsViewsFlowDirection(itemsViews, carouselPositions);
         RtlButton.Text = rtl ? "RTL" : "LTR";
         RtlButton.Style = (Style)Resources[rtl ? "SegmentButtonSelected" : "SegmentButton"];
         SemanticProperties.SetDescription(RtlButton, rtl ? "Layout direction: right to left" : "Layout direction: left to right");
     }
 
     /// <summary>
-    /// Applies the stage's new direction to the lists on it again. On iOS and Mac Catalyst, .NET MAUI 11 updates a
-    /// CollectionView before the view around it, so its items take the previous direction, and recycled items mix
-    /// both after scrolling. Mapping the direction once more, now that the stage has it, mirrors every item.
+    /// Works around three .NET MAUI 11 issues on iOS and Mac Catalyst when the stage changes direction:
+    /// <list type="bullet">
+    /// <item>A CollectionView updates before the view around it, so its items take the previous direction, and
+    /// recycled items mix both after scrolling. Mapping the direction once more, now that the stage has it, mirrors
+    /// every item.</item>
+    /// <item>The list loses its selection on screen (the selected item stays selected, but leaves its Selected visual
+    /// state). Mapping the selection again restores it.</item>
+    /// <item>A CarouselView with Loop moves to another item. Scrolling back to its position undoes that.</item>
+    /// </list>
     /// </summary>
-    private void RefreshItemsViewsFlowDirection()
+    private void RefreshItemsViewsFlowDirection(
+        IEnumerable<ItemsView> itemsViews, IEnumerable<(CarouselView Carousel, int Position)> carouselPositions)
     {
-        foreach (var itemsView in StageHost.GetVisualTreeDescendants().OfType<ItemsView>())
+        foreach (var itemsView in itemsViews)
         {
             itemsView.Handler?.UpdateValue(nameof(IView.FlowDirection));
+            if (itemsView is SelectableItemsView { SelectionMode: not SelectionMode.None } selectable)
+            {
+                selectable.Handler?.UpdateValue(selectable.SelectionMode == SelectionMode.Multiple
+                    ? nameof(SelectableItemsView.SelectedItems)
+                    : nameof(SelectableItemsView.SelectedItem));
+            }
+        }
+
+        foreach (var (carousel, position) in carouselPositions)
+        {
+            Dispatcher.Dispatch(() => carousel.ScrollTo(position, animate: false));
         }
     }
 }
