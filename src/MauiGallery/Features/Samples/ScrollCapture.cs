@@ -51,6 +51,7 @@ internal static class ScrollCapture
     public static void CaptureScrolls(ItemsView view)
     {
 #if ANDROID
+        // Workaround for https://github.com/dotnet/maui/issues/9827. Remove once .NET MAUI keeps scrolling in the list.
         view.HandlerChanged += (_, _) => KeepScrollsInList(view);
         KeepScrollsInList(view);
 #endif
