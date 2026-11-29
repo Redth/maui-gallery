@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using IconFont.Maui.FluentIcons;
 using MauiGallery.Core.Collections;
+using MauiGallery.Core.Navigation;
 using MauiGallery.Features.Catalog;
 using MauiGallery.Services;
 
@@ -75,7 +76,7 @@ public sealed partial class SidebarViewModel : ObservableObject
     public void UpdateSelection(string location)
     {
         var path = location.Split('?')[0].TrimEnd('/');
-        var lastSegment = path[(path.LastIndexOf('/') + 1)..];
+        var lastSegment = ItemRoutes.ToItemId(path[(path.LastIndexOf('/') + 1)..]);
         Select(_allEntries.FirstOrDefault(e => e.ItemId == lastSegment)
             ?? _allEntries.FirstOrDefault(e => e.ItemId is null && path.EndsWith(e.Route.TrimStart('/'), StringComparison.Ordinal)));
     }

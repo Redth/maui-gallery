@@ -1,3 +1,4 @@
+using MauiGallery.Core.Navigation;
 using Microsoft.Extensions.Logging;
 
 namespace MauiGallery.Services;
@@ -9,10 +10,11 @@ public sealed partial class ShellNavigationService(ActiveWindowTracker windows, 
     /// With the sidebar, items always open in the Controls section so the sidebar selection and back stack stay
     /// consistent. With bottom tabs, items push onto the current tab, as people expect on a phone.
     /// </summary>
+    /// <remarks>See <see cref="ItemRoutes.ForPush"/> for the one item a relative route can't open.</remarks>
     public Task GoToItemAsync(string itemId) =>
         windows.ActiveShell is { FlyoutBehavior: not FlyoutBehavior.Disabled }
             ? GoToAsync($"{Features.Catalog.Routes.AllControls}/{itemId}")
-            : GoToAsync(itemId);
+            : GoToAsync(ItemRoutes.ForPush(itemId));
 
     public async Task GoToAsync(string route)
     {
