@@ -14,6 +14,7 @@ on:
       - '!.github/assets/**'
       - '!.github/skills/**'
       - '!.maui/ai-assets.json'
+      - '.github/assets/readme-hero.png'
       - 'src/**/Resources/**'
       - 'src/**/wwwroot/**'
   pull_request:
@@ -25,6 +26,7 @@ on:
       - '!.github/assets/**'
       - '!.github/skills/**'
       - '!.maui/ai-assets.json'
+      - '.github/assets/readme-hero.png'
       - 'src/**/Resources/**'
       - 'src/**/wwwroot/**'
   workflow_dispatch:

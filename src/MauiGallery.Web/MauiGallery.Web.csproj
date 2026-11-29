@@ -81,4 +81,10 @@
     <ProjectReference Include="..\MauiGallery.Core\MauiGallery.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Reuse the README hero for social cards without keeping a second copy of the artwork. -->
+    <Content Include="..\..\.github\assets\readme-hero.png" Link="wwwroot\social-preview.png"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
