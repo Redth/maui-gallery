@@ -513,6 +513,26 @@ jobs:
             -p:AppImageToolSha256="$TOOL_SHA256" \
             -p:AppImageOutputDir="$RUNNER_TEMP/release-assets" \
             -p:AppImageFileName="MauiGallery-$VERSION-$BUILD-$RID.AppImage"
+      - name: Verify the AppImage
+        env:
+          BUILD: ${{ needs.version.outputs.build }}
+          RID: ${{ matrix.rid }}
+          VERSION: ${{ needs.version.outputs.display }}
+        run: |
+          image="$RUNNER_TEMP/release-assets/MauiGallery-$VERSION-$BUILD-$RID.AppImage"
+          mkdir -p "$RUNNER_TEMP/appimage-check"
+          cd "$RUNNER_TEMP/appimage-check"
+          chmod +x "$image"
+          "$image" --appimage-extract > /dev/null
+          if [[ ! -x squashfs-root/AppRun || ! -x squashfs-root/usr/bin/MauiGallery ]]; then
+            echo "::error::The AppImage is missing an executable launcher or app."
+            exit 1
+          fi
+          desktop="squashfs-root/com.jfversluis.mauigallery.desktop"
+          if [[ ! -f "$desktop" ]] || ! grep -Fxq 'Categories=Utility;' "$desktop" || LC_ALL=C grep -q $'\r' "$desktop"; then
+            echo "::error::The AppImage desktop file is missing or invalid."
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: linux-${{ needs.version.outputs.display }}-${{ needs.version.outputs.build }}-${{ matrix.rid }}
@@ -589,13 +609,13 @@ jobs:
             -p:AppBundleDir="$RUNNER_TEMP/MAUI Gallery.app" \
             -o "$RUNNER_TEMP/publish"
 
-      - name: Sign, package and notarize the app
+      - name: Verify and notarize the app
+        timeout-minutes: 20
         env:
           APPLE_NOTARY_KEY_ID: ${{ vars.APPLE_NOTARY_KEY_ID }}
           APPLE_NOTARY_ISSUER_ID: ${{ vars.APPLE_NOTARY_ISSUER_ID }}
           APPLE_NOTARY_PRIVATE_KEY: ${{ secrets.APPLE_NOTARY_PRIVATE_KEY }}
           BUILD: ${{ needs.version.outputs.build }}
-          IDENTITY: ${{ steps.signing.outputs.identity }}
           RID: ${{ matrix.rid }}
           VERSION: ${{ needs.version.outputs.display }}
         run: |
@@ -620,10 +640,19 @@ jobs:
           zip="$RUNNER_TEMP/MauiGallery-$VERSION-$BUILD-$RID.zip"
           ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
           xcrun notarytool submit "$zip" --key "$notary_key" --key-id "$APPLE_NOTARY_KEY_ID" \
-            --issuer "$APPLE_NOTARY_ISSUER_ID" --wait
+            --issuer "$APPLE_NOTARY_ISSUER_ID" --wait --timeout 15m
           xcrun stapler staple "$app"
           xcrun stapler validate "$app"
 
+      - name: Create the disk image
+        timeout-minutes: 5
+        env:
+          BUILD: ${{ needs.version.outputs.build }}
+          RID: ${{ matrix.rid }}
+          VERSION: ${{ needs.version.outputs.display }}
+        run: |
+          umask 077
+          app="$RUNNER_TEMP/MAUI Gallery.app"
           staging="$RUNNER_TEMP/dmg"
           mkdir -p "$staging"
           ditto "$app" "$staging/$(basename "$app")"
@@ -631,11 +660,24 @@ jobs:
           dmg="$RUNNER_TEMP/release-assets/MauiGallery-$VERSION-$BUILD-macos-appkit-$RID.dmg"
           mkdir -p "$(dirname "$dmg")"
           hdiutil create -volname ".NET MAUI Gallery" -srcfolder "$staging" -ov -format UDZO "$dmg"
+
+      - name: Sign and notarize the disk image
+        timeout-minutes: 20
+        env:
+          APPLE_NOTARY_KEY_ID: ${{ vars.APPLE_NOTARY_KEY_ID }}
+          APPLE_NOTARY_ISSUER_ID: ${{ vars.APPLE_NOTARY_ISSUER_ID }}
+          BUILD: ${{ needs.version.outputs.build }}
+          IDENTITY: ${{ steps.signing.outputs.identity }}
+          RID: ${{ matrix.rid }}
+          VERSION: ${{ needs.version.outputs.display }}
+        run: |
+          notary_key="$RUNNER_TEMP/AuthKey_$APPLE_NOTARY_KEY_ID.p8"
+          dmg="$RUNNER_TEMP/release-assets/MauiGallery-$VERSION-$BUILD-macos-appkit-$RID.dmg"
           codesign --force --timestamp --sign "$IDENTITY" "$dmg"
           codesign --verify --verbose=2 "$dmg"
 
           xcrun notarytool submit "$dmg" --key "$notary_key" --key-id "$APPLE_NOTARY_KEY_ID" \
-            --issuer "$APPLE_NOTARY_ISSUER_ID" --wait
+            --issuer "$APPLE_NOTARY_ISSUER_ID" --wait --timeout 15m
           xcrun stapler staple "$dmg"
           xcrun stapler validate "$dmg"
           spctl --assess --type open --context context:primary-signature --verbose=2 "$dmg"

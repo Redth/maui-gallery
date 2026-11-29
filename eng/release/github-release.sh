@@ -50,8 +50,10 @@ Store availability may vary by region and release status.
 
 **Direct downloads**
 
-- Linux GTK4: x64 and arm64 AppImages. Requires GTK 4.14+ and WebKitGTK 6.0.
-- Native macOS AppKit: Apple silicon and Intel DMGs. Requires macOS 14 or later.
+- Linux GTK4: x64 and arm64 AppImages. Requires GTK 4.14+ and WebKitGTK 6.0. Make the file executable with
+  \`chmod +x <file>.AppImage\`, then run it. Without FUSE 2, add \`--appimage-extract-and-run\`.
+- Native macOS AppKit: Apple silicon and Intel DMGs. Requires macOS 14 or later. Open the DMG and drag the app to
+  Applications.
 
 The Linux and macOS AppKit builds are previews. Compare a downloaded file's checksum with \`SHA256SUMS\` using
 \`sha256sum <file>\` on Linux or \`shasum -a 256 <file>\` on macOS. Verify build provenance with
