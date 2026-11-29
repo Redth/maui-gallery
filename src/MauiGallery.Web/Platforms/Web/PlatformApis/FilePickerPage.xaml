@@ -1,0 +1,18 @@
+<SamplePage x:Class="MauiGallery.Features.PlatformApis.FilePickerPage"
+            x:DataType="SamplePageViewModel">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageContent}">
+            <!-- The header shows the browser's note: why the samples can't run here. -->
+            <ControlPageHeader />
+
+            <!-- Gallery chrome, not a sample: the web head's stand-in for the File picker page. -->
+            <Border Style="{StaticResource Card}" Padding="20">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Try it on a device" Style="{StaticResource TextBodyStrong}" />
+                    <Label Style="{StaticResource TextBodySecondary}"
+                           Text="These samples pick files with FilePickerFileType and PickOptions, which .NET MAUI's platform-neutral build can't create yet. Install the gallery on iOS, Android, Mac or Windows to try them." />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</SamplePage>

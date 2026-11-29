@@ -1,0 +1,22 @@
+<SamplePage x:Class="MauiGallery.Features.Media.BlazorWebViewPage"
+            x:DataType="SamplePageViewModel">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageContent}">
+            <ControlPageHeader />
+
+            <!-- Gallery chrome, not a sample: BlazorWebView embeds a web view in a native app, so the browser has none. -->
+            <Border Style="{StaticResource Card}" Padding="20">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Not available in the browser" Style="{StaticResource TextBodyStrong}" />
+                    <Label Style="{StaticResource TextBodySecondary}"
+                           Text="BlazorWebView hosts Razor components inside a native app's web view. This gallery is already running in a browser, on WebAssembly, where the same Razor components run as a Blazor WebAssembly app instead. Install the gallery on iOS, Android, Mac or Windows to try this sample." />
+                    <Button Text="Blazor WebAssembly documentation"
+                            Style="{StaticResource LinkButton}"
+                            HorizontalOptions="Start"
+                            Clicked="OnDocsClicked"
+                            AutomationId="blazor-web-docs" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</SamplePage>

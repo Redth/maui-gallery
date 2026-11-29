@@ -13,4 +13,5 @@ public sealed record SamplePageServices(
     IBrowser Browser,
     IClipboard Clipboard,
     IWindowService Windows,
-    IMessenger Messenger);
+    IMessenger Messenger,
+    IPlatformNotes Notes);

@@ -21,11 +21,17 @@ public sealed partial class SamplePageViewModel : ObservableObject, IRecipient<F
         Category = services.Catalog.CategoryOf(item);
         NativeMappings = [.. item.NativeMappings.Select(NativeMappingDisplay.From)];
         Related = [.. item.RelatedIds.Select(services.Catalog.Find).OfType<GalleryItem>()];
+        PlatformNote = services.Notes.Find(item.Id);
         IsFavorite = services.Favorites.IsFavorite(item.Id);
         services.Messenger.Register(this);
     }
 
     public GalleryItem Item { get; }
+
+    /// <summary>What differs about this page on the platform the app runs on, if anything.</summary>
+    public PlatformNote? PlatformNote { get; }
+
+    public bool HasPlatformNote => PlatformNote is not null;
 
     public GalleryCategory Category { get; }
 

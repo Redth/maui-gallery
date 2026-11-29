@@ -23,6 +23,13 @@ public sealed class PlainEntry : Entry
 #elif WINDOWS
             handler.PlatformView.BorderThickness = new Microsoft.UI.Xaml.Thickness(0);
             handler.PlatformView.Background = null;
+#elif WEB
+            if (handler.PlatformView is Microsoft.Maui.Platform.Web.WebElement input)
+            {
+                input.SetStyle("border", "none");
+                // The backend paints an <input> with var(--maui-bg); its Background mapping clears inline backgrounds.
+                input.SetStyle("--maui-bg", "transparent");
+            }
 #endif
         });
 }

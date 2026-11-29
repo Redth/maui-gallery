@@ -5,6 +5,8 @@ using PlatformView = UIKit.UIView;
 using PlatformView = Android.Views.View;
 #elif WINDOWS
 using PlatformView = Microsoft.UI.Xaml.FrameworkElement;
+#elif WEB
+using PlatformView = Microsoft.Maui.Platform.Web.WebElement;
 #endif
 
 namespace MauiGallery.Features.NativePower;
@@ -22,7 +24,12 @@ public sealed class PlatformViewHost : View
     public Action<PlatformView>? Release { get; set; }
 }
 
+// On the web, handlers derive from WebElementHandler, which measures the DOM element and positions it.
+#if WEB
+public sealed class PlatformViewHostHandler() : Microsoft.Maui.Platform.Web.Handlers.WebElementHandler<PlatformViewHost, PlatformView>(Microsoft.Maui.Platform.Web.Handlers.WebElementHandler.ViewMapper)
+#else
 public sealed class PlatformViewHostHandler() : ViewHandler<PlatformViewHost, PlatformView>(ViewMapper)
+#endif
 {
     protected override PlatformView CreatePlatformView() =>
         VirtualView.Create?.Invoke(MauiContext!)

@@ -18,7 +18,8 @@ macOS, a `SwitchCompat` on Android and a `ToggleSwitch` on Windows, and the gall
 
 > [!NOTE]
 > The .NET MAUI Gallery isn't in the app stores yet. Until then, you can
-> [build and run it from source](#build-and-run-from-source).
+> [build and run it from source](#build-and-run-from-source), or
+> **[try it in your browser](https://jfversluis.github.io/maui-gallery/)**.
 
 ## Features
 
@@ -52,6 +53,13 @@ macOS, a `SwitchCompat` on Android and a `ToggleSwitch` on Windows, and the gall
 | macOS (Mac Catalyst) | macOS 14 Sonoma |
 | Android | 7.0 (API 24) |
 | Windows | Windows 10 version 1809 |
+| Web browsers (preview) | Current Chrome, Edge, Firefox and Safari |
+
+The browser version runs the same pages on WebAssembly through the community
+[Platform.Maui.Web](https://github.com/shinyorg/mauiplatforms) backend, which renders each control as an HTML element
+(a `<Switch />` is an `<input type="checkbox" role="switch">`). BlazorWebView needs a native web view, so its page
+explains that instead, and the Permissions and File picker samples hit APIs .NET MAUI's platform-neutral build
+doesn't implement yet.
 
 ## Build and run from source
 
@@ -86,6 +94,7 @@ Linux, run it with `sudo`.
 | iOS simulator | macOS | `dotnet run --project src/MauiGallery -f net11.0-ios` |
 | Android emulator or device | macOS, Windows or Linux | `dotnet run --project src/MauiGallery -f net11.0-android` |
 | Windows | Windows | `dotnet run --project src/MauiGallery -f net11.0-windows10.0.19041.0` |
+| Web browser | macOS, Windows or Linux | `dotnet run --project src/MauiGallery.Web` |
 
 If more than one simulator, emulator or device is available, `dotnet run` asks which one to use. Add `--list-devices`
 to see them, or `--device <id>` to pick one. Running on a physical iPhone or iPad also needs an Apple developer account
