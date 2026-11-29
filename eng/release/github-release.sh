@@ -39,7 +39,9 @@ notes="**What's new**
 
 $highlights
 
-**Get the gallery**
+**Store and web links**
+
+Store availability may vary by region and release status.
 
 - [App Store (iPhone, iPad and Mac Catalyst)](https://apps.apple.com/app/id6839980440)
 - [Google Play](https://play.google.com/store/apps/details?id=com.jfversluis.mauigallery)

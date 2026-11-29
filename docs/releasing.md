@@ -114,6 +114,9 @@ The GitHub release requires the Linux packages and Developer ID-signed, notarize
 notarization credentials fail the release rather than publishing an unsigned macOS download. Linux binaries are not
 code-signed; GitHub build provenance attestations and `SHA256SUMS` let users verify the release assets.
 
+The Linux publish temporarily enables all MSBuild property functions because the GTK backend's AppImage target uses
+`SecurityElement.Escape`, which MSBuild otherwise rejects. Run release validation only on trusted source.
+
 Third-party actions are pinned to commit SHAs. The scripts the jobs run are in [`eng/release`](../eng/release).
 
 ## Build configuration
@@ -285,9 +288,10 @@ installer certificate.
    gh variable set APPLE_NOTARY_ISSUER_ID --body '69a6de7f-...'
    ```
 
-   The workflow signs the .NET apphost with the JIT entitlement required by non-Native-AOT .NET apps, signs the
-   bundle with Developer ID, submits and staples the app, then creates a signed DMG and submits and staples that too.
-   A tag release fails if these credentials are missing or either notarization doesn't succeed.
+   The Apple SDK signs the app and its native code with Developer ID and the hardened runtime, including the JIT
+   entitlement required by non-Native-AOT .NET apps. The workflow submits and staples the app, then creates a signed
+   DMG and submits and staples that too. A tag release fails if these credentials are missing or either notarization
+   doesn't succeed.
 
 ### Apple: App Store Connect uploads
 

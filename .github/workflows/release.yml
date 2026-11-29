@@ -497,6 +497,8 @@ jobs:
       - name: Publish the AppImage
         env:
           BUILD: ${{ needs.version.outputs.build }}
+          # This backend version uses SecurityElement.Escape, which MSBuild's property-function allowlist excludes.
+          MSBUILDENABLEALLPROPERTYFUNCTIONS: '1'
           RID: ${{ matrix.rid }}
           TOOL_SHA256: ${{ matrix.tool_sha256 }}
           VERSION: ${{ needs.version.outputs.display }}
@@ -506,6 +508,7 @@ jobs:
           dotnet publish src/MauiGallery.Linux -c Release -r "$RID" --self-contained true \
             -p:ApplicationVersion="$BUILD" \
             -p:CreateAppImage=true \
+            -p:IsPublishing=true \
             -p:AppImageToolVersion=1.9.1 \
             -p:AppImageToolSha256="$TOOL_SHA256" \
             -p:AppImageOutputDir="$RUNNER_TEMP/release-assets" \
@@ -550,6 +553,7 @@ jobs:
           CERTIFICATE_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_P12_BASE64 }}
           CERTIFICATE_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD }}
         run: |
+          umask 077
           keychain="$RUNNER_TEMP/signing.keychain-db"
           keychain_password=$(uuidgen)
           security create-keychain -p "$keychain_password" "$keychain"
@@ -572,10 +576,17 @@ jobs:
       - name: Publish the AppKit app
         env:
           BUILD: ${{ needs.version.outputs.build }}
+          IDENTITY: ${{ steps.signing.outputs.identity }}
           RID: ${{ matrix.rid }}
         run: |
           dotnet publish src/MauiGallery.MacOS -f net11.0-macos -c Release -r "$RID" --self-contained true \
             -p:ApplicationVersion="$BUILD" \
+            -p:EnableCodeSigning=true \
+            -p:CodesignKey="$IDENTITY" \
+            -p:CodesignEntitlements="$GITHUB_WORKSPACE/eng/release/macos-appkit.entitlements" \
+            -p:UseHardenedRuntime=true \
+            -p:CreatePackage=false \
+            -p:AppBundleDir="$RUNNER_TEMP/MAUI Gallery.app" \
             -o "$RUNNER_TEMP/publish"
 
       - name: Sign, package and notarize the app
@@ -588,22 +599,15 @@ jobs:
           RID: ${{ matrix.rid }}
           VERSION: ${{ needs.version.outputs.display }}
         run: |
-          apps=()
-          while IFS= read -r -d '' candidate; do
-            apps+=("$candidate")
-          done < <(find "$RUNNER_TEMP/publish" -maxdepth 3 -type d -name '*.app' -print0)
-          if (( ${#apps[@]} != 1 )); then
-            echo "::error::Expected one AppKit .app bundle in the publish output, found ${#apps[@]}."
+          umask 077
+          app="$RUNNER_TEMP/MAUI Gallery.app"
+          if [[ ! -d "$app" ]]; then
+            echo "::error::The AppKit publish did not produce the expected .app bundle."
             exit 1
           fi
-          app="${apps[0]}"
           executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
 
-          # Signing the bundle also signs its apphost, so the final signature must include the JIT entitlement.
-          codesign --force --deep --options runtime --timestamp --sign "$IDENTITY" "$app"
-          codesign --force --options runtime --timestamp \
-            --entitlements "$GITHUB_WORKSPACE/eng/release/macos-appkit.entitlements" \
-            --sign "$IDENTITY" "$app"
+          # The Apple SDK signs the app and nested native code during publish.
           codesign --verify --deep --strict --verbose=2 "$app"
           codesign --display --entitlements :- "$app/Contents/MacOS/$executable" > "$RUNNER_TEMP/app-entitlements.plist"
           if [[ "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.cs.allow-jit' "$RUNNER_TEMP/app-entitlements.plist")" != true ]]; then
@@ -634,6 +638,7 @@ jobs:
             --issuer "$APPLE_NOTARY_ISSUER_ID" --wait
           xcrun stapler staple "$dmg"
           xcrun stapler validate "$dmg"
+          spctl --assess --type open --context context:primary-signature --verbose=2 "$dmg"
       - uses: actions/upload-artifact@v4
         with:
           name: macos-appkit-${{ needs.version.outputs.display }}-${{ needs.version.outputs.build }}-${{ matrix.rid }}
@@ -641,8 +646,11 @@ jobs:
           if-no-files-found: error
 
       - name: Remove the signing keychain
-        if: always() && steps.signing.outcome == 'success'
-        run: security delete-keychain "$RUNNER_TEMP/signing.keychain-db"
+        if: always()
+        run: |
+          if [[ -f "$RUNNER_TEMP/signing.keychain-db" ]]; then
+            security delete-keychain "$RUNNER_TEMP/signing.keychain-db"
+          fi
 
   # Store uploads. Each runs only after a required reviewer approves its environment, and the plan job skips it (with a
   # notice) when the store isn't configured or the package isn't signed. Uploading doesn't release anything: promote
