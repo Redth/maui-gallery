@@ -16,6 +16,11 @@ public sealed partial class CollectionViewPage : SamplePage
         LoadMoreCollection.BindingContext = _orders;
         LoadMoreReset.Command = _orders.ResetCommand;
         _orders.PropertyChanged += OnOrdersPropertyChanged;
+
+        foreach (var list in new[] { LayoutCollection, SelectionCollection, GroupingCollection, EmptyCollection, LoadMoreCollection })
+        {
+            ScrollCapture.CaptureScrolls(list);
+        }
     }
 
     private void OnLayoutChanged(object? sender, EventArgs e)
