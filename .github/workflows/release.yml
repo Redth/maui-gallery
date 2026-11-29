@@ -1,14 +1,14 @@
 name: Release
 
-# Builds store-ready packages: an Android App Bundle, an iOS IPA, a Mac Catalyst installer package and Windows MSIX packages.
-# Each job signs its package when the signing secrets exist and still builds an unsigned one when they don't, so the
-# workflow also runs on forks. See docs/releasing.md for the secrets, the outputs and the store checklists.
+# Builds the store packages plus Linux AppImages and notarized macOS AppKit DMGs for GitHub Releases. Store builds still
+# run without signing secrets so the workflow works on forks; direct-download releases require Linux packages and
+# configured Developer ID signing/notarization. See docs/releasing.md for setup and store checklists.
 #
 # Then it uploads them: App Store Connect (TestFlight, iOS and Mac), Google Play (internal track by default) and the
 # Microsoft Store (a draft submission by default). Each upload job runs in a GitHub environment (app-store,
 # google-play, microsoft-store) whose required reviewers approve it, and is skipped with a notice when its store isn't
-# configured. A v* tag uploads to every configured store and creates a GitHub release; a manual run uploads only to
-# the stores picked in `stores`.
+# configured. A v* tag uploads to every configured store and publishes a GitHub release; a manual run uploads only to
+# the stores picked in `stores`, or validates only the direct downloads.
 
 on:
   push:
@@ -24,6 +24,10 @@ on:
         type: choice
         options: [none, all, app-store, google-play, microsoft-store]
         default: none
+      direct_downloads_only:
+        description: 'Validate Linux AppImages and notarized macOS downloads (no release or store uploads)'
+        type: boolean
+        default: false
       google_play_track:
         description: 'Google Play track'
         type: choice
@@ -69,9 +73,15 @@ jobs:
         shell: bash
         env:
           BUILD_NUMBER: ${{ inputs.build_number }}
+          DIRECT_DOWNLOADS_ONLY: ${{ inputs.direct_downloads_only }}
+          STORES: ${{ inputs.stores }}
         run: |
           display=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props | head -1)
           build="${BUILD_NUMBER:-$GITHUB_RUN_NUMBER}"
+          if [[ "$DIRECT_DOWNLOADS_ONLY" == true && "$STORES" != none ]]; then
+            echo "::error::Direct-download validation cannot be combined with store uploads; set stores to none."
+            exit 1
+          fi
           if ! [[ "$display" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "::error file=Directory.Build.props::Version must be major.minor.patch, found '$display'."
             exit 1
@@ -90,6 +100,7 @@ jobs:
 
   plan:
     name: Release plan
+    if: ${{ inputs.direct_downloads_only != true }}
     runs-on: ubuntu-latest
     outputs:
       app_store_ios: ${{ steps.plan.outputs.app_store_ios }}
@@ -136,6 +147,7 @@ jobs:
 
   android:
     name: Android (AAB)
+    if: ${{ inputs.direct_downloads_only != true }}
     needs: version
     runs-on: ubuntu-latest
     env:
@@ -198,6 +210,7 @@ jobs:
 
   ios:
     name: iOS (IPA)
+    if: ${{ inputs.direct_downloads_only != true }}
     needs: version
     # .NET 11 for iOS requires Xcode 27.2, available on the xcode-27 image.
     runs-on: xcode-27
@@ -280,6 +293,7 @@ jobs:
 
   maccatalyst:
     name: Mac Catalyst (PKG)
+    if: ${{ inputs.direct_downloads_only != true }}
     needs: version
     runs-on: xcode-27
     env:
@@ -376,6 +390,7 @@ jobs:
 
   windows:
     name: Windows (MSIX)
+    if: ${{ inputs.direct_downloads_only != true }}
     needs: version
     runs-on: windows-latest
     env:
@@ -458,6 +473,176 @@ jobs:
           name: windows-${{ needs.version.outputs.display }}-${{ needs.version.outputs.build }}-msixbundle
           path: msixbundle/*.msixbundle
           if-no-files-found: error
+
+  linux-appimage:
+    name: Linux AppImage (${{ matrix.rid }})
+    needs: version
+    if: ${{ (github.event_name == 'push' && github.ref_type == 'tag') || inputs.direct_downloads_only == true }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: linux-x64
+            runner: ubuntu-latest
+            tool_sha256: ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0
+          - rid: linux-arm64
+            runner: ubuntu-24.04-arm
+            tool_sha256: f0837e7448a0c1e4e650a93bb3e85802546e60654ef287576f46c71c126a9158
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - name: Publish the AppImage
+        env:
+          BUILD: ${{ needs.version.outputs.build }}
+          RID: ${{ matrix.rid }}
+          TOOL_SHA256: ${{ matrix.tool_sha256 }}
+          VERSION: ${{ needs.version.outputs.display }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/release-assets"
+          # Pin appimagetool: the backend's default "continuous" release can change without its checksums changing.
+          dotnet publish src/MauiGallery.Linux -c Release -r "$RID" --self-contained true \
+            -p:ApplicationVersion="$BUILD" \
+            -p:CreateAppImage=true \
+            -p:AppImageToolVersion=1.9.1 \
+            -p:AppImageToolSha256="$TOOL_SHA256" \
+            -p:AppImageOutputDir="$RUNNER_TEMP/release-assets" \
+            -p:AppImageFileName="MauiGallery-$VERSION-$BUILD-$RID.AppImage"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-${{ needs.version.outputs.display }}-${{ needs.version.outputs.build }}-${{ matrix.rid }}
+          path: ${{ runner.temp }}/release-assets/*.AppImage
+          if-no-files-found: error
+
+  macos-appkit:
+    name: macOS AppKit (${{ matrix.rid }})
+    needs: version
+    if: ${{ (github.event_name == 'push' && github.ref_type == 'tag') || inputs.direct_downloads_only == true }}
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [osx-arm64, osx-x64]
+    runs-on: xcode-27
+    env:
+      HAS_SIGNING: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_P12_BASE64 != '' && secrets.APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD != '' }}
+      HAS_NOTARIZATION: ${{ vars.APPLE_NOTARY_KEY_ID != '' && vars.APPLE_NOTARY_ISSUER_ID != '' && secrets.APPLE_NOTARY_PRIVATE_KEY != '' }}
+    steps:
+      - name: Check signing and notarization configuration
+        run: |
+          if [[ "$HAS_SIGNING" != true || "$HAS_NOTARIZATION" != true ]]; then
+            echo "::error::The AppKit release requires the Developer ID signing and Apple notarization credentials listed in docs/releasing.md."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - name: Select Xcode
+        run: sudo xcode-select --switch /Applications/Xcode_${{ env.XCODE_VERSION }}.app
+      - run: dotnet workload install maui macos
+
+      - name: Import the Developer ID certificate
+        id: signing
+        env:
+          CERTIFICATE_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_P12_BASE64 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          keychain_password=$(uuidgen)
+          security create-keychain -p "$keychain_password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+          echo "$CERTIFICATE_BASE64" | base64 --decode > "$RUNNER_TEMP/developer-id.p12"
+          security import "$RUNNER_TEMP/developer-id.p12" -P "$CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$keychain"
+          security set-key-partition-list -S apple-tool:,apple: -k "$keychain_password" "$keychain" > /dev/null
+          # Add the keychain to the search list, keeping the existing ones (word splitting is intended).
+          # shellcheck disable=SC2046
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+
+          identity=$(security find-identity -v -p codesigning "$keychain" | grep "Developer ID Application" | grep "($APPLE_TEAM_ID)" | head -1 | sed -E 's/.*"(.*)".*/\1/')
+          if [ -z "$identity" ]; then
+            echo "::error::No Developer ID Application certificate for team $APPLE_TEAM_ID in APPLE_DEVELOPER_ID_CERTIFICATE_P12_BASE64."
+            exit 1
+          fi
+          echo "identity=$identity" >> "$GITHUB_OUTPUT"
+
+      - name: Publish the AppKit app
+        env:
+          BUILD: ${{ needs.version.outputs.build }}
+          RID: ${{ matrix.rid }}
+        run: |
+          dotnet publish src/MauiGallery.MacOS -f net11.0-macos -c Release -r "$RID" --self-contained true \
+            -p:ApplicationVersion="$BUILD" \
+            -o "$RUNNER_TEMP/publish"
+
+      - name: Sign, package and notarize the app
+        env:
+          APPLE_NOTARY_KEY_ID: ${{ vars.APPLE_NOTARY_KEY_ID }}
+          APPLE_NOTARY_ISSUER_ID: ${{ vars.APPLE_NOTARY_ISSUER_ID }}
+          APPLE_NOTARY_PRIVATE_KEY: ${{ secrets.APPLE_NOTARY_PRIVATE_KEY }}
+          BUILD: ${{ needs.version.outputs.build }}
+          IDENTITY: ${{ steps.signing.outputs.identity }}
+          RID: ${{ matrix.rid }}
+          VERSION: ${{ needs.version.outputs.display }}
+        run: |
+          apps=()
+          while IFS= read -r -d '' candidate; do
+            apps+=("$candidate")
+          done < <(find "$RUNNER_TEMP/publish" -maxdepth 3 -type d -name '*.app' -print0)
+          if (( ${#apps[@]} != 1 )); then
+            echo "::error::Expected one AppKit .app bundle in the publish output, found ${#apps[@]}."
+            exit 1
+          fi
+          app="${apps[0]}"
+          executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
+
+          # Signing the bundle also signs its apphost, so the final signature must include the JIT entitlement.
+          codesign --force --deep --options runtime --timestamp --sign "$IDENTITY" "$app"
+          codesign --force --options runtime --timestamp \
+            --entitlements "$GITHUB_WORKSPACE/eng/release/macos-appkit.entitlements" \
+            --sign "$IDENTITY" "$app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          codesign --display --entitlements :- "$app/Contents/MacOS/$executable" > "$RUNNER_TEMP/app-entitlements.plist"
+          if [[ "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.cs.allow-jit' "$RUNNER_TEMP/app-entitlements.plist")" != true ]]; then
+            echo "::error::The signed AppKit apphost is missing its JIT entitlement."
+            exit 1
+          fi
+
+          notary_key="$RUNNER_TEMP/AuthKey_$APPLE_NOTARY_KEY_ID.p8"
+          printf '%s\n' "$APPLE_NOTARY_PRIVATE_KEY" > "$notary_key"
+          zip="$RUNNER_TEMP/MauiGallery-$VERSION-$BUILD-$RID.zip"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
+          xcrun notarytool submit "$zip" --key "$notary_key" --key-id "$APPLE_NOTARY_KEY_ID" \
+            --issuer "$APPLE_NOTARY_ISSUER_ID" --wait
+          xcrun stapler staple "$app"
+          xcrun stapler validate "$app"
+
+          staging="$RUNNER_TEMP/dmg"
+          mkdir -p "$staging"
+          ditto "$app" "$staging/$(basename "$app")"
+          ln -s /Applications "$staging/Applications"
+          dmg="$RUNNER_TEMP/release-assets/MauiGallery-$VERSION-$BUILD-macos-appkit-$RID.dmg"
+          mkdir -p "$(dirname "$dmg")"
+          hdiutil create -volname ".NET MAUI Gallery" -srcfolder "$staging" -ov -format UDZO "$dmg"
+          codesign --force --timestamp --sign "$IDENTITY" "$dmg"
+          codesign --verify --verbose=2 "$dmg"
+
+          xcrun notarytool submit "$dmg" --key "$notary_key" --key-id "$APPLE_NOTARY_KEY_ID" \
+            --issuer "$APPLE_NOTARY_ISSUER_ID" --wait
+          xcrun stapler staple "$dmg"
+          xcrun stapler validate "$dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-appkit-${{ needs.version.outputs.display }}-${{ needs.version.outputs.build }}-${{ matrix.rid }}
+          path: ${{ runner.temp }}/release-assets/*.dmg
+          if-no-files-found: error
+
+      - name: Remove the signing keychain
+        if: always() && steps.signing.outcome == 'success'
+        run: security delete-keychain "$RUNNER_TEMP/signing.keychain-db"
 
   # Store uploads. Each runs only after a required reviewer approves its environment, and the plan job skips it (with a
   # notice) when the store isn't configured or the package isn't signed. Uploading doesn't release anything: promote
@@ -643,24 +828,28 @@ jobs:
 
   github-release:
     name: GitHub release
-    needs: [version, plan, android, ios, maccatalyst, windows-bundle]
+    needs: [version, linux-appimage, macos-appkit]
     # Tag pushes only: a manual run on a tag mustn't replace the release's files.
     if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      attestations: write
+      id-token: write
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v8
         with:
           path: artifacts
+      - name: Attest the direct-download packages
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a
+        with:
+          subject-path: |
+            artifacts/linux-*/**/*.AppImage
+            artifacts/macos-appkit-*/**/*.dmg
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.version.outputs.display }}
           BUILD: ${{ needs.version.outputs.build }}
-          IOS_SIGNED: ${{ needs.plan.outputs.ios_signed }}
-          MAC_SIGNED: ${{ needs.plan.outputs.mac_signed }}
-          ANDROID_SIGNED: ${{ needs.plan.outputs.android_signed }}
-          WINDOWS_IDENTITY: ${{ needs.plan.outputs.windows_identity }}
         run: eng/release/github-release.sh artifacts
