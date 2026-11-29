@@ -2,12 +2,31 @@ name: macOS (AppKit)
 
 # Builds the native macOS version of the gallery (src/MauiGallery.MacOS, on the .NET MAUI macOS backend from
 # dotnet/maui-labs). Build only: it isn't packaged or published yet.
+# Skip documentation and agent-only changes, but always build when app resources change.
 
 on:
   push:
     branches: [main]
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - '!.github/assets/**'
+      - '!.github/skills/**'
+      - '!.maui/ai-assets.json'
+      - 'src/**/Resources/**'
+      - 'src/**/wwwroot/**'
   pull_request:
     branches: [main]
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - '!.github/assets/**'
+      - '!.github/skills/**'
+      - '!.maui/ai-assets.json'
+      - 'src/**/Resources/**'
+      - 'src/**/wwwroot/**'
   workflow_dispatch:
 
 permissions:
