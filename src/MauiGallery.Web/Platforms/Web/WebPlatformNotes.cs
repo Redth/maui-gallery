@@ -15,8 +15,8 @@ internal sealed class WebPlatformNotes : IPlatformNotes
     {
         ["file-picker"] = new(
             "Not available in the browser yet",
-            $"{PlatformNeutral} can't create a FilePickerFileType or PickOptions, so this page can't open here. Browser apps "
-            + "pick files with an accept string instead: FilePicker.Default.PickAsync(\"image/*\") from Platform.Maui.Web.Essentials."),
+            $"{PlatformNeutral} can't create a FilePickerFileType or PickOptions, so these samples can't run here. Browser "
+            + "apps pick files with an accept string instead: FilePicker.Default.PickAsync(\"image/*\") from Platform.Maui.Web.Essentials."),
         ["permissions"] = new(
             "Permission checks don't work in the browser",
             $"{PlatformNeutral} doesn't implement Permissions.CheckStatusAsync or RequestAsync, so every check on this page "

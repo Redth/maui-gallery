@@ -59,7 +59,8 @@ public sealed class BorderlessEntry : Entry
             if (handler.PlatformView is Microsoft.Maui.Platform.Web.WebElement input)
             {
                 input.SetStyle("border", "none");
-                input.SetStyle("background", "transparent");
+                // The backend paints an <input> with var(--maui-bg); its Background mapping clears inline backgrounds.
+                input.SetStyle("--maui-bg", "transparent");
                 input.SetStyle("padding-inline", "0");
             }
 #endif

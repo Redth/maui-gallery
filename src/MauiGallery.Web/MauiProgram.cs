@@ -60,51 +60,9 @@ public static class MauiProgram
     }
 
     // UseWebEssentials registers the browser's Preferences, Browser, Clipboard, AppInfo and DeviceInfo, and .NET MAUI
-    // connects their static facades when the app is built, so only the messenger is registered here.
+    // connects their static facades when the app is built, so only the messenger and the browser's page notes are
+    // registered here; GalleryServices registers the rest.
     private static IServiceCollection AddPlatformServices(this IServiceCollection services) => services
-        .AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
-
-    private static IServiceCollection AddAppServices(this IServiceCollection services, GalleryCatalog catalog) => services
-        .AddSingleton(catalog)
-        .AddSingleton<IThemeService, ThemeService>()
-        .AddSingleton<IFavoritesService, FavoritesService>()
-        .AddSingleton<IRecentsService, RecentsService>()
-        .AddSingleton<ActiveWindowTracker>()
-        .AddSingleton<INavigationService, ShellNavigationService>()
-        .AddSingleton<IWindowService, WindowService>()
-        .AddSingleton<IDialogService, DialogService>()
-        .AddSingleton<IPlatformNotes, WebPlatformNotes>()
-        .AddSingleton<GalleryWindowFactory>()
-        .AddSingleton<DeepLinkRouter>()
-        .AddSingleton<SamplePageServices>()
-        .AddSingleton<ItemActions>();
-
-    private static IServiceCollection AddShell(this IServiceCollection services) => services
-        .AddTransient<AppShell>()
-        .AddTransient<AppShellViewModel>()
-        .AddTransient<SidebarView>()
-        .AddTransient<Func<SidebarView>>(services => services.GetRequiredService<SidebarView>)
-        .AddTransient<SidebarViewModel>()
-        .AddTransient<HomePage>()
-        .AddTransient<HomeViewModel>()
-        .AddTransient<AllControlsPage>()
-        .AddTransient<AllControlsViewModel>()
-        .AddTransient<SearchPage>()
-        .AddTransient<SearchViewModel>()
-        .AddTransient<SettingsPage>()
-        .AddTransient<SettingsViewModel>();
-
-    private static IServiceCollection AddPages(this IServiceCollection services, GalleryCatalog catalog)
-    {
-        services.AddTransient<CategoryPage>().AddTransient<CategoryViewModel>();
-        Routing.RegisterRoute(Routes.Category, typeof(CategoryPage));
-
-        foreach (var item in catalog.Items)
-        {
-            services.AddTransient(item.PageType);
-            Routing.RegisterRoute(item.Id, item.PageType);
-        }
-
-        return services;
-    }
+        .AddSingleton<IMessenger>(WeakReferenceMessenger.Default)
+        .AddSingleton<IPlatformNotes, WebPlatformNotes>();
 }

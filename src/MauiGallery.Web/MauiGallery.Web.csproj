@@ -3,9 +3,9 @@
     The gallery in the browser, on WebAssembly, through the Platform.Maui.Web backend
     (https://github.com/shinyorg/mauiplatforms). Every control is a real DOM element laid out by .NET MAUI.
 
-    This project owns no pages: it links the app's XAML and C# from ../MauiGallery, leaving the Platforms folder,
-    MauiProgram.cs and the BlazorWebView sample behind, and adds its own startup (Program.cs, MauiProgram.cs) and
-    the Platforms/Web partial class implementations.
+    This project links the app's XAML and C# from ../MauiGallery, leaving the Platforms folder and MauiProgram.cs
+    behind, and adds its own startup (Program.cs, MauiProgram.cs) and Platforms/Web code. The BlazorWebView and File
+    picker pages are replaced by ones in Platforms/Web that explain why their samples can't run in a browser.
   -->
 
   <PropertyGroup>
@@ -33,11 +33,16 @@
       Warnings the shared code raises only in this head:
       - CA1416: IconFont.Maui.FluentIcons (below) is built for the native platforms and marked as such, so every glyph
         constant reads as platform-specific. Drop this once the package has a net10.0 build.
-      - IL2026: with no target platform at compile time, the XAML source generator emits the runtime
-        OnPlatformExtension and OnIdiomExtension instead of resolving them; the Release publish is tested with them.
       - IDE0005: usings that only the native #if branches need.
     -->
-    <NoWarn>$(NoWarn);CA1416;IL2026;IDE0005</NoWarn>
+    <NoWarn>$(NoWarn);CA1416;IDE0005</NoWarn>
+    <!--
+      IL2026 stays visible as a warning instead of failing the build: .NET MAUI's XAML source generator only resolves
+      {OnPlatform} and {OnIdiom} at compile time for Android, iOS, macOS and Mac Catalyst, so for this head it emits the
+      runtime markup extensions, which are marked RequiresUnreferencedCode. Any other trimming issue shows up beside
+      them. The Release publish (trimmed, AOT) is tested with them.
+    -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);IL2026</WarningsNotAsErrors>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
@@ -47,10 +52,10 @@
 
   <ItemGroup>
     <Compile Include="..\MauiGallery\**\*.cs"
-             Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\MauiProgram.cs;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\BlazorWebView\**;..\MauiGallery\Features\Media\MediaSamples.cs"
+             Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\MauiProgram.cs;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\BlazorWebView\**;..\MauiGallery\Features\Media\MediaSamples.cs;..\MauiGallery\Features\PlatformApis\FilePicker\FilePickerPage.xaml.cs"
              Link="%(RecursiveDir)%(Filename)%(Extension)" />
     <MauiXaml Include="..\MauiGallery\**\*.xaml"
-              Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\BlazorWebView\**"
+              Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\BlazorWebView\**;..\MauiGallery\Features\PlatformApis\FilePicker\FilePickerPage.xaml"
               Link="%(RecursiveDir)%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\MauiGallery\Features\**\*.xaml.txt;..\MauiGallery\Features\**\*.cs.txt"
                       LogicalName="%(Filename)%(Extension)" WithCulture="false" />
