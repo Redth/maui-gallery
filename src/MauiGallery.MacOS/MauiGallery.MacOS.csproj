@@ -31,7 +31,7 @@
     <ApplicationId>com.jfversluis.mauigallery.macos</ApplicationId>
     <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
     <ApplicationVersion Condition="'$(ApplicationVersion)' == ''">1</ApplicationVersion>
-    <ApplicationManifest>Platforms/MacOS/Info.plist</ApplicationManifest>
+    <AppBundleManifest>Platforms/MacOS/Info.plist</AppBundleManifest>
 
     <MauiStrictXamlCompilation>true</MauiStrictXamlCompilation>
     <!-- Resources come from the app project, below. -->

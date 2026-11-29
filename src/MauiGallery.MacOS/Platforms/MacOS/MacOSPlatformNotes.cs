@@ -4,7 +4,7 @@ namespace MauiGallery;
 
 /// <summary>
 /// What differs on the pages of the native macOS (AppKit) version, and why. The page header shows the note above the
-/// samples, and a page that can't open at all shows it in a dialog instead. Most notes describe what the .NET MAUI
+/// samples. Most notes describe what the .NET MAUI
 /// macOS backend (dotnet/maui-labs) doesn't implement yet; remove them as it does.
 /// </summary>
 internal sealed class MacOSPlatformNotes : IPlatformNotes
