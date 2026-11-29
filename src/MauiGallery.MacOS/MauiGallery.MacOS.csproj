@@ -1,0 +1,94 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <!--
+    The gallery as a native macOS app on AppKit, through the .NET MAUI macOS backend from dotnet/maui-labs
+    (https://github.com/dotnet/maui-labs/tree/main/platforms/MacOS). Every control is an AppKit view (NSButton,
+    NSSwitch, NSPopUpButton...), unlike the Mac Catalyst build of src/MauiGallery, which runs the iPad UIKit controls.
+    The Razor SDK compiles the .razor components of the BlazorWebView sample.
+
+    This project owns no pages: it links the app's XAML and C# from ../MauiGallery, leaving the Platforms folder,
+    MauiProgram.cs and the samples the backend can't run yet (HybridWebView, Map, TwoPaneView: Platforms/MacOS
+    has pages explaining why) behind, and adds its
+    own startup (MauiProgram.cs) and the Platforms/MacOS code.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net11.0-macos</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>MauiGallery</RootNamespace>
+    <AssemblyName>MauiGallery</AssemblyName>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <SupportedOSPlatformVersion>14.0</SupportedOSPlatformVersion>
+    <IsPackable>false</IsPackable>
+
+    <ApplicationTitle>.NET MAUI Gallery</ApplicationTitle>
+    <!-- The bundle's folder is named after ApplicationTitle; a leading dot would hide it in Finder (see MauiGallery.csproj). -->
+    <_AppBundleName>MAUI Gallery</_AppBundleName>
+    <!--
+      Its own bundle identifier: macOS identifies apps by it, so sharing the Mac Catalyst app's would mix up their
+      preferences, Launch Services registration and DevFlow entries.
+    -->
+    <ApplicationId>com.jfversluis.mauigallery.macos</ApplicationId>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion Condition="'$(ApplicationVersion)' == ''">1</ApplicationVersion>
+    <AppBundleManifest>Platforms/MacOS/Info.plist</AppBundleManifest>
+
+    <MauiStrictXamlCompilation>true</MauiStrictXamlCompilation>
+    <!-- Resources come from the app project, below. -->
+    <EnableDefaultMauiResourceItems>false</EnableDefaultMauiResourceItems>
+    <!-- The app's .css files are web content (HybridWebView, BlazorWebView), not .NET MAUI style sheets. -->
+    <EnableDefaultCssItems>false</EnableDefaultCssItems>
+
+    <!-- IDE0005: usings in the app's shared files that only its other platforms' #if branches need. -->
+    <NoWarn>$(NoWarn);IDE0005</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\MauiGallery\**\*.cs"
+             Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\MauiProgram.cs;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\HybridWebView\HybridWebViewPage.xaml.cs;..\MauiGallery\Features\Media\Map\MapPage.xaml.cs;..\MauiGallery\Features\Controls\Layout\TwoPaneView\TwoPaneViewPage.xaml.cs"
+             Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <MauiXaml Include="..\MauiGallery\**\*.xaml"
+              Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\HybridWebView\HybridWebViewPage.xaml;..\MauiGallery\Features\Media\Map\MapPage.xaml;..\MauiGallery\Features\Controls\Layout\TwoPaneView\TwoPaneViewPage.xaml"
+              Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- RazorComponent, not Content: the BlazorWebView targets remove .razor files from Content. -->
+    <RazorComponent Include="..\MauiGallery\**\*.razor"
+                    Exclude="..\MauiGallery\obj\**;..\MauiGallery\bin\**"
+                    Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="..\MauiGallery\wwwroot\**" Link="wwwroot\%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\MauiGallery\Features\**\*.xaml.txt;..\MauiGallery\Features\**\*.cs.txt"
+                      LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="..\MauiGallery\Features\Media\Image\Assets\night_sky.png"
+                      LogicalName="MauiGallery.Images.night_sky.png" />
+
+    <MauiIcon Include="..\MauiGallery\Resources\AppIcon\appicon.svg" ForegroundFile="..\MauiGallery\Resources\AppIcon\appiconfg.svg" Color="#4F46E5" />
+    <MauiImage Include="..\MauiGallery\Resources\Images\*" />
+    <MauiFont Include="..\MauiGallery\Resources\Fonts\*" />
+    <MauiAsset Include="..\MauiGallery\Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" />
+    <PackageReference Include="Microsoft.Maui.Controls.Foldable" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="IconFont.Maui.FluentIcons" />
+    <PackageReference Include="Microsoft.Maui.Platforms.MacOS" />
+    <PackageReference Include="Microsoft.Maui.Platforms.MacOS.Essentials" />
+    <PackageReference Include="Microsoft.Maui.Platforms.MacOS.BlazorWebView" />
+  </ItemGroup>
+
+  <!--
+    DevFlow, in Debug builds only, as in the app. Its AppKit build depends on the macOS backend of the same release, so
+    this head uses the DevFlow version that matches MauiMacOSVersion (Directory.Packages.props).
+  -->
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" />
+    <PackageReference Include="Microsoft.Maui.DevFlow.Agent" VersionOverride="$(MauiMacOSVersion)" />
+    <PackageReference Include="Microsoft.Maui.DevFlow.Blazor" VersionOverride="$(MauiMacOSVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MauiGallery.Core\MauiGallery.Core.csproj" />
+  </ItemGroup>
+
+</Project>

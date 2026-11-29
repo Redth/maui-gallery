@@ -4,7 +4,7 @@
         <VerticalStackLayout Style="{StaticResource PageContent}">
             <ControlPageHeader />
 
-            <Border x:Name="UnsupportedNote" Style="{StaticResource SubtlePanel}" IsVisible="{OnPlatform MacCatalyst=False, WinUI=False, Default=True}">
+            <Border x:Name="UnsupportedNote" Style="{StaticResource SubtlePanel}" IsVisible="{OnPlatform MacCatalyst=False, macOS=False, WinUI=False, Default=True}">
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
                     <Label Style="{StaticResource TextIcon}"
                            Text="{x:Static FluentIconsRegular.Desktop24}"

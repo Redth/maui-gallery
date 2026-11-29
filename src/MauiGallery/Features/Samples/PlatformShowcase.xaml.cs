@@ -56,7 +56,8 @@ public sealed partial class PlatformShowcase : ContentView
             WellHeight = PlaceholderWellHeight,
         })];
         Intro.Text = $"The first example above, captured on each platform: the same {_item.Title} in your code becomes " +
-            $"each platform's own native control. You're on {NativeMappingDisplay.PlatformName(current)}.";
+            "each platform's own native control." +
+            (current == GalleryPlatforms.None ? string.Empty : $" You're on {NativeMappingDisplay.PlatformName(current)}.");
     }
 
     private async void OnLoaded(object? sender, EventArgs e)
@@ -190,5 +191,7 @@ public sealed partial class PlatformShowcase : ContentView
         DeviceInfo.Platform == DevicePlatform.Android ? GalleryPlatforms.Android
         : DeviceInfo.Platform == DevicePlatform.MacCatalyst ? GalleryPlatforms.MacCatalyst
         : DeviceInfo.Platform == DevicePlatform.WinUI ? GalleryPlatforms.Windows
-        : GalleryPlatforms.iOS;
+        : DeviceInfo.Platform == DevicePlatform.iOS ? GalleryPlatforms.iOS
+        // Other heads (the browser, native macOS) have no tile: the shots show the four .NET MAUI platforms.
+        : GalleryPlatforms.None;
 }

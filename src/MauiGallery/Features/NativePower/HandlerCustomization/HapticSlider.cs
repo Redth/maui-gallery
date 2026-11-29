@@ -1,4 +1,10 @@
+#if MACOS
+// The AppKit backend's handlers have mappers of their own: customizations of .NET MAUI's SliderHandler.Mapper don't
+// reach its sliders, so customize the backend's SliderHandler instead.
+using SliderHandler = Microsoft.Maui.Platforms.MacOS.Handlers.SliderHandler;
+#else
 using Microsoft.Maui.Handlers;
+#endif
 
 namespace MauiGallery.Features.NativePower;
 
@@ -44,6 +50,10 @@ public sealed class HapticSlider : Slider
             handler.PlatformView.PerformHapticFeedback(OperatingSystem.IsAndroidVersionAtLeast(27)
                 ? Android.Views.FeedbackConstants.ClockTick
                 : Android.Views.FeedbackConstants.KeyboardTap);
+#elif MACOS
+            // Felt on Force Touch trackpads; other Macs play nothing.
+            AppKit.NSHapticFeedbackManager.DefaultPerformer.PerformFeedback(
+                AppKit.NSHapticFeedbackPattern.Alignment, AppKit.NSHapticFeedbackPerformanceTime.Now);
 #endif
             // Windows has no haptics for sliders, so it only raises the event.
             slider.Ticked?.Invoke(slider, detent);

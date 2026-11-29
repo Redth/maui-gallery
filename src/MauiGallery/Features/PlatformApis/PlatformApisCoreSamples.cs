@@ -26,7 +26,6 @@ public static class PlatformApisCoreSamples
         services.TryAddSingleton(Sms.Default);
         services.TryAddSingleton(Preferences.Default);
         services.TryAddSingleton(SecureStorage.Default);
-        services.TryAddSingleton(VersionTracking.Default);
         services.TryAddSingleton(TextToSpeech.Default);
         services.TryAddSingleton(Screenshot.Default);
         services.TryAddSingleton(FilePicker.Default);
@@ -45,7 +44,10 @@ public static class PlatformApisCoreSamples
             .AddTransient<SmsViewModel>()
             .AddTransient<SettingsStoreViewModel>()
             .AddTransient<SecretsViewModel>()
-            .AddTransient<VersionTrackingViewModel>()
+            // IVersionTracking isn't registered: building the app resolves every registered Essentials service, before
+            // it connects the AppInfo facade to backends that provide Essentials through DI (the web, GTK, AppKit), and
+            // VersionTracking.Default reads AppInfo when it's created. The view model reads it when its page opens.
+            .AddTransient(_ => new VersionTrackingViewModel(VersionTracking.Default))
             .AddTransient<TextToSpeechViewModel>()
             .AddTransient<FilePickerViewModel>();
 

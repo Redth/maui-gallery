@@ -15,6 +15,7 @@ public sealed partial class FilePickerViewModel(IFilePicker filePicker) : Observ
     {
         [DevicePlatform.iOS] = ["public.plain-text"],
         [DevicePlatform.MacCatalyst] = ["public.plain-text"],
+        [DevicePlatform.macOS] = ["public.plain-text"],
         [DevicePlatform.Android] = ["text/plain"],
         [DevicePlatform.WinUI] = [".txt"],
     });

@@ -65,6 +65,41 @@ public sealed partial class NativeViewsPage : SamplePage
             return rating;
         };
         PlatformOnlySample.Release = view => ((Microsoft.UI.Xaml.Controls.RatingControl)view).ValueChanged -= OnRatingValueChanged;
+#elif WEB
+        PlatformOnlyCaption.Text = "Highlight color";
+        PlatformOnlySample.WidthRequest = 44;
+        PlatformOnlySample.HeightRequest = 44;
+        PlatformOnlySample.Create = _ =>
+        {
+            var picker = new Microsoft.Maui.Platform.Web.WebElement("input");
+            picker.SetAttribute("type", "color");
+            picker.SetAttribute("aria-label", "Highlight color");
+            picker.SetProperty("value", "#FF2D55");
+            _colorInputSubscription = picker.OnValue("input", value => PlatformOnlyExample.Output = $"input.value: {value.ToUpperInvariant()}");
+            return picker;
+        };
+        PlatformOnlySample.Release = _ => _colorInputSubscription?.Dispose();
+#elif LINUX
+        PlatformOnlyCaption.Text = "Highlight color";
+        PlatformOnlySample.Create = _ =>
+        {
+            var button = Gtk.ColorDialogButton.New(Gtk.ColorDialog.New());
+            button.SetRgba(new Gdk.RGBA { Red = 1f, Green = 0.176f, Blue = 0.333f, Alpha = 1f });
+            button.OnNotify += OnColorButtonNotify;
+            return button;
+        };
+        PlatformOnlySample.Release = view => view.OnNotify -= OnColorButtonNotify;
+#elif MACOS
+        PlatformOnlyCaption.Text = "Highlight color";
+        PlatformOnlySample.WidthRequest = 44;
+        PlatformOnlySample.HeightRequest = 28;
+        PlatformOnlySample.Create = _ =>
+        {
+            var well = new AppKit.NSColorWell { Color = AppKit.NSColor.SystemPink, SupportsAlpha = false };
+            well.Activated += OnColorWellChanged;
+            return well;
+        };
+        PlatformOnlySample.Release = view => ((AppKit.NSColorWell)view).Activated -= OnColorWellChanged;
 #endif
     }
 
@@ -82,5 +117,25 @@ public sealed partial class NativeViewsPage : SamplePage
 #elif WINDOWS
     private void OnRatingValueChanged(Microsoft.UI.Xaml.Controls.RatingControl sender, object args) =>
         PlatformOnlyExample.Output = string.Create(CultureInfo.InvariantCulture, $"RatingControl.Value: {sender.Value}");
+#elif WEB
+    // The color input's "input" event subscription, released with the view.
+    private IDisposable? _colorInputSubscription;
+#elif LINUX
+    private void OnColorButtonNotify(GObject.Object sender, GObject.Object.NotifySignalArgs e)
+    {
+        if (sender is Gtk.ColorDialogButton button && e.Pspec.GetName() == "rgba")
+        {
+            var rgba = button.GetRgba();
+            PlatformOnlyExample.Output = $"ColorDialogButton.Rgba: {new Color(rgba.Red, rgba.Green, rgba.Blue).ToArgbHex()}";
+        }
+    }
+#elif MACOS
+    private void OnColorWellChanged(object? sender, EventArgs e)
+    {
+        if (sender is AppKit.NSColorWell { Color: { } color })
+        {
+            PlatformOnlyExample.Output = $"NSColorWell.Color: {Microsoft.Maui.Graphics.Platform.NSColorExtensions.AsColor(color).ToArgbHex()}";
+        }
+    }
 #endif
 }

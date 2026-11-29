@@ -1,0 +1,28 @@
+<SamplePage x:Class="MauiGallery.Features.Media.MapPage"
+            x:DataType="SamplePageViewModel">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageContent}">
+            <!--
+                Not ControlPageHeader: on the AppKit backend, the wrapping row of native-type chips it shows for the Map
+                item never finishes laying out at the default window size, and AppKit ends the app. A backend layout
+                bug, reported to maui-labs; restore the header once it's fixed.
+            -->
+            <Label Text="{Item.Title}" Style="{StaticResource TextTitle1}" />
+            <Label Text="{Item.Description}" Style="{StaticResource TextBodySecondary}" />
+
+            <!-- Gallery chrome, not a sample: the AppKit backend has no handler for the .NET MAUI Map control yet. -->
+            <Border Style="{StaticResource Card}" Padding="20">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Not available in the native macOS version yet" Style="{StaticResource TextBodyStrong}" />
+                    <Label Style="{StaticResource TextBodySecondary}"
+                           Text="Map (Microsoft.Maui.Controls.Maps) shows Apple Maps on iOS and Mac, Google Maps on Android and Azure Maps on Windows. The .NET MAUI macOS (AppKit) backend has no handler for it yet: it ships a MapView control of its own, with a different API, so this sample can&apos;t run here. It runs in the Mac Catalyst version of the gallery, and on iOS, Android and Windows." />
+                    <Button Text="Map documentation"
+                            Style="{StaticResource LinkButton}"
+                            HorizontalOptions="Start"
+                            Clicked="OnDocsClicked"
+                            AutomationId="map-macos-docs" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</SamplePage>

@@ -50,6 +50,12 @@ public sealed partial class SettingsViewModel : ObservableObject, IRecipient<The
         new("Fluent UI System Icons", "MIT License", new("https://github.com/microsoft/fluentui-system-icons/blob/main/LICENSE")),
         new("IconFont.Maui.FluentIcons", "MIT License", new("https://github.com/jfversluis/IconFont.Maui.FluentIcons")),
         new("CommunityToolkit.Mvvm", "MIT License", new("https://github.com/CommunityToolkit/dotnet/blob/main/License.md")),
+#if WEB
+        // The browser build runs on the Platform.Maui.Web backend, whose Map handler draws with Leaflet.
+        new("Platform.Maui.Web", "MIT License", new("https://github.com/shinyorg/mauiplatforms/blob/main/LICENSE")),
+        new("Leaflet", "BSD 2-Clause License", new("https://github.com/Leaflet/Leaflet/blob/main/LICENSE")),
+        new("Leaflet.markercluster", "MIT License", new("https://github.com/Leaflet/Leaflet.markercluster/blob/main/MIT-LICENCE.txt")),
+#endif
     ];
 
     /// <summary>Keeps the radio buttons in sync when the theme changes from the menu bar or another window.</summary>

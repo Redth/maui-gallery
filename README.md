@@ -69,13 +69,16 @@ backend. The backends are new, so pages that work differently on one of them say
   (a `<Switch />` is an `<input type="checkbox" role="switch">`). BlazorWebView needs a native web view, and the
   Permissions and File picker samples use APIs that .NET MAUI's platform-neutral build doesn't implement yet, so those
   pages explain that instead. Each push to `main` publishes it to
-  [GitHub Pages](https://jfversluis.github.io/maui-gallery/).
+  [GitHub Pages](https://gallery.dotnetmaui.com).
 - **Linux** (`src/MauiGallery.Linux`): the pages run on GTK4 through the
   [Linux.Gtk4](https://github.com/dotnet/maui-labs/tree/main/platforms/Linux.Gtk4) backend from .NET MAUI Labs, which
   renders each control as a GTK widget (a `<Switch />` is a `GtkSwitch`), and WebView and BlazorWebView as WebKitGTK.
+  The backend is experimental: pages that differ on Linux say what's missing and why.
 - **macOS, native AppKit** (`src/MauiGallery.MacOS`): the pages run on AppKit through the
-  [macOS backend](https://github.com/dotnet/maui-labs/tree/main/platforms/MacOS) from .NET MAUI Labs. A `<Switch />` is
-  an `NSSwitch` and menus are real `NSMenu`s, where the Mac Catalyst version uses the iPad's UIKit controls.
+  [.NET MAUI macOS backend](https://github.com/dotnet/maui-labs/tree/main/platforms/MacOS) from .NET MAUI Labs. A
+  `<Switch />` is an `NSSwitch` and menus are real `NSMenu`s, where the Mac Catalyst version uses the iPad's UIKit
+  controls. The backend is in preview: pages that it doesn't fully support say what's missing, and the HybridWebView
+  and Map pages explain why they can't run there yet.
 
 ## Build and run from source
 

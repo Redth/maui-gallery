@@ -69,6 +69,21 @@ public partial class NativeViewBadge : ContentView
             return;
         }
 
+#if WEB
+        // On the web the native control is the HTML element that the handler's WebElement wraps.
+        if (platformView is Microsoft.Maui.Platform.Web.WebElement element)
+        {
+            var tag = DomInfo.Tag(element);
+            TypeNameLabel.Text = tag;
+            NamespaceLabel.Text = "HTML";
+            Pill.IsVisible = true;
+            var domDescription = $"Rendered natively as an HTML {tag} element ({DomInfo.InterfaceChain(element)[0]})";
+            ToolTipProperties.SetText(Pill, domDescription);
+            SemanticProperties.SetDescription(Pill, domDescription);
+            return;
+        }
+#endif
+
         var actualType = platformView.GetType();
         var platformType = PlatformTypeOf(actualType);
         TypeNameLabel.Text = platformType.Name;

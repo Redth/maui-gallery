@@ -402,7 +402,7 @@ dotnet_diagnostic.IDE0040.severity = warning
 dotnet_diagnostic.IDE0044.severity = warning
 
 # Platform entry points follow Apple/Android naming conventions (AppDelegate, SceneDelegate)
-[src/MauiGallery/Platforms/**.cs]
+[src/{MauiGallery,MauiGallery.MacOS}/Platforms/**.cs]
 dotnet_diagnostic.CA1711.severity = none
 
 # CsWinRT1032 flags collection expressions typed as IReadOnlyList<T>. The app never hands these lists to WinRT

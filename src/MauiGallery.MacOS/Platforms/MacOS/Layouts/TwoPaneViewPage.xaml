@@ -1,0 +1,22 @@
+<SamplePage x:Class="MauiGallery.Features.Controls.Layouts.TwoPaneViewPage"
+            x:DataType="SamplePageViewModel">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageContent}">
+            <ControlPageHeader />
+
+            <!-- Gallery chrome, not a sample: TwoPaneView's layout doesn't settle on the AppKit backend yet. -->
+            <Border Style="{StaticResource Card}" Padding="20">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Not available in the native macOS version yet" Style="{StaticResource TextBodyStrong}" />
+                    <Label Style="{StaticResource TextBodySecondary}"
+                           Text="TwoPaneView (Microsoft.Maui.Controls.Foldable) shows one or two panes depending on the space it gets. On the .NET MAUI macOS (AppKit) backend its layout doesn't settle yet: every layout pass asks AppKit for another one, until AppKit stops the app. It runs in the Mac Catalyst version of the gallery, and on iOS, Android and Windows." />
+                    <Button Text="TwoPaneView documentation"
+                            Style="{StaticResource LinkButton}"
+                            HorizontalOptions="Start"
+                            Clicked="OnDocsClicked"
+                            AutomationId="two-pane-macos-docs" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</SamplePage>

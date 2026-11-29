@@ -32,6 +32,7 @@ public sealed partial class PlatformCodePage : SamplePage
             platform == DevicePlatform.Android ? ("Android 12+", YesNo(OperatingSystem.IsAndroidVersionAtLeast(31)))
             : platform == DevicePlatform.iOS ? ("iOS 26+", YesNo(OperatingSystem.IsIOSVersionAtLeast(26)))
             : platform == DevicePlatform.MacCatalyst ? ("Mac Catalyst 26+", YesNo(OperatingSystem.IsMacCatalystVersionAtLeast(26)))
+            : platform == DevicePlatform.macOS ? ("macOS 26+", YesNo(OperatingSystem.IsMacOSVersionAtLeast(26)))
             : ("Windows 11", YesNo(OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000)));
     }
 
