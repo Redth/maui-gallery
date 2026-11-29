@@ -115,6 +115,9 @@ Linux, run it with `sudo`.
 | Linux, GTK4 (preview) | Linux (builds anywhere) | `dotnet run --project src/MauiGallery.Linux` |
 | macOS, native AppKit (preview) | macOS | `dotnet run --project src/MauiGallery.MacOS` |
 
+Before running the native AppKit version, also run `dotnet workload restore src/MauiGallery.MacOS` to install its
+`macos` workload. Use `sudo` if .NET is installed system-wide, as in step 2.
+
 If more than one simulator, emulator or device is available, `dotnet run` asks which one to use. Add `--list-devices`
 to see them, or `--device <id>` to pick one. Running on a physical iPhone or iPad also needs an Apple developer account
 and a provisioning profile. In an IDE, open `MauiGallery.slnx`, pick a target and press <kbd>F5</kbd>.
