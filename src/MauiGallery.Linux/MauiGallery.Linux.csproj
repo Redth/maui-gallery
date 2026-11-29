@@ -92,4 +92,16 @@
     <ProjectReference Include="..\MauiGallery.Core\MauiGallery.Core.csproj" />
   </ItemGroup>
 
+  <PropertyGroup Condition="'$(CreateAppImage)' == 'true'">
+    <!-- Preserve the category list's trailing semicolon when MSBuild writes the desktop file. -->
+    <AppImageCategories Condition="'$(AppImageCategories)' == ''">Utility%3B</AppImageCategories>
+  </PropertyGroup>
+
+  <!-- The current GTK backend emits CRLF in desktop files, which appimagetool rejects. -->
+  <Target Name="_NormalizeAppImageDesktopFiles"
+          AfterTargets="_GenerateAppImageDesktopFile"
+          Condition="'$(CreateAppImage)' == 'true'">
+    <Exec Command="sed -i 's/\r$//' &quot;$(_AppDirPath)/$(ApplicationId).desktop&quot; &quot;$(_AppDirPath)/usr/share/applications/$(ApplicationId).desktop&quot;" />
+  </Target>
+
 </Project>
