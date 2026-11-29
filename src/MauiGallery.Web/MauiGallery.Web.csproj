@@ -31,11 +31,9 @@
 
     <!--
       Warnings the shared code raises only in this head:
-      - CA1416: IconFont.Maui.FluentIcons (below) is built for the native platforms and marked as such, so every glyph
-        constant reads as platform-specific. Drop this once the package has a net10.0 build.
       - IDE0005: usings that only the native #if branches need.
     -->
-    <NoWarn>$(NoWarn);CA1416;IDE0005</NoWarn>
+    <NoWarn>$(NoWarn);IDE0005</NoWarn>
     <!--
       IL2026 stays visible as a warning instead of failing the build: .NET MAUI's XAML source generator only resolves
       {OnPlatform} and {OnIdiom} at compile time for Android, iOS, macOS and Mac Catalyst, so for this head it emits the
@@ -73,27 +71,10 @@
     <PackageReference Include="Microsoft.Maui.Controls.Maps" />
     <PackageReference Include="Microsoft.Maui.Controls.Foldable" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="IconFont.Maui.FluentIcons" />
     <PackageReference Include="Platform.Maui.Web" />
     <PackageReference Include="Platform.Maui.Web.Essentials" />
     <PackageReference Include="Platform.Maui.Web.Maps" />
-  </ItemGroup>
-
-  <!--
-    IconFont.Maui.FluentIcons ships its assembly for the native target frameworks only, but the assembly is plain .NET
-    MAUI code (glyph constants and UseFluentIcons). Download the package without restoring it, reference one of its
-    builds, and register its fonts the way its build targets do on the other platforms.
-  -->
-  <PropertyGroup>
-    <FluentIconsVersion>1.1.1</FluentIconsVersion>
-    <FluentIconsRoot>$(NuGetPackageRoot)iconfont.maui.fluenticons/$(FluentIconsVersion)/</FluentIconsRoot>
-  </PropertyGroup>
-  <ItemGroup>
-    <PackageDownload Include="IconFont.Maui.FluentIcons" Version="[$(FluentIconsVersion)]" />
-    <Reference Include="IconFont.Maui.FluentIcons" HintPath="$(FluentIconsRoot)lib/net10.0-android36.0/IconFont.Maui.FluentIcons.dll" />
-    <MauiFont Include="$(FluentIconsRoot)buildTransitive/Fonts/FluentSystemIcons-Regular.ttf" Alias="FluentIcons" />
-    <MauiFont Include="$(FluentIconsRoot)buildTransitive/Fonts/FluentSystemIcons-Filled.ttf" Alias="FluentIconsFilled" />
-    <MauiFont Include="$(FluentIconsRoot)buildTransitive/Fonts/FluentSystemIcons-Light.ttf" Alias="FluentIconsLight" />
-    <MauiFont Include="$(FluentIconsRoot)buildTransitive/Fonts/FluentSystemIcons-Resizable.ttf" Alias="FluentIconsResizable" />
   </ItemGroup>
 
   <ItemGroup>
