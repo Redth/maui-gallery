@@ -20,6 +20,7 @@
             <!-- 1. Rotation, Scale, Translation -->
             <ControlExample x:Name="BasicExample"
                             Title="Rotate, scale and move"
+                            ShowRtlToggle="False"
                             Description="Rotation, Scale, TranslationX and TranslationY transform a view after layout: it draws somewhere else, but the space it takes in the layout stays the same (the dashed outline)."
                             ShowStyleToggle="False"
                             XamlSource="TransformsBasic.xaml.txt"
@@ -66,6 +67,7 @@
             <!-- 2. Anchor -->
             <ControlExample x:Name="AnchorExample"
                             Title="Scale and rotate around an anchor"
+                            ShowRtlToggle="False"
                             Description="AnchorX and AnchorY set the point that rotation and scaling pivot around, relative to the view: 0.5,0.5 is the center and 0,0 the top-left corner. ScaleX and ScaleY stretch one axis."
                             ShowStyleToggle="False"
                             XamlSource="TransformsAnchor.xaml.txt"

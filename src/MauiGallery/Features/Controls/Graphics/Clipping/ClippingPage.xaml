@@ -15,6 +15,7 @@
             <!-- 1. EllipseGeometry -->
             <ControlExample x:Name="CircleExample"
                             Title="Crop a picture to a circle"
+                            ShowRtlToggle="False"
                             Description="Clip takes a geometry and hides everything outside it. An EllipseGeometry turns any picture into a round avatar. Its coordinates are in the view's own space: this one is 200 by 200, so the center is 100,100."
                             ShowStyleToggle="False"
                             XamlSource="ClippingEllipse.xaml.txt"
@@ -41,6 +42,7 @@
             <!-- 2. RoundRectangleGeometry -->
             <ControlExample x:Name="RoundExample"
                             Title="Round the corners"
+                            ShowRtlToggle="False"
                             Description="RoundRectangleGeometry clips to a rectangle with rounded corners. CornerRadius can round each corner differently, for a picture at the top of a card."
                             ShowStyleToggle="False"
                             XamlSource="ClippingRoundRectangle.xaml.txt"
@@ -70,6 +72,7 @@
             <!-- 3. PathGeometry -->
             <ControlExample x:Name="PathExample"
                             Title="Clip to any outline"
+                            ShowRtlToggle="False"
                             Description="A PathGeometry clips to any outline you can describe in path markup, such as a star, a heart or a hexagon badge."
                             ShowStyleToggle="False"
                             XamlSource="ClippingPath.xaml.txt"

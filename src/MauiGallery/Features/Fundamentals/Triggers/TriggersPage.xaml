@@ -51,6 +51,7 @@
             <!-- 3. EventTrigger -->
             <ControlExample x:Name="EventExample"
                             Title="EventTrigger and TriggerAction"
+                            ShowRtlToggle="False"
                             Description="An EventTrigger runs a TriggerAction when an event fires. Actions are small reusable classes: this one shakes the element, a common way to say &quot;try again&quot;."
                             ShowStyleToggle="False"
                             XamlSource="TriggersEvent.xaml.txt"

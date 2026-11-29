@@ -102,6 +102,7 @@
             <!-- Favorite button -->
             <ControlExample x:Name="FavoriteExample"
                             Title="Show a selected state"
+                            ShowRtlToggle="False"
                             Description="Register the fonts once with UseFluentIcons, then use a glyph wherever an ImageSource goes through FontImageSource. Here a favorite button swaps the Regular star for the Filled one, exactly like the star at the top of this page."
                             ShowStyleToggle="False"
                             XamlSource="IconographyFavorite.xaml.txt"

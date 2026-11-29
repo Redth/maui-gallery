@@ -43,6 +43,7 @@
             </VerticalStackLayout>
 
             <ControlExample Title="Colors that follow the theme"
+                            ShowRtlToggle="False"
                             Description="Use AppThemeBinding for one-off values. For a design system, give each token the same key in a light and a dark dictionary and reference it with DynamicResource, as this app does."
                             XamlSource="ColorTheme.xaml.txt"
                             CSharpSource="ColorTheme.cs.txt">

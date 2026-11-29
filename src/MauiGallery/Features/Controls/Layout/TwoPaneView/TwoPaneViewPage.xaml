@@ -89,6 +89,7 @@
             <!-- 2. Stacked when it is tall -->
             <ControlExample x:Name="TallExample"
                             Title="Stack the panes on a tall view"
+                            ShowRtlToggle="False"
                             Description="A view that is too narrow for Wide mode but taller than MinTallModeHeight stacks the panes. TallModeConfiguration picks the order, or keeps a single pane. On a foldable the fold decides instead: Tall across a horizontal fold, Wide across a vertical one."
                             ShowStyleToggle="False"
                             FillStage="True"

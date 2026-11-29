@@ -7,6 +7,7 @@
             <!-- 1. StaticResource and DynamicResource -->
             <ControlExample x:Name="ResourceExample"
                             Title="StaticResource and DynamicResource"
+                            ShowRtlToggle="False"
                             Description="Any element's Resources can hold colors, numbers, styles and templates, found by key up the tree and then in App.Resources. StaticResource looks the value up once; DynamicResource keeps watching the key. Pick a color to replace the resource and see which label follows."
                             ShowStyleToggle="False"
                             XamlSource="ResourcesStaticDynamic.xaml.txt"
@@ -68,6 +69,7 @@
             <!-- 3. Style classes -->
             <ControlExample x:Name="ClassExample"
                             Title="Combine style classes"
+                            ShowRtlToggle="False"
                             Description="Styles with a Class are applied through StyleClass, and an element can list several, like CSS classes. Small, single-purpose classes then combine freely; when two set the same property, the later class wins."
                             ShowStyleToggle="False"
                             XamlSource="StylesClasses.xaml.txt">

@@ -7,6 +7,7 @@
             <!-- 1. The basics -->
             <ControlExample x:Name="BasicExample"
                             Title="Pick a time"
+                            ShowRtlToggle="False"
                             Description="A TimePicker shows a time of day and opens the platform's clock or wheel to change it. Format &quot;t&quot; follows the device's 12 or 24-hour setting; &quot;HH:mm&quot; and &quot;h:mm tt&quot; force one."
                             XamlSource="TimePickerBasic.xaml.txt"
                             CSharpSource="TimePickerBasic.cs.txt">

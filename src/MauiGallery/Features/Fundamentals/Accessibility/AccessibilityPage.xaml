@@ -20,6 +20,7 @@
             <!-- 1. Description and hint -->
             <ControlExample x:Name="DescribeExample"
                             Title="Name and describe a control"
+                            ShowRtlToggle="False"
                             Description="A screen reader reads a control's text, but an icon has none. SemanticProperties.Description gives it a name and Hint explains what it does. Turn on VoiceOver (iOS, Mac), TalkBack (Android) or Narrator (Windows) and move to the button to hear both. Output shows what will be read."
                             XamlSource="AccessibilityDescribe.xaml.txt"
                             CSharpSource="AccessibilityDescribe.cs.txt">

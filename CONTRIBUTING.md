@@ -83,6 +83,9 @@ Guidelines:
   code-behind only when a value is composite (see the image position option on the Button page).
 - Raise `Output` for events (`MyExample.Output = "Toggled on"`), so readers see events happen.
 - If the sample is a layout, set `NativeTarget` to the control the native badge should describe.
+- Set `ShowRtlToggle="False"` when switching to right-to-left can't change the sample, whatever its options: a single
+  centered control, an image or shape, web content, a map, or a sample that sets its own `FlowDirection`. The toggle
+  should always have something to mirror.
 - Give interactive sample controls an `AutomationId` starting with `sample-`, and options `option-`.
 
 ### 2. Add the code snippets
@@ -145,6 +148,12 @@ Then run the app and check the page on at least one mobile and one desktop targe
 
 With DevFlow: `maui devflow ui navigate "//main/controls/{id}"`, then `maui devflow ui screenshot`, and
 `maui devflow ui query --fields bounds` for anything that looks clipped. AI agents can follow the `add-gallery-sample` skill in `.github/skills`.
+
+To check the RTL toggles, Debug builds have a DevFlow action that captures each example's stage in both directions:
+invoke `audit-rtl` with the item id (with the DevFlow MCP tools: `maui_invoke_action` with `actionName: "audit-rtl"`
+and `argsJson: '["switch"]'`). It reports `Identical: true` for an example that looks the same both ways, and saves
+the images in the app's data folder (`Folder` in the report). An identical example should either hide its toggle or
+has a right-to-left bug worth a look. `list-sample-ids` returns every id, to audit the whole gallery.
 
 ### 5. Platform screenshots ("Same code, every platform")
 

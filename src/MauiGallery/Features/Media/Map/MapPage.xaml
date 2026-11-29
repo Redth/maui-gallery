@@ -28,6 +28,7 @@
             <!-- 1. Map type and gestures -->
             <ControlExample x:Name="BasicExample"
                             Title="Show a map"
+                            ShowRtlToggle="False"
                             Description="Map renders Apple Maps on iOS and Mac, Google Maps on Android and Azure Maps on Windows. MapType switches between street, satellite and hybrid imagery, and the Is…Enabled properties decide what the user can do with it. Give it a size: a map has no natural height."
                             ShowStyleToggle="False"
                             XamlSource="MapBasic.xaml.txt"
@@ -72,6 +73,7 @@
             <!-- 2. Regions -->
             <ControlExample x:Name="RegionExample"
                             Title="Move to a region"
+                            ShowRtlToggle="False"
                             Description="A MapSpan is a center and how much of the world around it to show. MoveToRegion pans and zooms the map there, with or without animation, and VisibleRegion tells you where the user has moved it since."
                             ShowStyleToggle="False"
                             XamlSource="MapRegion.xaml.txt"
@@ -109,6 +111,7 @@
             <!-- 3. User location -->
             <ControlExample x:Name="UserExample"
                             Title="Show the user's location"
+                            ShowRtlToggle="False"
                             Description="IsShowingUser draws the blue dot. Ask for location permission first, and explain what happens when the user says no. UserLocationChanged reports every move, so the map can follow the user."
                             ShowStyleToggle="False"
                             XamlSource="MapUser.xaml.txt"
@@ -139,6 +142,7 @@
             <!-- 4. Pins -->
             <ControlExample x:Name="PinsExample"
                             Title="Pins and taps"
+                            ShowRtlToggle="False"
                             Description="A Pin marks a Location with a Label and an optional Address. MarkerClicked fires when the user taps the pin and InfoWindowClicked when they tap its callout. MapClicked gives the location of any other tap: tap the map to drop a pin."
                             ShowStyleToggle="False"
                             XamlSource="MapPins.xaml.txt"
@@ -198,6 +202,7 @@
             <!-- 5. Shapes -->
             <ControlExample x:Name="ShapesExample"
                             Title="Lines, areas and circles"
+                            ShowRtlToggle="False"
                             Description="MapElements draws on top of the map: a Polyline for a route, a Polygon for an area and a Circle for a radius around a point. Each has a stroke, the closed shapes have a fill, and tapping one raises its own Clicked event."
                             ShowStyleToggle="False"
                             XamlSource="MapShapes.xaml.txt"

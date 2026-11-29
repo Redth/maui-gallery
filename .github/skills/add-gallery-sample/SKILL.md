@@ -39,6 +39,10 @@ the reference implementation. Read it before writing a new page.
   not in the stage. Longer explanations belong in the description.
 - When the stage only holds buttons that call an API (dialogs, launchers, sensors), set `ShowNativeBadge`,
   `ShowStyleToggle` and `ShowRtlToggle` to `False`. Keep the badge wherever the native control is the point.
+- Also set `ShowRtlToggle="False"` when right-to-left can't change the sample at any option setting (one centered
+  control, an image or shape, web content, a map, a sample with its own `FlowDirection`). Check with the Debug-only
+  DevFlow action `audit-rtl` (`maui_invoke_action actionName="audit-rtl" argsJson='["<id>"]'`): an example with
+  `Identical: true` either hides its toggle or has a right-to-left bug to investigate.
 - Samples are centered at their own size. For adaptive samples that react to the space they get, set
   `FillStage="True"` and cap the sample with `MaximumWidthRequest` instead of an `OnIdiom` width: a foldable is both
   a phone and a tablet.

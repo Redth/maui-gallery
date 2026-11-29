@@ -7,6 +7,7 @@
             <!-- 1. JavaScript calls .NET -->
             <ControlExample x:Name="InvokeExample"
                             Title="Call .NET from JavaScript"
+                            ShowRtlToggle="False"
                             Description="HybridWebView hosts your own HTML, CSS and JavaScript from Resources/Raw: HybridRoot names the folder and DefaultFile the page. Pass an object to SetInvokeJavaScriptTarget and the page can call its public methods with window.HybridWebView.InvokeDotNet, awaiting the result. Pass a JsonSerializerContext too, so parameters and results use source-generated JSON and stay trim-safe."
                             ShowStyleToggle="False"
                             XamlSource="HybridWebViewInvoke.xaml.txt"

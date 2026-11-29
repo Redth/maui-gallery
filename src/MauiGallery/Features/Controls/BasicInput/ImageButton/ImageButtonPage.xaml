@@ -7,6 +7,7 @@
             <!-- 1. The basics -->
             <ControlExample x:Name="BasicExample"
                             Title="An icon-only button"
+                            ShowRtlToggle="False"
                             Description="ImageButton shows an image instead of text. Because it has no visible label, give it a SemanticProperties.Description so screen readers can announce it."
                             XamlSource="ImageButtonBasic.xaml.txt"
                             CSharpSource="ImageButtonBasic.cs.txt">
@@ -44,6 +45,7 @@
             <!-- 2. Appearance -->
             <ControlExample Title="Customize the shape"
                             ShowStyleToggle="False"
+                            ShowRtlToggle="False"
                             Description="Background, corners and border are regular properties, so a circular or rounded-square icon button needs no extra layout around it."
                             XamlSource="ImageButtonAppearance.xaml.txt"
                             CSharpSource="ImageButtonAppearance.cs.txt">

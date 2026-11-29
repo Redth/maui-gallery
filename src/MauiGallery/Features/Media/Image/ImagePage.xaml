@@ -26,6 +26,7 @@
             <!-- 1. An image in the app package -->
             <ControlExample x:Name="FileExample"
                             Title="Show an image from your app"
+                            ShowRtlToggle="False"
                             Description="Put images in Resources/Images and refer to them by file name. SVGs are converted to PNGs for every screen density at build time, so refer to them with a .png extension. Aspect decides how the image fits the space it gets: the dashed line marks the Image's bounds. To recolor a single-color SVG, set TintColor on its MauiImage item."
                             ShowStyleToggle="False"
                             XamlSource="ImageFile.xaml.txt"
@@ -62,6 +63,7 @@
             <!-- 2. Font icons -->
             <ControlExample x:Name="FontExample"
                             Title="Draw an icon from a font"
+                            ShowRtlToggle="False"
                             Description="FontImageSource renders one glyph of an icon font as an image, sharp at any size. Color tints it at run time, which makes it the easiest way to give icons a theme color: Image itself has no tint property."
                             ShowStyleToggle="False"
                             XamlSource="ImageFont.xaml.txt"
@@ -92,6 +94,7 @@
             <!-- 3. From the web -->
             <ControlExample x:Name="UriExample"
                             Title="Load an image from the web"
+                            ShowRtlToggle="False"
                             Description="Set Source to a URL and the image downloads in the background; IsLoading is true until it arrives. UriImageSource caches downloads on the device for a day. Change CacheValidity to keep them longer, or turn CachingEnabled off for images that change often. These dotnet-bot illustrations come from the CC0-licensed dotnet/brand repository."
                             ShowStyleToggle="False"
                             XamlSource="ImageUri.xaml.txt"
@@ -139,6 +142,7 @@
             <!-- 4. From a stream -->
             <ControlExample x:Name="StreamExample"
                             Title="Load an image from a stream"
+                            ShowRtlToggle="False"
                             Description="ImageSource.FromStream takes a function that opens a stream, so the image can come from anywhere: an embedded resource, a database or bytes you generated. The image keeps the function and calls it again whenever it needs to reload, so return a new stream every time. This picture is embedded in the app's assembly."
                             ShowStyleToggle="False"
                             XamlSource="ImageStream.xaml.txt"
@@ -153,6 +157,7 @@
             <!-- 5. Animated GIF -->
             <ControlExample x:Name="GifExample"
                             Title="Play an animated GIF"
+                            ShowRtlToggle="False"
                             Description="An Image shows the first frame of an animated GIF until you set IsAnimationPlaying to true. Turn it off to pause the animation, for example when people prefer reduced motion."
                             ShowStyleToggle="False"
                             XamlSource="ImageGif.xaml.txt"

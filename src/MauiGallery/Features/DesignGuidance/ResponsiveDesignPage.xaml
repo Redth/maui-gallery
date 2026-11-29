@@ -104,6 +104,7 @@
             <!-- WindowSizeStates -->
             <ControlExample x:Name="StatesExample"
                             Title="Size classes as visual states"
+                            ShowRtlToggle="False"
                             Description="An attached property moves an element between Compact, Medium and Expanded visual states as its window resizes, so a Style can change padding or layout per size class. AdaptiveTrigger can't do this in a shared Style: MAUI shares the trigger between every element using the style, and only the last one follows the window (dotnet/maui#14259). Resize the window and this card's padding steps between 16, 32 and 48."
                             ShowStyleToggle="False"
                             XamlSource="ResponsiveStates.xaml.txt"

@@ -29,6 +29,7 @@
             <!-- 1. Text -->
             <ControlExample x:Name="TextExample"
                             Title="Drag text onto a target"
+                            ShowRtlToggle="False"
                             Description="Add a DragGestureRecognizer to make a view draggable and a DropGestureRecognizer to accept drops. MAUI packages a Label's or Entry's text and an Image's source for you. On iPad, Mac and Windows you can also drop text from other apps. On phones, press and hold to start a drag."
                             ShowStyleToggle="False"
                             XamlSource="DragAndDropText.xaml.txt"

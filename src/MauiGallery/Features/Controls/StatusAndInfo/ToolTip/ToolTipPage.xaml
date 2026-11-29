@@ -22,6 +22,7 @@
             <!-- 1. The basics -->
             <ControlExample x:Name="BasicExample"
                             Title="Add a tooltip to a control"
+                            ShowRtlToggle="False"
                             Description="Set ToolTipProperties.Text on any view. It shows on pointer hover on Windows and Mac, and on long-press or mouse hover on Android. iPhone and iPad never show it."
                             XamlSource="ToolTipBasic.xaml.txt"
                             CSharpSource="ToolTipBasic.cs.txt">

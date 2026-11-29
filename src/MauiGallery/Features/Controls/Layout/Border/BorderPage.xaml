@@ -27,6 +27,7 @@
             <!-- 1. The basics -->
             <ControlExample x:Name="BasicExample"
                             Title="Draw a border around content"
+                            ShowRtlToggle="False"
                             Description="Border draws a stroke around a single child, in the shape you choose, with Padding between the stroke and the content. It replaces the obsolete Frame."
                             ShowStyleToggle="False"
                             XamlSource="BorderBasic.xaml.txt"
@@ -104,6 +105,7 @@
             <!-- 3. Dashes -->
             <ControlExample x:Name="DashExample"
                             Title="Dash the stroke"
+                            ShowRtlToggle="False"
                             Description="StrokeDashArray alternates dash and gap lengths, in multiples of the stroke thickness. StrokeDashOffset shifts the pattern and StrokeLineCap shapes the end of each dash."
                             ShowStyleToggle="False"
                             XamlSource="BorderDash.xaml.txt"

@@ -15,6 +15,7 @@
             <!-- 1. Chart -->
             <ControlExample x:Name="ChartExample"
                             Title="Draw a chart"
+                            ShowRtlToggle="False"
                             Description="GraphicsView hands an ICanvas to its Drawable, an IDrawable you write. Keep the data in the drawable, change it, then call Invalidate to redraw. Describe what the drawing shows for screen readers."
                             ShowStyleToggle="False"
                             XamlSource="GraphicsViewChart.xaml.txt"
@@ -48,6 +49,7 @@
             <!-- 2. Gauge -->
             <ControlExample x:Name="GaugeExample"
                             Title="Draw a gauge"
+                            ShowRtlToggle="False"
                             Description="ICanvas draws arcs, lines, shapes, paths and text with a stroke and fill you set first. Two arcs and a string make a progress gauge that redraws as the value changes."
                             ShowStyleToggle="False"
                             XamlSource="GraphicsViewGauge.xaml.txt"
@@ -78,6 +80,7 @@
             <!-- 3. Sketchpad -->
             <ControlExample x:Name="SketchExample"
                             Title="Draw with a finger, mouse or pen"
+                            ShowRtlToggle="False"
                             Description="StartInteraction, DragInteraction and EndInteraction report the touch points on the canvas. Add each point to a path and invalidate, and you have a sketchpad. On a scrolling page, stop the ScrollView from taking over the drag; this page's source shows how."
                             ShowStyleToggle="False"
                             XamlSource="GraphicsViewSketch.xaml.txt"

@@ -79,6 +79,7 @@
             <!-- 2. Your own HTML -->
             <ControlExample x:Name="HtmlExample"
                             Title="Show your own HTML"
+                            ShowRtlToggle="False"
                             Description="HtmlWebViewSource shows HTML from a string, for content you generate such as release notes or a receipt. Declare color-scheme and a prefers-color-scheme media query in the CSS so the page follows the app's light or dark theme. BaseUrl, when set, resolves relative links and images."
                             ShowStyleToggle="False"
                             XamlSource="WebViewHtml.xaml.txt"
