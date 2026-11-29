@@ -472,6 +472,7 @@ public partial class ControlExample : ContentView
         // direction on to child views, so after MatchParent the sample would keep its inherited right-to-left layout.
         StageHost.FlowDirection = rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         RefreshItemsViewsFlowDirection(itemsViews, carouselPositions);
+        Dispatcher.Dispatch(() => RedrawSliders(StageHost));
         RtlButton.Text = rtl ? "RTL" : "LTR";
         RtlButton.Style = (Style)Resources[rtl ? "SegmentButtonSelected" : "SegmentButton"];
         SemanticProperties.SetDescription(RtlButton, rtl ? "Layout direction: right to left" : "Layout direction: left to right");
@@ -514,4 +515,7 @@ public partial class ControlExample : ContentView
             });
         }
     }
+
+    // Implemented in ControlExample.Apple.cs; other platforms need nothing.
+    static partial void RedrawSliders(View stage);
 }
