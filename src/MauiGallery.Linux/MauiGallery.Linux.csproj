@@ -30,13 +30,19 @@
 
     <!--
       Warnings the shared code raises only in this head:
-      - CA1416: the GTK4 backend marks its APIs as Linux-only, and this head targets plain net11.0.
       - IL2026: with no target platform at compile time, the XAML source generator emits the runtime
         OnPlatformExtension and OnIdiomExtension instead of resolving them.
       - IDE0005: usings that only the native #if branches need.
     -->
-    <NoWarn>$(NoWarn);CA1416;IL2026;IDE0005</NoWarn>
+    <NoWarn>$(NoWarn);IL2026;IDE0005</NoWarn>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The GTK4 backend is Linux-only, and so is this head, like the backend's own sample. -->
+    <AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatformAttribute">
+      <_Parameter1>linux</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
 
   <ItemGroup>
     <Compile Include="..\MauiGallery\**\*.cs"
