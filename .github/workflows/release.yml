@@ -659,7 +659,18 @@ jobs:
           ln -s /Applications "$staging/Applications"
           dmg="$RUNNER_TEMP/release-assets/MauiGallery-$VERSION-$BUILD-macos-appkit-$RID.dmg"
           mkdir -p "$(dirname "$dmg")"
-          hdiutil create -volname ".NET MAUI Gallery" -srcfolder "$staging" -ov -format UDZO "$dmg"
+          # Disk image creation can fail transiently on hosted macOS runners.
+          for attempt in 1 2 3; do
+            if hdiutil create -volname ".NET MAUI Gallery" -srcfolder "$staging" -ov -format UDZO "$dmg"; then
+              break
+            fi
+            if (( attempt == 3 )); then
+              echo "::error::hdiutil failed to create the disk image after three attempts."
+              exit 1
+            fi
+            echo "::warning::hdiutil failed on attempt $attempt; retrying."
+            sleep $((attempt * 5))
+          done
 
       - name: Sign and notarize the disk image
         timeout-minutes: 20
