@@ -60,7 +60,7 @@
                             </Picker.ItemsSource>
                         </Picker>
                         <Label Text="Modifiers" Style="{StaticResource OptionLabel}" />
-                        <Grid x:Name="BasicCmdRow" ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{OnPlatform MacCatalyst=True, iOS=True, Default=False}">
+                        <Grid x:Name="BasicCmdRow" ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{OnPlatform MacCatalyst=True, macOS=True, iOS=True, Default=False}">
                             <CheckBox x:Name="BasicCmd" CheckedChanged="OnShortcutChanged" AutomationId="option-basic-cmd" />
                             <Label Grid.Column="1" Text="Cmd (Command)" VerticalOptions="Center" Style="{StaticResource OptionLabel}" />
                         </Grid>

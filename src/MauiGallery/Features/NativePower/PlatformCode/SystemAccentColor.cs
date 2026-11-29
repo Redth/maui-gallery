@@ -19,6 +19,8 @@ public static class SystemAccentColor
         return (null, "Needs Android 12 or later");
 #elif IOS || MACCATALYST
         return (UIKit.UIColor.Tint.ToColor(), "UIColor.Tint");
+#elif MACOS
+        return (Microsoft.Maui.Graphics.Platform.NSColorExtensions.AsColor(AppKit.NSColor.ControlAccent), "NSColor.ControlAccent");
 #elif WINDOWS
         var accent = new Windows.UI.ViewManagement.UISettings().GetColorValue(Windows.UI.ViewManagement.UIColorType.Accent);
         return (accent.ToColor(), "UISettings.GetColorValue(UIColorType.Accent)");

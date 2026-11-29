@@ -18,7 +18,7 @@
         <MenuBarItem Text="File">
             <MenuFlyoutItem Text="New Window" Command="{Binding NewWindowCommand}" IsEnabled="{CanOpenWindows}">
                 <MenuFlyoutItem.KeyboardAccelerators>
-                    <KeyboardAccelerator Modifiers="{OnPlatform MacCatalyst=Cmd, Default=Ctrl}" Key="N" />
+                    <KeyboardAccelerator Modifiers="{OnPlatform MacCatalyst=Cmd, macOS=Cmd, Default=Ctrl}" Key="N" />
                 </MenuFlyoutItem.KeyboardAccelerators>
             </MenuFlyoutItem>
         </MenuBarItem>
@@ -32,23 +32,23 @@
         <MenuBarItem Text="Go">
             <MenuFlyoutItem Text="Home" Command="{Binding GoToCommand}" CommandParameter="{x:Static AppShellViewModel.HomeRoute}">
                 <MenuFlyoutItem.KeyboardAccelerators>
-                    <KeyboardAccelerator Modifiers="{OnPlatform MacCatalyst=Cmd, Default=Ctrl}" Key="1" />
+                    <KeyboardAccelerator Modifiers="{OnPlatform MacCatalyst=Cmd, macOS=Cmd, Default=Ctrl}" Key="1" />
                 </MenuFlyoutItem.KeyboardAccelerators>
             </MenuFlyoutItem>
             <MenuFlyoutItem Text="All Controls" Command="{Binding GoToCommand}" CommandParameter="{x:Static AppShellViewModel.AllControlsRoute}">
                 <MenuFlyoutItem.KeyboardAccelerators>
-                    <KeyboardAccelerator Modifiers="{OnPlatform MacCatalyst=Cmd, Default=Ctrl}" Key="2" />
+                    <KeyboardAccelerator Modifiers="{OnPlatform MacCatalyst=Cmd, macOS=Cmd, Default=Ctrl}" Key="2" />
                 </MenuFlyoutItem.KeyboardAccelerators>
             </MenuFlyoutItem>
             <MenuFlyoutItem Text="Search" Clicked="OnSearchClicked">
                 <MenuFlyoutItem.KeyboardAccelerators>
-                    <KeyboardAccelerator Modifiers="{OnPlatform MacCatalyst=Cmd, Default=Ctrl}" Key="K" />
+                    <KeyboardAccelerator Modifiers="{OnPlatform MacCatalyst=Cmd, macOS=Cmd, Default=Ctrl}" Key="K" />
                 </MenuFlyoutItem.KeyboardAccelerators>
             </MenuFlyoutItem>
             <MenuFlyoutSeparator />
             <MenuFlyoutItem Text="Settings" Command="{Binding GoToCommand}" CommandParameter="{x:Static AppShellViewModel.SettingsRoute}">
                 <MenuFlyoutItem.KeyboardAccelerators>
-                    <KeyboardAccelerator Modifiers="{OnPlatform MacCatalyst=Cmd, Default=Ctrl}" Key="," />
+                    <KeyboardAccelerator Modifiers="{OnPlatform MacCatalyst=Cmd, macOS=Cmd, Default=Ctrl}" Key="," />
                 </MenuFlyoutItem.KeyboardAccelerators>
             </MenuFlyoutItem>
         </MenuBarItem>

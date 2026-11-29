@@ -38,6 +38,17 @@
     <PackageVersion Include="Microsoft.Maui.DevFlow.Blazor.Gtk" Version="$(MauiLinuxGtk4Version)" />
   </ItemGroup>
 
+  <PropertyGroup>
+    <MauiMacOSVersion Condition="'$(MauiMacOSVersion)' == ''">0.1.0-preview.16.26575.3</MauiMacOSVersion>
+  </PropertyGroup>
+
+  <ItemGroup Label="macOS">
+    <!-- The native macOS (AppKit) head, src/MauiGallery.MacOS: https://github.com/dotnet/maui-labs/tree/main/platforms/MacOS -->
+    <PackageVersion Include="Microsoft.Maui.Platforms.MacOS" Version="$(MauiMacOSVersion)" />
+    <PackageVersion Include="Microsoft.Maui.Platforms.MacOS.Essentials" Version="$(MauiMacOSVersion)" />
+    <PackageVersion Include="Microsoft.Maui.Platforms.MacOS.BlazorWebView" Version="$(MauiMacOSVersion)" />
+  </ItemGroup>
+
   <ItemGroup Label="Debug-only tooling">
     <PackageVersion Include="Microsoft.Maui.DevFlow.Agent" Version="0.1.0-preview.9.26258.5" />
     <PackageVersion Include="Microsoft.Maui.DevFlow.Blazor" Version="0.1.0-preview.9.26258.5" />

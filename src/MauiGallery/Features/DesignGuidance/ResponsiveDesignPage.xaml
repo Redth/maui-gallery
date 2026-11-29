@@ -128,7 +128,7 @@
                            FontSize="{OnIdiom Phone=20, Default=24}"
                            FontAttributes="Bold"
                            AutomationId="sample-responsive-idiom" />
-                    <Label Text="{OnPlatform Android='Running on Android', iOS='Running on iOS', MacCatalyst='Running on Mac Catalyst', WinUI='Running on Windows'}"
+                    <Label Text="{OnPlatform Android='Running on Android', iOS='Running on iOS', MacCatalyst='Running on Mac Catalyst', macOS='Running on macOS (AppKit)', WinUI='Running on Windows'}"
                            AutomationId="sample-responsive-platform" />
                     <Button Text="A comfortable target"
                             HorizontalOptions="Start"

@@ -1,0 +1,22 @@
+<SamplePage x:Class="MauiGallery.Features.Media.HybridWebViewPage"
+            x:DataType="SamplePageViewModel">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageContent}">
+            <ControlPageHeader />
+
+            <!-- Gallery chrome, not a sample: the AppKit backend has no HybridWebView handler yet. -->
+            <Border Style="{StaticResource Card}" Padding="20">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Not available in the native macOS version yet" Style="{StaticResource TextBodyStrong}" />
+                    <Label Style="{StaticResource TextBodySecondary}"
+                           Text="HybridWebView hosts your HTML, CSS and JavaScript in the platform's web view and lets it call .NET and back. The .NET MAUI macOS (AppKit) backend has a WebView handler but no HybridWebView handler yet, so this sample can't run here. It runs in the Mac Catalyst version of the gallery, and on iOS, Android and Windows." />
+                    <Button Text="HybridWebView documentation"
+                            Style="{StaticResource LinkButton}"
+                            HorizontalOptions="Start"
+                            Clicked="OnDocsClicked"
+                            AutomationId="hybrid-macos-docs" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</SamplePage>

@@ -8,12 +8,12 @@
                      IsEnabled="{Binding IsToggled, Source={x:Reference BasicEnabled}, x:DataType=Switch}">
             <MenuFlyoutItem x:Name="BoldItem" Text="Bold" Clicked="OnBoldClicked">
                 <MenuFlyoutItem.KeyboardAccelerators>
-                    <KeyboardAccelerator Modifiers="{OnPlatform MacCatalyst='Cmd,Shift', Default='Ctrl,Shift'}" Key="B" />
+                    <KeyboardAccelerator Modifiers="{OnPlatform MacCatalyst='Cmd,Shift', macOS='Cmd,Shift', Default='Ctrl,Shift'}" Key="B" />
                 </MenuFlyoutItem.KeyboardAccelerators>
             </MenuFlyoutItem>
             <MenuFlyoutItem x:Name="ItalicItem" Text="Italic" Clicked="OnItalicClicked">
                 <MenuFlyoutItem.KeyboardAccelerators>
-                    <KeyboardAccelerator Modifiers="{OnPlatform MacCatalyst='Cmd,Shift', Default='Ctrl,Shift'}" Key="I" />
+                    <KeyboardAccelerator Modifiers="{OnPlatform MacCatalyst='Cmd,Shift', macOS='Cmd,Shift', Default='Ctrl,Shift'}" Key="I" />
                 </MenuFlyoutItem.KeyboardAccelerators>
             </MenuFlyoutItem>
             <MenuFlyoutSeparator />

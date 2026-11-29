@@ -11,7 +11,7 @@ internal static class MenuShortcuts
 
     /// <summary>The primary modifier: Command on Mac, Control everywhere else.</summary>
     public static KeyboardAcceleratorModifiers Primary =>
-        DeviceInfo.Platform == DevicePlatform.MacCatalyst || DeviceInfo.Platform == DevicePlatform.iOS
+        DeviceInfo.Platform == DevicePlatform.MacCatalyst || DeviceInfo.Platform == DevicePlatform.macOS || DeviceInfo.Platform == DevicePlatform.iOS
             ? KeyboardAcceleratorModifiers.Cmd
             : KeyboardAcceleratorModifiers.Ctrl;
 

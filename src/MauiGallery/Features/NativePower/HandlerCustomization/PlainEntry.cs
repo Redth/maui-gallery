@@ -1,4 +1,10 @@
+#if MACOS
+// The AppKit backend's handlers have mappers of their own: customizations of .NET MAUI's EntryHandler.Mapper don't
+// reach its text fields, so customize the backend's EntryHandler instead.
+using EntryHandler = Microsoft.Maui.Platforms.MacOS.Handlers.EntryHandler;
+#else
 using Microsoft.Maui.Handlers;
+#endif
 
 namespace MauiGallery.Features.NativePower;
 
@@ -30,6 +36,10 @@ public sealed class PlainEntry : Entry
                 // The backend paints an <input> with var(--maui-bg); its Background mapping clears inline backgrounds.
                 input.SetStyle("--maui-bg", "transparent");
             }
+#elif MACOS
+            handler.PlatformView.Bordered = false;
+            handler.PlatformView.Bezeled = false;
+            handler.PlatformView.DrawsBackground = false;
 #endif
         });
 }

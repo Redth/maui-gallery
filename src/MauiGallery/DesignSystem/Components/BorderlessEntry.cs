@@ -17,7 +17,13 @@ public sealed class BorderlessEntry : Entry
         }
 
         s_registered = true;
+#if MACOS
+        // The AppKit backend's handlers have mappers of their own, which customizations of .NET MAUI's
+        // EntryHandler.Mapper don't reach.
+        Microsoft.Maui.Platforms.MacOS.Handlers.EntryHandler.Mapper.AppendToMapping(nameof(BorderlessEntry), (handler, view) =>
+#else
         Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping(nameof(BorderlessEntry), (handler, view) =>
+#endif
         {
             if (view is not BorderlessEntry)
             {
@@ -63,6 +69,12 @@ public sealed class BorderlessEntry : Entry
                 input.SetStyle("--maui-bg", "transparent");
                 input.SetStyle("padding-inline", "0");
             }
+#elif MACOS
+            // The text field's bezel, background and focus ring; the surrounding frame draws the chrome.
+            handler.PlatformView.Bordered = false;
+            handler.PlatformView.Bezeled = false;
+            handler.PlatformView.DrawsBackground = false;
+            handler.PlatformView.FocusRingType = AppKit.NSFocusRingType.None;
 #endif
         });
     }

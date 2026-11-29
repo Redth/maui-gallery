@@ -55,6 +55,7 @@ macOS, a `SwitchCompat` on Android and a `ToggleSwitch` on Windows, and the gall
 | Windows | Windows 10 version 1809 |
 | Web browsers (preview) | Current Chrome, Edge, Firefox and Safari |
 | Linux (preview) | GTK 4.14 or later; WebKitGTK 6.0 for WebView and BlazorWebView |
+| macOS, native AppKit (preview) | macOS 14 Sonoma |
 
 The browser version runs the same pages on WebAssembly through the community
 [Platform.Maui.Web](https://github.com/shinyorg/mauiplatforms) backend, which renders each control as an HTML element
@@ -66,6 +67,12 @@ The Linux version runs the same pages on GTK4 through the
 [Linux.Gtk4](https://github.com/dotnet/maui-labs/tree/main/platforms/Linux.Gtk4) backend from dotnet/maui-labs, which
 renders each control as a GTK widget (a `<Switch />` is a `GtkSwitch`), and BlazorWebView and WebView as WebKitGTK.
 The backend is experimental: pages that differ on Linux say what's missing and why.
+
+The native macOS version runs the same pages on AppKit through the
+[.NET MAUI macOS backend](https://github.com/dotnet/maui-labs/tree/main/platforms/MacOS) from .NET MAUI Labs: a
+`<Switch />` is an `NSSwitch` and menus are real `NSMenu`s, where the Mac Catalyst version uses the iPad's UIKit
+controls. The backend is in preview: pages that it doesn't fully support say what's missing, and the HybridWebView and
+Map pages explain why they can't run there yet.
 
 ## Build and run from source
 
@@ -103,6 +110,7 @@ Linux, run it with `sudo`.
 | Windows | Windows | `dotnet run --project src/MauiGallery -f net11.0-windows10.0.19041.0` |
 | Web browser | macOS, Windows or Linux | `dotnet run --project src/MauiGallery.Web` |
 | Linux (GTK4) | Linux (builds anywhere) | `dotnet run --project src/MauiGallery.Linux` |
+| macOS (AppKit) | macOS | `dotnet run --project src/MauiGallery.MacOS` |
 
 If more than one simulator, emulator or device is available, `dotnet run` asks which one to use. Add `--list-devices`
 to see them, or `--device <id>` to pick one. Running on a physical iPhone or iPad also needs an Apple developer account
