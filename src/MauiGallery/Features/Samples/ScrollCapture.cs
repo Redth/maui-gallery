@@ -43,6 +43,19 @@ internal static class ScrollCapture
         view.GestureRecognizers.Add(pointer);
     }
 
+    /// <summary>
+    /// Keeps the drags and flings that start on a scrolling list inside the list, so a list on a scrolling page
+    /// doesn't scroll the page once it reaches its first or last item. iOS and Mac already behave this way; on
+    /// Android the list otherwise hands the rest of every drag and fling to the page.
+    /// </summary>
+    public static void CaptureScrolls(ItemsView view)
+    {
+#if ANDROID
+        view.HandlerChanged += (_, _) => KeepScrollsInList(view);
+        KeepScrollsInList(view);
+#endif
+    }
+
     /// <summary>Prepares the scroll views around <paramref name="view"/> when it loads, and lets them go when it unloads.</summary>
     public static void Attach(View view)
     {
@@ -107,4 +120,52 @@ internal static class ScrollCapture
         }
 #endif
     }
+
+#if ANDROID
+    private static readonly ListDragCapture ListDrags = new();
+
+    private static void KeepScrollsInList(ItemsView view)
+    {
+        if (view.Handler?.PlatformView is not AndroidX.RecyclerView.Widget.RecyclerView list)
+        {
+            return;
+        }
+
+        list.RemoveOnItemTouchListener(ListDrags);
+        list.AddOnItemTouchListener(ListDrags);
+    }
+
+    /// <summary>
+    /// Decides as each touch starts on a list. A list that can scroll vertically turns off nested scrolling, which is
+    /// what passes the rest of a drag or fling on to the page's ScrollView, and asks the ScrollView not to take the
+    /// drag. A list that can't, such as a horizontal one or one whose items fit, keeps the default behavior and
+    /// leaves the page free to scroll. A RefreshView around the list would no longer see a pull from the top.
+    /// </summary>
+    private sealed class ListDragCapture : Java.Lang.Object, AndroidX.RecyclerView.Widget.RecyclerView.IOnItemTouchListener
+    {
+        public bool OnInterceptTouchEvent(AndroidX.RecyclerView.Widget.RecyclerView list, Android.Views.MotionEvent e)
+        {
+            // RecyclerView asks its touch listeners before it starts a nested scroll for this touch.
+            if (e.ActionMasked == Android.Views.MotionEventActions.Down)
+            {
+                var scrolls = list.CanScrollVertically(-1) || list.CanScrollVertically(1);
+                list.NestedScrollingEnabled = !scrolls;
+                if (scrolls)
+                {
+                    list.Parent?.RequestDisallowInterceptTouchEvent(true);
+                }
+            }
+
+            return false;
+        }
+
+        public void OnTouchEvent(AndroidX.RecyclerView.Widget.RecyclerView list, Android.Views.MotionEvent e)
+        {
+        }
+
+        public void OnRequestDisallowInterceptTouchEvent(bool disallowIntercept)
+        {
+        }
+    }
+#endif
 }
