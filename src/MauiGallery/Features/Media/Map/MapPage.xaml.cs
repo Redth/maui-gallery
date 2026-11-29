@@ -44,6 +44,13 @@ public sealed partial class MapPage : SamplePage
             PinsExample.Notice = "On Windows, pins have no labels or info windows, and MapClicked doesn't fire for taps on the map itself.";
             ShapesExample.Notice = "On Windows, the map doesn't draw polylines, polygons or circles yet.";
         }
+        else if (OperatingSystem.IsLinux())
+        {
+            // The GTK4 backend has no Map handler, and its Permissions throw, which would end the app when the switch
+            // asks for location access.
+            UserShowing.IsEnabled = false;
+            UserExample.Notice = "On Linux, the map doesn't draw yet and location permission can't be checked, so IsShowingUser is off.";
+        }
 
         if (MapAvailability.Check() != MapAvailabilityState.Available)
         {

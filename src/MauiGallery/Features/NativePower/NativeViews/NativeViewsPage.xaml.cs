@@ -79,6 +79,16 @@ public sealed partial class NativeViewsPage : SamplePage
             return picker;
         };
         PlatformOnlySample.Release = _ => _colorInputSubscription?.Dispose();
+#elif LINUX
+        PlatformOnlyCaption.Text = "Highlight color";
+        PlatformOnlySample.Create = _ =>
+        {
+            var button = Gtk.ColorDialogButton.New(Gtk.ColorDialog.New());
+            button.SetRgba(new Gdk.RGBA { Red = 1f, Green = 0.176f, Blue = 0.333f, Alpha = 1f });
+            button.OnNotify += OnColorButtonNotify;
+            return button;
+        };
+        PlatformOnlySample.Release = view => view.OnNotify -= OnColorButtonNotify;
 #endif
     }
 
@@ -99,5 +109,14 @@ public sealed partial class NativeViewsPage : SamplePage
 #elif WEB
     // The color input's "input" event subscription, released with the view.
     private IDisposable? _colorInputSubscription;
+#elif LINUX
+    private void OnColorButtonNotify(GObject.Object sender, GObject.Object.NotifySignalArgs e)
+    {
+        if (sender is Gtk.ColorDialogButton button && e.Pspec.GetName() == "rgba")
+        {
+            var rgba = button.GetRgba();
+            PlatformOnlyExample.Output = $"ColorDialogButton.Rgba: {new Color(rgba.Red, rgba.Green, rgba.Blue).ToArgbHex()}";
+        }
+    }
 #endif
 }

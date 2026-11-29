@@ -20,6 +20,7 @@ so code quality and visual polish both matter.
 | `src/MauiGallery/Features/Samples` | `SamplePage` base class, page header and related items. |
 | `src/MauiGallery/Features/Controls/...` | One folder per sample page, with a `Snippets` folder for its code. |
 | `src/MauiGallery.Web` | The browser head (WebAssembly, [Platform.Maui.Web](https://github.com/shinyorg/mauiplatforms)). Links the app's XAML and C#; `Platforms/Web` holds its platform code. Published to GitHub Pages by `.github/workflows/web.yml`. |
+| `src/MauiGallery.Linux` | The Linux head (GTK4, [dotnet/maui-labs Linux.Gtk4](https://github.com/dotnet/maui-labs/tree/main/platforms/Linux.Gtk4)). Links the app's XAML, C# and Razor components; `Platforms/Linux` holds its platform code, including `LinuxPlatformNotes`. Built by `.github/workflows/linux.yml`. |
 | `src/MauiGallery.Core` | Platform-agnostic logic (catalog model, search, snippet templates, syntax highlighting). No MAUI dependency. |
 | `tests/MauiGallery.Core.Tests` | xUnit v3 tests for `MauiGallery.Core` (Microsoft.Testing.Platform). |
 | `.github/skills` | Agent skills from [dotnet/maui-labs](https://github.com/dotnet/maui-labs) (installed with `maui ai init`) and the repo's own `add-gallery-sample`. |
@@ -31,6 +32,7 @@ so code quality and visual polish both matter.
 ```bash
 dotnet test tests/MauiGallery.Core.Tests                     # fast unit tests, run first
 dotnet build src/MauiGallery -f net11.0-maccatalyst            # or net11.0-ios / net11.0-android
+dotnet build src/MauiGallery.Linux                             # the Linux (GTK4) head, builds on any OS
 ```
 
 Warnings are errors (analyzers, code style, XAML compilation and trimming). Fix the cause; do not suppress

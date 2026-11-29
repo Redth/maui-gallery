@@ -54,12 +54,18 @@ macOS, a `SwitchCompat` on Android and a `ToggleSwitch` on Windows, and the gall
 | Android | 7.0 (API 24) |
 | Windows | Windows 10 version 1809 |
 | Web browsers (preview) | Current Chrome, Edge, Firefox and Safari |
+| Linux (preview) | GTK 4.14 or later; WebKitGTK 6.0 for WebView and BlazorWebView |
 
 The browser version runs the same pages on WebAssembly through the community
 [Platform.Maui.Web](https://github.com/shinyorg/mauiplatforms) backend, which renders each control as an HTML element
 (a `<Switch />` is an `<input type="checkbox" role="switch">`). BlazorWebView needs a native web view, so its page
 explains that instead, and the Permissions and File picker samples hit APIs .NET MAUI's platform-neutral build
 doesn't implement yet.
+
+The Linux version runs the same pages on GTK4 through the
+[Linux.Gtk4](https://github.com/dotnet/maui-labs/tree/main/platforms/Linux.Gtk4) backend from dotnet/maui-labs, which
+renders each control as a GTK widget (a `<Switch />` is a `GtkSwitch`), and BlazorWebView and WebView as WebKitGTK.
+The backend is experimental: pages that differ on Linux say what's missing and why.
 
 ## Build and run from source
 
@@ -69,6 +75,7 @@ doesn't implement yet.
 - For iOS and macOS: a Mac with Xcode 27.2.
 - For Android: a JDK (21 recommended) and the Android SDK, plus an emulator or a device.
 - For Windows: a Windows PC.
+- For Linux: GTK 4 and WebKitGTK 6.0, for example `sudo apt install libgtk-4-1 libwebkitgtk-6.0-4` on Ubuntu 24.04.
 
 The [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation) walks you through
 each of these. To use an IDE, install [Visual Studio 2026](https://visualstudio.microsoft.com/) on Windows, or
@@ -95,6 +102,7 @@ Linux, run it with `sudo`.
 | Android emulator or device | macOS, Windows or Linux | `dotnet run --project src/MauiGallery -f net11.0-android` |
 | Windows | Windows | `dotnet run --project src/MauiGallery -f net11.0-windows10.0.19041.0` |
 | Web browser | macOS, Windows or Linux | `dotnet run --project src/MauiGallery.Web` |
+| Linux (GTK4) | Linux (builds anywhere) | `dotnet run --project src/MauiGallery.Linux` |
 
 If more than one simulator, emulator or device is available, `dotnet run` asks which one to use. Add `--list-devices`
 to see them, or `--device <id>` to pick one. Running on a physical iPhone or iPad also needs an Apple developer account

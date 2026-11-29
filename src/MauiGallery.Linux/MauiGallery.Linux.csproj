@@ -1,0 +1,95 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <!--
+    The gallery on Linux, through the GTK4 backend from dotnet/maui-labs
+    (https://github.com/dotnet/maui-labs/tree/main/platforms/Linux.Gtk4). Every control is a real GTK4 widget laid out
+    by .NET MAUI. The Razor SDK compiles the .razor components of the BlazorWebView sample, which runs on WebKitGTK.
+
+    This project links the app's XAML, C# and Razor components from ../MauiGallery, leaving the Platforms folder and
+    MauiProgram.cs behind, and adds its own startup (Program.cs, MauiProgram.cs) and Platforms/Linux code. The
+    HybridWebView page (the backend has no handler for it yet) and the Permissions page (its Permissions throw) are
+    replaced by ones in Platforms/Linux that explain why.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>MauiGallery</RootNamespace>
+    <AssemblyName>MauiGallery</AssemblyName>
+    <ApplicationTitle>.NET MAUI Gallery</ApplicationTitle>
+    <ApplicationId>com.jfversluis.mauigallery</ApplicationId>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <IsPackable>false</IsPackable>
+
+    <MauiXamlInflator>SourceGen</MauiXamlInflator>
+    <MauiStrictXamlCompilation>true</MauiStrictXamlCompilation>
+    <!-- Resources come from the app project, below. -->
+    <EnableDefaultMauiResourceItems>false</EnableDefaultMauiResourceItems>
+    <!-- The app's .css files are web content (HybridWebView, BlazorWebView), not .NET MAUI style sheets. -->
+    <EnableDefaultCssItems>false</EnableDefaultCssItems>
+
+    <!--
+      Warnings the shared code raises only in this head:
+      - IL2026: with no target platform at compile time, the XAML source generator emits the runtime
+        OnPlatformExtension and OnIdiomExtension instead of resolving them.
+      - IDE0005: usings that only the native #if branches need.
+    -->
+    <NoWarn>$(NoWarn);IL2026;IDE0005</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The GTK4 backend is Linux-only, and so is this head, like the backend's own sample. -->
+    <AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatformAttribute">
+      <_Parameter1>linux</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\MauiGallery\**\*.cs"
+             Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\MauiProgram.cs;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\HybridWebView\**;..\MauiGallery\Features\PlatformApis\Permissions\PermissionsPage.xaml.cs"
+             Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <MauiXaml Include="..\MauiGallery\**\*.xaml"
+              Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\HybridWebView\**;..\MauiGallery\Features\PlatformApis\Permissions\PermissionsPage.xaml"
+              Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- The BlazorWebView package's build targets read .razor files as RazorComponent items, not Content. -->
+    <RazorComponent Include="..\MauiGallery\**\*.razor"
+                    Exclude="..\MauiGallery\obj\**;..\MauiGallery\bin\**"
+                    Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\MauiGallery\Features\**\*.xaml.txt;..\MauiGallery\Features\**\*.cs.txt"
+                      LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="..\MauiGallery\Features\Media\Image\Assets\night_sky.png"
+                      LogicalName="MauiGallery.Images.night_sky.png" />
+    <!-- BlazorWebView's host page and styles. The GTK BlazorWebView serves them from the output folder. -->
+    <Content Include="..\MauiGallery\wwwroot\**"
+             Link="wwwroot\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" />
+
+    <MauiIcon Include="..\MauiGallery\Resources\AppIcon\appicon.svg" />
+    <MauiImage Include="..\MauiGallery\Resources\Images\*" />
+    <MauiFont Include="..\MauiGallery\Resources\Fonts\*" />
+    <MauiAsset Include="..\MauiGallery\Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" />
+    <PackageReference Include="Microsoft.Maui.Controls.Maps" />
+    <PackageReference Include="Microsoft.Maui.Controls.Foldable" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="IconFont.Maui.FluentIcons" />
+    <PackageReference Include="Microsoft.Maui.Platforms.Linux.Gtk4" />
+    <PackageReference Include="Microsoft.Maui.Platforms.Linux.Gtk4.Essentials" />
+    <PackageReference Include="Microsoft.Maui.Platforms.Linux.Gtk4.BlazorWebView" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" />
+    <PackageReference Include="Microsoft.Maui.DevFlow.Agent.Gtk" />
+    <PackageReference Include="Microsoft.Maui.DevFlow.Blazor.Gtk" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MauiGallery.Core\MauiGallery.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -5,7 +5,9 @@ namespace MauiGallery.Features.Controls.Menus;
 /// <summary>Helpers the menu samples share: shortcut text for the current platform, and menu bar refreshes.</summary>
 internal static class MenuShortcuts
 {
-    public static ShortcutStyle Style => DeviceInfo.Platform == DevicePlatform.WinUI ? ShortcutStyle.Windows : ShortcutStyle.Mac;
+    // Windows and Linux (GTK) both write shortcuts as Ctrl+Shift+K.
+    public static ShortcutStyle Style =>
+        DeviceInfo.Platform == DevicePlatform.WinUI || OperatingSystem.IsLinux() ? ShortcutStyle.Windows : ShortcutStyle.Mac;
 
     /// <summary>The primary modifier: Command on Mac, Control everywhere else.</summary>
     public static KeyboardAcceleratorModifiers Primary =>

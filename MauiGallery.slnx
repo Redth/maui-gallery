@@ -3,6 +3,7 @@
     <Project Path="src/MauiGallery/MauiGallery.csproj" />
     <Project Path="src/MauiGallery.Core/MauiGallery.Core.csproj" />
     <Project Path="src/MauiGallery.Web/MauiGallery.Web.csproj" />
+    <Project Path="src/MauiGallery.Linux/MauiGallery.Linux.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MauiGallery.Core.Tests/MauiGallery.Core.Tests.csproj" />
