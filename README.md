@@ -69,7 +69,8 @@ backend. The backends are new, so pages that work differently on one of them say
   (a `<Switch />` is an `<input type="checkbox" role="switch">`). BlazorWebView needs a native web view, and the
   Permissions and File picker samples use APIs that .NET MAUI's platform-neutral build doesn't implement yet, so those
   pages explain that instead. Each push to `main` publishes it to
-  [GitHub Pages](https://gallery.dotnetmaui.com).
+  [GitHub Pages](https://gallery.dotnetmaui.com). Link previews reuse the README hero, published as
+  `social-preview.png`; their Open Graph and Twitter/X metadata lives in `src/MauiGallery.Web/wwwroot/index.html`.
 - **Linux** (`src/MauiGallery.Linux`): the pages run on GTK4 through the
   [Linux.Gtk4](https://github.com/dotnet/maui-labs/tree/main/platforms/Linux.Gtk4) backend from .NET MAUI Labs, which
   renders each control as a GTK widget (a `<Switch />` is a `GtkSwitch`), and WebView and BlazorWebView as WebKitGTK.
