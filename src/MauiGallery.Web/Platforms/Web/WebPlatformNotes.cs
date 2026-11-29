@@ -3,8 +3,7 @@ using MauiGallery.Services;
 namespace MauiGallery;
 
 /// <summary>
-/// What differs on the pages of the browser version, and why. The page header shows the note above the samples, and a
-/// page that can't open in the browser at all shows it in a dialog instead.
+/// What differs on the pages of the browser version, and why. The page header shows the note above the samples.
 /// </summary>
 internal sealed class WebPlatformNotes : IPlatformNotes
 {
