@@ -1,9 +1,28 @@
 name: CI
 
+# Skip documentation and agent-only changes, but always build when app resources change.
 on:
   push:
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - '!.github/assets/**'
+      - '!.github/skills/**'
+      - '!.maui/ai-assets.json'
+      - 'src/**/Resources/**'
+      - 'src/**/wwwroot/**'
   pull_request:
     branches: [main]
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - '!.github/assets/**'
+      - '!.github/skills/**'
+      - '!.maui/ai-assets.json'
+      - 'src/**/Resources/**'
+      - 'src/**/wwwroot/**'
   workflow_dispatch:
 
 permissions:
