@@ -34,6 +34,7 @@ jobs:
           global-json-file: global.json
       - name: Select Xcode
         run: sudo xcode-select --switch /Applications/Xcode_${{ env.XCODE_VERSION }}.app
-      # The backend comes from NuGet; the macos workload provides the AppKit bindings and app bundling.
-      - run: dotnet workload install macos
+      # The backend comes from NuGet; the macos workload provides the AppKit bindings and app bundling, and the maui
+      # workload the .NET MAUI SDK that UseMaui needs (as dotnet/maui-labs installs for its AppKit samples).
+      - run: dotnet workload install maui macos
       - run: dotnet build src/MauiGallery.MacOS -f net11.0-macos --configuration Release
