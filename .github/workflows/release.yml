@@ -548,6 +548,17 @@ jobs:
             -p:AppImageToolPath="$GITHUB_WORKSPACE/eng/release/appimagetool-wrapper.sh" \
             -p:AppImageOutputDir="$RUNNER_TEMP/release-assets" \
             -p:AppImageFileName="MauiGallery-$VERSION-$BUILD-$RID.AppImage"
+          image="$RUNNER_TEMP/release-assets/MauiGallery-$VERSION-$BUILD-$RID.AppImage"
+          zsync="$image.zsync"
+          if [[ ! -s "$zsync" ]]; then
+            # zsyncmake writes its sidecar into the current working directory.
+            generated_zsync="$(find "$GITHUB_WORKSPACE" "$RUNNER_TEMP" -type f -name "$(basename "$zsync")" -print -quit)"
+            if [[ -z "$generated_zsync" ]]; then
+              echo "::error::The AppImage update metadata was not generated."
+              exit 1
+            fi
+            mv "$generated_zsync" "$zsync"
+          fi
       - name: Verify and launch the AppImage
         env:
           BUILD: ${{ needs.version.outputs.build }}
