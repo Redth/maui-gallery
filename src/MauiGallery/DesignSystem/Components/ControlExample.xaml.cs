@@ -464,7 +464,9 @@ public partial class ControlExample : ContentView
     {
         var rtl = StageHost.FlowDirection != FlowDirection.RightToLeft;
         var itemsViews = StageHost.GetVisualTreeDescendants().OfType<ItemsView>().ToList();
-        var carouselPositions = itemsViews.OfType<CarouselView>().Select(c => (Carousel: c, c.Position)).ToList();
+        var carouselPositions = OperatingSystem.IsIOS() // Mac Catalyst too
+            ? itemsViews.OfType<CarouselView>().Where(c => c.Loop).Select(c => (Carousel: c, c.Position)).ToList()
+            : [];
 
         // Explicitly LeftToRight, not back to MatchParent: on iOS and Mac Catalyst, .NET MAUI only passes an explicit
         // direction on to child views, so after MatchParent the sample would keep its inherited right-to-left layout.
@@ -483,7 +485,8 @@ public partial class ControlExample : ContentView
     /// every item.</item>
     /// <item>The list loses its selection on screen (the selected item stays selected, but leaves its Selected visual
     /// state). Mapping the selection again restores it.</item>
-    /// <item>A CarouselView with Loop moves to another item. Scrolling back to its position undoes that.</item>
+    /// <item>A CarouselView with Loop moves to another item. Setting its position back undoes that, though its
+    /// CurrentItemChanged and PositionChanged events still report the detour.</item>
     /// </list>
     /// </summary>
     private void RefreshItemsViewsFlowDirection(
@@ -502,7 +505,13 @@ public partial class ControlExample : ContentView
 
         foreach (var (carousel, position) in carouselPositions)
         {
-            Dispatcher.Dispatch(() => carousel.ScrollTo(position, animate: false));
+            Dispatcher.Dispatch(() =>
+            {
+                if (carousel.Position != position)
+                {
+                    carousel.Position = position;
+                }
+            });
         }
     }
 }
