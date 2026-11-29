@@ -21,7 +21,7 @@ versions run the same pages [in a web browser, on Linux and on native macOS](#pr
 > [!NOTE]
 > The .NET MAUI Gallery isn't in the app stores yet. Until then, you can
 > [build and run it from source](#build-and-run-from-source), or
-> **[try it in your browser](https://jfversluis.github.io/maui-gallery/)**.
+> **[try it in your browser](https://gallery.dotnetmaui.com)**.
 
 ## Features
 
