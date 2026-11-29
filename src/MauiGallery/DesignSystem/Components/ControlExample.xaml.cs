@@ -467,8 +467,22 @@ public partial class ControlExample : ContentView
         // Explicitly LeftToRight, not back to MatchParent: on iOS and Mac Catalyst, .NET MAUI only passes an explicit
         // direction on to child views, so after MatchParent the sample would keep its inherited right-to-left layout.
         StageHost.FlowDirection = rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        RefreshItemsViewsFlowDirection();
         RtlButton.Text = rtl ? "RTL" : "LTR";
         RtlButton.Style = (Style)Resources[rtl ? "SegmentButtonSelected" : "SegmentButton"];
         SemanticProperties.SetDescription(RtlButton, rtl ? "Layout direction: right to left" : "Layout direction: left to right");
+    }
+
+    /// <summary>
+    /// Applies the stage's new direction to the lists on it again. On iOS and Mac Catalyst, .NET MAUI 11 updates a
+    /// CollectionView before the view around it, so its items take the previous direction, and recycled items mix
+    /// both after scrolling. Mapping the direction once more, now that the stage has it, mirrors every item.
+    /// </summary>
+    private void RefreshItemsViewsFlowDirection()
+    {
+        foreach (var itemsView in StageHost.GetVisualTreeDescendants().OfType<ItemsView>())
+        {
+            itemsView.Handler?.UpdateValue(nameof(IView.FlowDirection));
+        }
     }
 }
