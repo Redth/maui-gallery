@@ -30,8 +30,7 @@
 
     <!--
       Warnings the shared code raises only in this head:
-      - CA1416: IconFont.Maui.FluentIcons (below) is built for the native platforms and marked as such, so every glyph
-        constant reads as platform-specific. Drop this once the package has a net10.0 build.
+      - CA1416: the GTK4 backend marks its APIs as Linux-only, and this head targets plain net11.0.
       - IL2026: with no target platform at compile time, the XAML source generator emits the runtime
         OnPlatformExtension and OnIdiomExtension instead of resolving them.
       - IDE0005: usings that only the native #if branches need.
@@ -71,6 +70,7 @@
     <PackageReference Include="Microsoft.Maui.Controls.Maps" />
     <PackageReference Include="Microsoft.Maui.Controls.Foldable" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="IconFont.Maui.FluentIcons" />
     <PackageReference Include="Microsoft.Maui.Platforms.Linux.Gtk4" />
     <PackageReference Include="Microsoft.Maui.Platforms.Linux.Gtk4.Essentials" />
     <PackageReference Include="Microsoft.Maui.Platforms.Linux.Gtk4.BlazorWebView" />
@@ -80,24 +80,6 @@
     <PackageReference Include="Microsoft.Extensions.Logging.Debug" />
     <PackageReference Include="Microsoft.Maui.DevFlow.Agent.Gtk" />
     <PackageReference Include="Microsoft.Maui.DevFlow.Blazor.Gtk" />
-  </ItemGroup>
-
-  <!--
-    IconFont.Maui.FluentIcons ships its assembly for the native target frameworks only, but the assembly is plain .NET
-    MAUI code (glyph constants and UseFluentIcons). Download the package without restoring it, reference one of its
-    builds, and register its fonts the way its build targets do on the other platforms.
-  -->
-  <PropertyGroup>
-    <FluentIconsVersion>1.1.1</FluentIconsVersion>
-    <FluentIconsRoot>$(NuGetPackageRoot)iconfont.maui.fluenticons/$(FluentIconsVersion)/</FluentIconsRoot>
-  </PropertyGroup>
-  <ItemGroup>
-    <PackageDownload Include="IconFont.Maui.FluentIcons" Version="[$(FluentIconsVersion)]" />
-    <Reference Include="IconFont.Maui.FluentIcons" HintPath="$(FluentIconsRoot)lib/net10.0-android36.0/IconFont.Maui.FluentIcons.dll" />
-    <MauiFont Include="$(FluentIconsRoot)buildTransitive/Fonts/FluentSystemIcons-Regular.ttf" Alias="FluentIcons" />
-    <MauiFont Include="$(FluentIconsRoot)buildTransitive/Fonts/FluentSystemIcons-Filled.ttf" Alias="FluentIconsFilled" />
-    <MauiFont Include="$(FluentIconsRoot)buildTransitive/Fonts/FluentSystemIcons-Light.ttf" Alias="FluentIconsLight" />
-    <MauiFont Include="$(FluentIconsRoot)buildTransitive/Fonts/FluentSystemIcons-Resizable.ttf" Alias="FluentIconsResizable" />
   </ItemGroup>
 
   <ItemGroup>
