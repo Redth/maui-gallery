@@ -1,0 +1,18 @@
+<SamplePage x:Class="MauiGallery.Features.PlatformApis.PermissionsPage"
+            x:DataType="SamplePageViewModel">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageContent}">
+            <!-- The header shows the Linux note: why the samples can't run here. -->
+            <ControlPageHeader />
+
+            <!-- Gallery chrome, not a sample: the Linux head's stand-in for the Permissions page. -->
+            <Border Style="{StaticResource Card}" Padding="20">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Try it on another platform" Style="{StaticResource TextBodyStrong}" />
+                    <Label Style="{StaticResource TextBodySecondary}"
+                           Text="These samples check and request permissions with Permissions.CheckStatusAsync and RequestAsync, which the GTK4 backend doesn't implement yet. Run the gallery on iOS, Android, Mac or Windows to try them." />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</SamplePage>

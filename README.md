@@ -54,7 +54,7 @@ macOS, a `SwitchCompat` on Android and a `ToggleSwitch` on Windows, and the gall
 | Android | 7.0 (API 24) |
 | Windows | Windows 10 version 1809 |
 | Web browsers (preview) | Current Chrome, Edge, Firefox and Safari |
-| Linux (preview) | GTK 4.12 or later; WebKitGTK 6.0 for WebView and BlazorWebView |
+| Linux (preview) | GTK 4.14 or later; WebKitGTK 6.0 for WebView and BlazorWebView |
 
 The browser version runs the same pages on WebAssembly through the community
 [Platform.Maui.Web](https://github.com/shinyorg/mauiplatforms) backend, which renders each control as an HTML element

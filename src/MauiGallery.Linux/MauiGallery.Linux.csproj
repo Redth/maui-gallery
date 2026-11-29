@@ -4,9 +4,10 @@
     (https://github.com/dotnet/maui-labs/tree/main/platforms/Linux.Gtk4). Every control is a real GTK4 widget laid out
     by .NET MAUI. The Razor SDK compiles the .razor components of the BlazorWebView sample, which runs on WebKitGTK.
 
-    This project owns no pages: it links the app's XAML, C# and Razor components from ../MauiGallery, leaving the
-    Platforms folder, MauiProgram.cs and the HybridWebView sample (the backend has no handler for it yet) behind, and
-    adds its own startup (Program.cs, MauiProgram.cs) and the Platforms/Linux partial class implementations.
+    This project links the app's XAML, C# and Razor components from ../MauiGallery, leaving the Platforms folder and
+    MauiProgram.cs behind, and adds its own startup (Program.cs, MauiProgram.cs) and Platforms/Linux code. The
+    HybridWebView page (the backend has no handler for it yet) and the Permissions page (its Permissions throw) are
+    replaced by ones in Platforms/Linux that explain why.
   -->
 
   <PropertyGroup>
@@ -40,10 +41,10 @@
 
   <ItemGroup>
     <Compile Include="..\MauiGallery\**\*.cs"
-             Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\MauiProgram.cs;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\HybridWebView\**"
+             Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\MauiProgram.cs;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\HybridWebView\**;..\MauiGallery\Features\PlatformApis\Permissions\PermissionsPage.xaml.cs"
              Link="%(RecursiveDir)%(Filename)%(Extension)" />
     <MauiXaml Include="..\MauiGallery\**\*.xaml"
-              Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\HybridWebView\**"
+              Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\HybridWebView\**;..\MauiGallery\Features\PlatformApis\Permissions\PermissionsPage.xaml"
               Link="%(RecursiveDir)%(Filename)%(Extension)" />
     <!-- The BlazorWebView package's build targets read .razor files as RazorComponent items, not Content. -->
     <RazorComponent Include="..\MauiGallery\**\*.razor"
