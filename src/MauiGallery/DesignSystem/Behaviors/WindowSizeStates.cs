@@ -4,7 +4,9 @@ namespace MauiGallery.DesignSystem.Behaviors;
 
 /// <summary>
 /// Moves an element between the <c>Compact</c>, <c>Medium</c> and <c>Expanded</c> visual states as its window is resized,
-/// using the <see cref="Breakpoints"/> the rest of the app uses.
+/// using the <see cref="Breakpoints"/> the rest of the app uses. It also moves it to the state named after the window's
+/// <see cref="NavigationChrome"/> (<c>Tabs</c>, <c>FlyoutSidebar</c> or <c>DockedSidebar</c>), for elements that
+/// depend on whether a tab bar is shown rather than on the width alone; elements without those states ignore them.
 /// </summary>
 /// <remarks>
 /// This replaces <see cref="AdaptiveTrigger"/> in shared styles. MAUI gives every element that uses a style the same
@@ -85,6 +87,7 @@ public static class WindowSizeStates
         if (window.Width > 0)
         {
             VisualStateManager.GoToState(element, Breakpoints.Classify(window.Width).ToString());
+            VisualStateManager.GoToState(element, Breakpoints.ChromeFor(window.Width, window.Height, AppShell.IsDesktop).ToString());
         }
     }
 
