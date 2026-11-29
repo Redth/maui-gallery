@@ -2,29 +2,37 @@
              x:DataType="AllControlsViewModel"
              Title="All controls"
              Style="{StaticResource PageChrome}">
-    <ScrollView>
-        <VerticalStackLayout Style="{StaticResource PageContent}" Spacing="32">
-            <VerticalStackLayout Spacing="8">
-                <Label Text="All controls" Style="{StaticResource TextTitle1}" />
-                <Label Text="{$'{ItemCount} pages of controls, APIs and guidance. Every sample runs live on this device.'}"
-                       Style="{StaticResource TextBodySecondary}" />
+    <CollectionView ItemsSource="{Sections}" AutomationId="all-controls-list">
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="{StaticResource Space32}" />
+        </CollectionView.ItemsLayout>
+        <CollectionView.Header>
+            <VerticalStackLayout Style="{StaticResource PageListItem}">
+                <VerticalStackLayout Spacing="8" Padding="0,12,0,32">
+                    <Label Text="All controls" Style="{StaticResource TextTitle1}" />
+                    <Label Text="{$'{ItemCount} pages of controls, APIs and guidance. Every sample runs live on this device.'}"
+                           Style="{StaticResource TextBodySecondary}" />
+                </VerticalStackLayout>
             </VerticalStackLayout>
-            <VerticalStackLayout BindableLayout.ItemsSource="{Sections}" Spacing="32">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="CategorySection">
-                        <VerticalStackLayout Spacing="12">
-                            <SectionHeader Title="{Category.Title}" />
-                            <AdaptiveGrid MinItemWidth="260" BindableLayout.ItemsSource="{Items}">
-                                <BindableLayout.ItemTemplate>
-                                    <DataTemplate x:DataType="GalleryItem">
-                                        <ItemCard Command="{Binding OpenItemCommand, Source={RelativeSource AncestorType={x:Type AllControlsViewModel}}, x:DataType=AllControlsViewModel}" />
-                                    </DataTemplate>
-                                </BindableLayout.ItemTemplate>
-                            </AdaptiveGrid>
-                        </VerticalStackLayout>
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
-            </VerticalStackLayout>
-        </VerticalStackLayout>
-    </ScrollView>
+        </CollectionView.Header>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="CategorySection">
+                <VerticalStackLayout Style="{StaticResource PageListItem}" Spacing="12">
+                    <SectionHeader Title="{Category.Title}" />
+                    <AdaptiveGrid MinItemWidth="260" BindableLayout.ItemsSource="{Items}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="GalleryItem">
+                                <ItemCard Command="{Binding OpenItemCommand, Source={RelativeSource AncestorType={x:Type AllControlsViewModel}}, x:DataType=AllControlsViewModel}" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </AdaptiveGrid>
+                </VerticalStackLayout>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+        <CollectionView.FooterTemplate>
+            <DataTemplate x:DataType="x:Object">
+                <ContentView Style="{StaticResource PageListFooter}" />
+            </DataTemplate>
+        </CollectionView.FooterTemplate>
+    </CollectionView>
 </ContentPage>
