@@ -1,3 +1,4 @@
+using MauiGallery.Core.Navigation;
 using MauiGallery.Features.Catalog;
 using MauiGallery.Features.Chrome;
 using MauiGallery.Features.Home;
@@ -62,6 +63,13 @@ public static class GalleryServices
         {
             services.AddTransient(item.PageType);
             Routing.RegisterRoute(item.Id, item.PageType);
+
+            // Some IDs can't be pushed with a relative route; those pages get a second route that can.
+            var pushRoute = ItemRoutes.ForPush(item.Id);
+            if (pushRoute != item.Id)
+            {
+                Routing.RegisterRoute(pushRoute, item.PageType);
+            }
         }
 
         return services;
