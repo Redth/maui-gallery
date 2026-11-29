@@ -14,12 +14,14 @@ show what it can do, running on your phone, tablet or computer. Try a control, c
 C# update, and copy the code into your app.
 
 Samples render with each platform's **own native controls**. The same `<Switch />` becomes a `UISwitch` on iOS and
-macOS, a `SwitchCompat` on Android and a `ToggleSwitch` on Windows, and the gallery shows you which one.
+macOS, a `SwitchCompat` on Android and a `ToggleSwitch` on Windows, and the gallery shows you which one. Preview
+versions run the same pages [in a web browser, on Linux and on native macOS](#preview-platforms), where that
+`<Switch />` is an HTML switch, a `GtkSwitch` and an `NSSwitch`.
 
 > [!NOTE]
 > The .NET MAUI Gallery isn't in the app stores yet. Until then, you can
 > [build and run it from source](#build-and-run-from-source), or
-> **[try it in your browser](https://jfversluis.github.io/maui-gallery/)**.
+> **[try it in your browser](https://gallery.dotnetmaui.com)**.
 
 ## Features
 
@@ -57,22 +59,26 @@ macOS, a `SwitchCompat` on Android and a `ToggleSwitch` on Windows, and the gall
 | Linux (preview) | GTK 4.14 or later; WebKitGTK 6.0 for WebView and BlazorWebView |
 | macOS, native AppKit (preview) | macOS 14 Sonoma |
 
-The browser version runs the same pages on WebAssembly through the community
-[Platform.Maui.Web](https://github.com/shinyorg/mauiplatforms) backend, which renders each control as an HTML element
-(a `<Switch />` is an `<input type="checkbox" role="switch">`). BlazorWebView needs a native web view, so its page
-explains that instead, and the Permissions and File picker samples hit APIs .NET MAUI's platform-neutral build
-doesn't implement yet.
+### Preview platforms
 
-The Linux version runs the same pages on GTK4 through the
-[Linux.Gtk4](https://github.com/dotnet/maui-labs/tree/main/platforms/Linux.Gtk4) backend from dotnet/maui-labs, which
-renders each control as a GTK widget (a `<Switch />` is a `GtkSwitch`), and BlazorWebView and WebView as WebKitGTK.
-The backend is experimental: pages that differ on Linux say what's missing and why.
+The preview versions are separate app projects that compile the gallery's shared pages against a different .NET MAUI
+backend. The backends are new, so pages that work differently on one of them say what's missing and why.
 
-The native macOS version runs the same pages on AppKit through the
-[.NET MAUI macOS backend](https://github.com/dotnet/maui-labs/tree/main/platforms/MacOS) from .NET MAUI Labs: a
-`<Switch />` is an `NSSwitch` and menus are real `NSMenu`s, where the Mac Catalyst version uses the iPad's UIKit
-controls. The backend is in preview: pages that it doesn't fully support say what's missing, and the HybridWebView and
-Map pages explain why they can't run there yet.
+- **Web browsers** (`src/MauiGallery.Web`): the pages run on WebAssembly through the community
+  [Platform.Maui.Web](https://github.com/shinyorg/mauiplatforms) backend, which renders each control as an HTML element
+  (a `<Switch />` is an `<input type="checkbox" role="switch">`). BlazorWebView needs a native web view, and the
+  Permissions and File picker samples use APIs that .NET MAUI's platform-neutral build doesn't implement yet, so those
+  pages explain that instead. Each push to `main` publishes it to
+  [GitHub Pages](https://gallery.dotnetmaui.com).
+- **Linux** (`src/MauiGallery.Linux`): the pages run on GTK4 through the
+  [Linux.Gtk4](https://github.com/dotnet/maui-labs/tree/main/platforms/Linux.Gtk4) backend from .NET MAUI Labs, which
+  renders each control as a GTK widget (a `<Switch />` is a `GtkSwitch`), and WebView and BlazorWebView as WebKitGTK.
+  The backend is experimental: pages that differ on Linux say what's missing and why.
+- **macOS, native AppKit** (`src/MauiGallery.MacOS`): the pages run on AppKit through the
+  [.NET MAUI macOS backend](https://github.com/dotnet/maui-labs/tree/main/platforms/MacOS) from .NET MAUI Labs. A
+  `<Switch />` is an `NSSwitch` and menus are real `NSMenu`s, where the Mac Catalyst version uses the iPad's UIKit
+  controls. The backend is in preview: pages that it doesn't fully support say what's missing, and the HybridWebView
+  and Map pages explain why they can't run there yet.
 
 ## Build and run from source
 
@@ -108,9 +114,12 @@ Linux, run it with `sudo`.
 | iOS simulator | macOS | `dotnet run --project src/MauiGallery -f net11.0-ios` |
 | Android emulator or device | macOS, Windows or Linux | `dotnet run --project src/MauiGallery -f net11.0-android` |
 | Windows | Windows | `dotnet run --project src/MauiGallery -f net11.0-windows10.0.19041.0` |
-| Web browser | macOS, Windows or Linux | `dotnet run --project src/MauiGallery.Web` |
-| Linux (GTK4) | Linux (builds anywhere) | `dotnet run --project src/MauiGallery.Linux` |
-| macOS (AppKit) | macOS | `dotnet run --project src/MauiGallery.MacOS` |
+| Web browser (preview) | macOS, Windows or Linux | `dotnet run --project src/MauiGallery.Web` |
+| Linux, GTK4 (preview) | Linux (builds anywhere) | `dotnet run --project src/MauiGallery.Linux` |
+| macOS, native AppKit (preview) | macOS | `dotnet run --project src/MauiGallery.MacOS` |
+
+Before running the native AppKit version, also run `dotnet workload restore src/MauiGallery.MacOS` to install its
+`macos` workload. Use `sudo` if .NET is installed system-wide, as in step 2.
 
 If more than one simulator, emulator or device is available, `dotnet run` asks which one to use. Add `--list-devices`
 to see them, or `--device <id>` to pick one. Running on a physical iPhone or iPad also needs an Apple developer account
