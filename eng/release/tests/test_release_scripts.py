@@ -242,6 +242,29 @@ class ReleaseHelperTests(unittest.TestCase):
                 "output.AppImage",
             ],
         )
+        subprocess.run(
+            [
+                "bash",
+                str(APPIMAGETOOL_WRAPPER),
+                "--appimage-extract-and-run",
+                "--no-appstream",
+                "AppDir",
+                "output.AppImage",
+            ],
+            env=env,
+            check=True,
+        )
+        self.assertEqual(
+            args_file.read_text().splitlines(),
+            [
+                "--appimage-extract-and-run",
+                "--updateinformation",
+                "gh-releases-zsync|owner|repo|latest|App-*.AppImage.zsync",
+                "--no-appstream",
+                "AppDir",
+                "output.AppImage",
+            ],
+        )
 
     def test_dmg_creation_retries_and_times_out_hung_attempts(self):
         app = self.temp_path / "MAUI Gallery.app"
