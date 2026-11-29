@@ -2,14 +2,9 @@ using CommunityToolkit.Mvvm.Messaging;
 using IconFont.Maui.FluentIcons;
 using MauiGallery.DesignSystem.Components;
 using MauiGallery.Features.Catalog;
-using MauiGallery.Features.Chrome;
-using MauiGallery.Features.Home;
 using MauiGallery.Features.Media;
 using MauiGallery.Features.NativePower;
 using MauiGallery.Features.PlatformApis;
-using MauiGallery.Features.Samples;
-using MauiGallery.Features.Search;
-using MauiGallery.Features.Settings;
 using MauiGallery.Services;
 using Microsoft.Maui.Foldable;
 using Microsoft.Maui.Platforms.MacOS.Essentials;
@@ -73,51 +68,9 @@ public static class MauiProgram
     }
 
     // Preferences, Browser, Clipboard, AppInfo and DeviceInfo come from AddMacOSEssentials: the static facades only
-    // reach the AppKit implementations once the app is built.
+    // reach the AppKit implementations once the app is built. So only the messenger and the macOS page notes are
+    // registered here; GalleryServices registers the rest.
     private static IServiceCollection AddPlatformServices(this IServiceCollection services) => services
-        .AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
-
-    private static IServiceCollection AddAppServices(this IServiceCollection services, GalleryCatalog catalog) => services
-        .AddSingleton(catalog)
-        .AddSingleton<IThemeService, ThemeService>()
-        .AddSingleton<IFavoritesService, FavoritesService>()
-        .AddSingleton<IRecentsService, RecentsService>()
-        .AddSingleton<ActiveWindowTracker>()
-        .AddSingleton<INavigationService, ShellNavigationService>()
-        .AddSingleton<IWindowService, WindowService>()
-        .AddSingleton<IDialogService, DialogService>()
-        .AddSingleton<IPlatformNotes, MacOSPlatformNotes>()
-        .AddSingleton<GalleryWindowFactory>()
-        .AddSingleton<DeepLinkRouter>()
-        .AddSingleton<SamplePageServices>()
-        .AddSingleton<ItemActions>();
-
-    private static IServiceCollection AddShell(this IServiceCollection services) => services
-        .AddTransient<AppShell>()
-        .AddTransient<AppShellViewModel>()
-        .AddTransient<SidebarView>()
-        .AddTransient<Func<SidebarView>>(services => services.GetRequiredService<SidebarView>)
-        .AddTransient<SidebarViewModel>()
-        .AddTransient<HomePage>()
-        .AddTransient<HomeViewModel>()
-        .AddTransient<AllControlsPage>()
-        .AddTransient<AllControlsViewModel>()
-        .AddTransient<SearchPage>()
-        .AddTransient<SearchViewModel>()
-        .AddTransient<SettingsPage>()
-        .AddTransient<SettingsViewModel>();
-
-    private static IServiceCollection AddPages(this IServiceCollection services, GalleryCatalog catalog)
-    {
-        services.AddTransient<CategoryPage>().AddTransient<CategoryViewModel>();
-        Routing.RegisterRoute(Routes.Category, typeof(CategoryPage));
-
-        foreach (var item in catalog.Items)
-        {
-            services.AddTransient(item.PageType);
-            Routing.RegisterRoute(item.Id, item.PageType);
-        }
-
-        return services;
-    }
+        .AddSingleton<IMessenger>(WeakReferenceMessenger.Default)
+        .AddSingleton<IPlatformNotes, MacOSPlatformNotes>();
 }
