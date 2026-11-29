@@ -50,11 +50,6 @@
         <Setter Property="WindowSizeStates.IsEnabled" Value="True" />
     </Style>
 
-    <!--
-        A row of a list that fills the page, such as a category on the All controls page: the same width-capped column
-        and side padding as PageContent, without its top and bottom padding. It fills the width rather than centering,
-        so short rows line up with long ones; a row wider than the cap is still centered.
-    -->
     <Style x:Key="PageListItem" TargetType="VerticalStackLayout">
         <Setter Property="MaximumWidthRequest" Value="{StaticResource ContentMaxWidth}" />
         <Setter Property="VisualStateManager.VisualStateGroups">

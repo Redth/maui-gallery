@@ -2,11 +2,6 @@
              x:DataType="AllControlsViewModel"
              Title="All controls"
              Style="{StaticResource PageChrome}">
-    <!--
-        A CollectionView with one item per category, not a ScrollView of every card: only the categories on screen are
-        created, so the tab opens at once. Each category keeps its own AdaptiveGrid, which balances its rows.
-        ItemSpacing separates the categories: Windows ignores the margin of an item's root view.
-    -->
     <CollectionView ItemsSource="{Sections}" AutomationId="all-controls-list">
         <CollectionView.ItemsLayout>
             <LinearItemsLayout Orientation="Vertical" ItemSpacing="{StaticResource Space32}" />
