@@ -50,6 +50,36 @@
         <Setter Property="WindowSizeStates.IsEnabled" Value="True" />
     </Style>
 
+    <!--
+        Ends a list that fills the page, such as search results. The list scrolls behind a floating tab bar but, unlike
+        a ScrollView, gets no automatic inset for it on iOS, so with tabs this space keeps the last item reachable, in
+        portrait and landscape. With a sidebar it matches the bottom padding of PageContent.
+    -->
+    <Style x:Key="PageListFooter" TargetType="ContentView">
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="NavigationChrome">
+                    <VisualState x:Name="Tabs">
+                        <VisualState.Setters>
+                            <Setter Property="HeightRequest" Value="112" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="FlyoutSidebar">
+                        <VisualState.Setters>
+                            <Setter Property="HeightRequest" Value="{StaticResource Space48}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="DockedSidebar">
+                        <VisualState.Setters>
+                            <Setter Property="HeightRequest" Value="{StaticResource Space64}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+        <Setter Property="WindowSizeStates.IsEnabled" Value="True" />
+    </Style>
+
     <Style x:Key="OptionLabel" TargetType="Label" BasedOn="{StaticResource TextCaptionStrong}">
         <Setter Property="Margin" Value="0,4,0,0" />
     </Style>

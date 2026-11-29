@@ -6,7 +6,7 @@
     <!--
         Layouts keep out of the safe area by default (SafeAreaEdges Container), which on iOS includes the floating tab
         bar, so the results stopped above it. Leave the bottom edge open so the list scrolls behind the tab bar, like
-        the ScrollView on every other page.
+        the ScrollView on every other page; the footer keeps the last result clear of the bar.
     -->
     <Grid RowDefinitions="Auto,*" SafeAreaEdges="Container,Container,Container,None">
         <SearchBar Text="{Binding Query}"
@@ -23,6 +23,12 @@
             <CollectionView.Header>
                 <Label Text="{ResultsTitle}" Style="{StaticResource TextOverline}" Padding="16,16,16,4" />
             </CollectionView.Header>
+            <!-- A template rather than a Footer view, so Android doesn't keep old footer wrappers when results change. -->
+            <CollectionView.FooterTemplate>
+                <DataTemplate x:DataType="x:Object">
+                    <ContentView Style="{StaticResource PageListFooter}" />
+                </DataTemplate>
+            </CollectionView.FooterTemplate>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="GalleryItem">
                     <ItemCard Margin="16,6"
