@@ -39,9 +39,13 @@ AppKit DMGs on GitHub Releases. Store texts and answers live in [store-listing.m
    Changed the App Store screenshots or texts? Run the [App Store listing](#apple-screenshots-and-texts-optional)
    workflow and check the result **before Add for Review**: App Store Connect locks them after that.
 
-5. The tag creates a published GitHub release with Linux AppImages, notarized macOS AppKit DMGs, checksums and
-   generated notes. The notes include the release highlight, links to the stores and web version, and GitHub's list
-   of changes since the previous release. The other store builds remain in workflow artifacts.
+5. Before the first public release, validate the direct downloads from Actions > Release with
+   `direct_downloads_only=true`. This builds and launches both Linux AppImages in a virtual display, checks and launches
+   the signed/notarized AppKit apps, and stages the release assets without publishing.
+6. The version tag creates a draft GitHub release, attaches the Linux AppImages and their `.zsync` update metadata,
+   notarized macOS AppKit DMGs, checksums and build provenance attestations, then verifies each asset digest before
+   publishing. The notes include the release highlight, store and web links, and GitHub's generated changes. Store
+   builds remain in workflow artifacts.
 
 ### Other runs
 
@@ -50,7 +54,7 @@ Start the workflow by hand with **Actions > Release > Run workflow**, or with `g
 | Input | Default | Use |
 | --- | --- | --- |
 | `stores` | `none` | `none` only builds. `all` or one store also uploads, after approval. |
-| `direct_downloads_only` | `false` | Build Linux AppImages and notarize AppKit packages without creating a release or running store jobs. Requires `stores=none`. |
+| `direct_downloads_only` | `false` | Build and launch Linux AppImages and notarized AppKit packages, then stage and verify release assets without publishing or running store jobs. Requires `stores=none`. |
 | `build_number` | the run number | Set it to skip past a build number used by an upload from elsewhere. |
 | `google_play_track` | `internal` | `alpha` (closed testing), `beta` (open testing) or `production` |
 | `google_play_status` | `completed` | `draft` creates the release without rolling it out (needed until the app has been published once) |
@@ -60,7 +64,8 @@ For example, to upload a new build of the current version to TestFlight only:
 `gh workflow run release.yml --ref v1.1.0 -f stores=app-store`. Tag runs use the defaults, or the repository
 variables `GOOGLE_PLAY_TRACK`, `GOOGLE_PLAY_RELEASE_STATUS` and `MICROSOFT_STORE_MODE` when set; manual runs use
 their inputs. To validate direct downloads before a tag, run
-`gh workflow run release.yml --ref main -f direct_downloads_only=true`; the packages are workflow artifacts only.
+`gh workflow run release.yml --ref main -f direct_downloads_only=true`; the packages are workflow artifacts only and
+the asset staging, checksums and launch smoke tests run without GitHub Release write permissions.
 
 ### When an upload fails
 
@@ -92,8 +97,8 @@ Local builds use build number 1; override it with `-p:ApplicationVersion=<number
 | --- | --- | --- | --- |
 | Version | `ubuntu-latest` | Reads `Version`, picks the build number, checks the tag | |
 | Release plan | `ubuntu-latest` | Decides which uploads run; lists the reasons in the run summary | |
-| Linux AppImage | `ubuntu-latest` / `ubuntu-24.04-arm` | Builds self-contained GTK4 AppImages for x64 and arm64 | |
-| macOS AppKit | `xcode-27` | Builds, Developer ID signs, packages and notarizes macOS 14+ DMGs for Apple silicon and Intel | |
+| Linux AppImage | `ubuntu-latest` / `ubuntu-24.04-arm` | Builds and launches self-contained GTK4 AppImages for x64 and arm64, each with a `.zsync` update file | |
+| macOS AppKit | `xcode-27` | Builds, Developer ID signs, launch-tests, packages and notarizes macOS 14+ DMGs for Apple silicon and Intel | |
 | Android (AAB) | `ubuntu-latest` | `android-<version>-<build>`: `com.jfversluis.mauigallery-Signed.aab`, signed with the upload key | |
 | iOS (IPA) | `xcode-27` | `ios-<version>-<build>`: `MauiGallery.ipa`, signed for the App Store | |
 | Mac Catalyst (PKG) | `xcode-27` | `maccatalyst-<version>-<build>`: `MauiGallery-<version>.pkg`, universal (Apple silicon and Intel), signed for the Mac App Store | |
@@ -102,7 +107,8 @@ Local builds use build number 1; override it with `-p:ApplicationVersion=<number
 | App Store Connect (iOS) / (Mac) | `xcode-27` | Uploads the IPA / PKG with `xcrun altool --upload-package` and waits for processing | `app-store` |
 | Google Play | `ubuntu-latest` | Uploads the AAB with [r0adkll/upload-google-play](https://github.com/r0adkll/upload-google-play) and the release notes | `google-play` |
 | Microsoft Store | `windows-latest` | Submits the bundle with the [Microsoft Store Developer CLI](https://learn.microsoft.com/windows/apps/publish/msstore-dev-cli/overview) (`msstore publish`) | `microsoft-store` |
-| GitHub release | `ubuntu-latest` | Tag pushes only: publishes the Linux AppImages, macOS AppKit DMGs, `SHA256SUMS` and build provenance attestations; includes the release highlight and generated notes | |
+| Release validation | `ubuntu-latest` | Manual direct-download mode: stages the four architecture-specific packages, `.zsync` files and checksums without release write permissions | |
+| GitHub release | `ubuntu-latest` | Tag pushes only: attests the final asset names, then publishes Linux AppImages and `.zsync` files, macOS AppKit DMGs, `SHA256SUMS` and generated notes after verifying remote digests | |
 
 The store build jobs sign their packages when the relevant secrets exist. Without them they still build and warn, so
 the workflow works on forks and before store setup. An upload runs only when its store is configured **and** its
@@ -112,12 +118,19 @@ one waits for the first.
 
 The GitHub release requires the Linux packages and Developer ID-signed, notarized AppKit packages. Missing Apple
 notarization credentials fail the release rather than publishing an unsigned macOS download. Linux binaries are not
-code-signed; GitHub build provenance attestations and `SHA256SUMS` let users verify the release assets.
+GPG-signed; the AppImage packager and type-2 runtime are pinned and SHA-256 verified, while GitHub build provenance
+attestations and `SHA256SUMS` let users verify the published assets. The AppImages embed GitHub Releases zsync update
+information and publish the matching `.zsync` files.
+
+Publishing first creates a draft. A retry repairs draft assets and republishes only after verifying that all expected
+asset names and SHA-256 digests match. A published release is never overwritten: an exact retry is a no-op, while a
+different asset set fails for manual review.
 
 The Linux publish temporarily enables all MSBuild property functions because the GTK backend's AppImage target uses
 `SecurityElement.Escape`, which MSBuild otherwise rejects. Run release validation only on trusted source.
 
-Third-party actions are pinned to commit SHAs. The scripts the jobs run are in [`eng/release`](../eng/release).
+The direct-download build, signing and publication jobs pin their GitHub Actions to commit SHAs. The scripts those
+jobs run are in [`eng/release`](../eng/release).
 
 ## Build configuration
 
@@ -269,10 +282,10 @@ group SecureStorage needs). Unsigned and local Release builds use `Entitlements.
 
 ### Apple: macOS AppKit direct downloads
 
-The GitHub release includes a notarized DMG for the native AppKit app (`src/MauiGallery.MacOS`), separate from the
-Mac Catalyst app distributed through the Mac App Store. This uses a **Developer ID Application** certificate, not
-the Apple Distribution or Mac Installer Distribution certificates above; it doesn't need a provisioning profile or
-installer certificate.
+The GitHub release includes separate Apple-silicon and Intel notarized DMGs for the native AppKit app
+(`src/MauiGallery.MacOS`), separate from the Mac Catalyst app distributed through the Mac App Store. This uses a
+**Developer ID Application** certificate, not the Apple Distribution or Mac Installer Distribution certificates
+above; it doesn't need a provisioning profile or installer certificate.
 
 1. In Xcode > Settings > Accounts > Manage Certificates, create a **Developer ID Application** certificate for the
    Apple Developer team. Export it from Keychain Access as a password-protected `.p12`.
@@ -288,10 +301,11 @@ installer certificate.
    gh variable set APPLE_NOTARY_ISSUER_ID --body '69a6de7f-...'
    ```
 
-   The Apple SDK signs the app and its native code with Developer ID and the hardened runtime, including the JIT
-   entitlement required by non-Native-AOT .NET apps. The workflow submits and staples the app, then creates a signed
-   DMG and submits and staples that too. A tag release fails if these credentials are missing or either notarization
-   doesn't succeed.
+   The Apple SDK signs the app and its native code with Developer ID and the hardened runtime. The entitlement file
+   grants JIT for non-Native-AOT .NET apps, plus the camera and location access this gallery demonstrates; macOS still
+   prompts the user before either capability is used. The workflow checks those signed entitlements, submits and
+   staples the app, launch-tests it, then creates a signed DMG and submits and staples that too. A tag release fails
+   if these credentials are missing or either notarization doesn't succeed.
 
 ### Apple: App Store Connect uploads
 

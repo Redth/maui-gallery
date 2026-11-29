@@ -478,42 +478,77 @@ jobs:
     name: Linux AppImage (${{ matrix.rid }})
     needs: version
     if: ${{ (github.event_name == 'push' && github.ref_type == 'tag') || inputs.direct_downloads_only == true }}
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         include:
           - rid: linux-x64
+            image_arch: x64
             runner: ubuntu-latest
+            tool_file: appimagetool-x86_64.AppImage
             tool_sha256: ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0
+            runtime_file: runtime-x86_64
+            runtime_sha256: 2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d
           - rid: linux-arm64
+            image_arch: arm64
             runner: ubuntu-24.04-arm
+            tool_file: appimagetool-aarch64.AppImage
             tool_sha256: f0837e7448a0c1e4e650a93bb3e85802546e60654ef287576f46c71c126a9158
+            runtime_file: runtime-aarch64
+            runtime_sha256: 00cbdfcf917cc6c0ff6d3347d59e0ca1f7f45a6df1a428a0d6d8a78664d87444
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           global-json-file: global.json
+      - name: Install Linux smoke-test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgtk-4-1 libwebkitgtk-6.0-4 xvfb zsync
+      - name: Download and verify AppImage tools
+        env:
+          RUNTIME_FILE: ${{ matrix.runtime_file }}
+          RUNTIME_SHA256: ${{ matrix.runtime_sha256 }}
+          TOOL_FILE: ${{ matrix.tool_file }}
+          TOOL_SHA256: ${{ matrix.tool_sha256 }}
+        run: |
+          set -euo pipefail
+          tool="$RUNNER_TEMP/$TOOL_FILE"
+          runtime="$RUNNER_TEMP/$RUNTIME_FILE"
+          curl --fail --location --retry 3 \
+            "https://github.com/AppImage/appimagetool/releases/download/1.9.1/$TOOL_FILE" \
+            --output "$tool"
+          curl --fail --location --retry 3 \
+            "https://github.com/AppImage/type2-runtime/releases/download/20251108/$RUNTIME_FILE" \
+            --output "$runtime"
+          printf '%s  %s\n' "$TOOL_SHA256" "$tool" | sha256sum --check
+          printf '%s  %s\n' "$RUNTIME_SHA256" "$runtime" | sha256sum --check
+          chmod +x "$tool" "$runtime"
+          {
+            echo "APPIMAGETOOL_EXECUTABLE=$tool"
+            echo "APPIMAGETOOL_RUNTIME_FILE=$runtime"
+            echo "APPIMAGE_UPDATE_INFORMATION=gh-releases-zsync|jfversluis|maui-gallery|latest|MauiGallery-*-linux-${{ matrix.image_arch }}.AppImage.zsync"
+          } >> "$GITHUB_ENV"
+          chmod +x "$GITHUB_WORKSPACE/eng/release/appimagetool-wrapper.sh"
       - name: Publish the AppImage
         env:
           BUILD: ${{ needs.version.outputs.build }}
           # This backend version uses SecurityElement.Escape, which MSBuild's property-function allowlist excludes.
           MSBUILDENABLEALLPROPERTYFUNCTIONS: '1'
           RID: ${{ matrix.rid }}
-          TOOL_SHA256: ${{ matrix.tool_sha256 }}
           VERSION: ${{ needs.version.outputs.display }}
         run: |
           mkdir -p "$RUNNER_TEMP/release-assets"
-          # Pin appimagetool: the backend's default "continuous" release can change without its checksums changing.
           dotnet publish src/MauiGallery.Linux -c Release -r "$RID" --self-contained true \
             -p:ApplicationVersion="$BUILD" \
             -p:CreateAppImage=true \
             -p:IsPublishing=true \
-            -p:AppImageToolVersion=1.9.1 \
-            -p:AppImageToolSha256="$TOOL_SHA256" \
+            -p:AppImageToolPath="$GITHUB_WORKSPACE/eng/release/appimagetool-wrapper.sh" \
             -p:AppImageOutputDir="$RUNNER_TEMP/release-assets" \
             -p:AppImageFileName="MauiGallery-$VERSION-$BUILD-$RID.AppImage"
-      - name: Verify the AppImage
+      - name: Verify and launch the AppImage
         env:
           BUILD: ${{ needs.version.outputs.build }}
           RID: ${{ matrix.rid }}
@@ -533,16 +568,30 @@ jobs:
             echo "::error::The AppImage desktop file is missing or invalid."
             exit 1
           fi
-      - uses: actions/upload-artifact@v4
+          if [[ ! -s "$image.zsync" ]]; then
+            echo "::error::The AppImage update metadata was not generated."
+            exit 1
+          fi
+          set +e
+          GDK_BACKEND=x11 xvfb-run -a timeout --signal=TERM --kill-after=5s 20s \
+            "$image" --appimage-extract-and-run
+          status=$?
+          set -e
+          if [[ "$status" -ne 124 ]]; then
+            echo "::error::The AppImage smoke test exited with status $status instead of remaining alive until timeout."
+            exit 1
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: linux-${{ needs.version.outputs.display }}-${{ needs.version.outputs.build }}-${{ matrix.rid }}
-          path: ${{ runner.temp }}/release-assets/*.AppImage
+          path: ${{ runner.temp }}/release-assets/*.AppImage*
           if-no-files-found: error
 
   macos-appkit:
     name: macOS AppKit (${{ matrix.rid }})
     needs: version
     if: ${{ (github.event_name == 'push' && github.ref_type == 'tag') || inputs.direct_downloads_only == true }}
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -559,8 +608,8 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@v5
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           global-json-file: global.json
       - name: Select Xcode
@@ -576,15 +625,17 @@ jobs:
           umask 077
           keychain="$RUNNER_TEMP/signing.keychain-db"
           keychain_password=$(uuidgen)
+          security list-keychains -d user | sed -E 's/^[[:space:]]*"([^"]+)"$/\1/' > "$RUNNER_TEMP/original-keychains.txt"
           security create-keychain -p "$keychain_password" "$keychain"
           security set-keychain-settings -lut 21600 "$keychain"
           security unlock-keychain -p "$keychain_password" "$keychain"
           echo "$CERTIFICATE_BASE64" | base64 --decode > "$RUNNER_TEMP/developer-id.p12"
           security import "$RUNNER_TEMP/developer-id.p12" -P "$CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$keychain"
+          rm -f "$RUNNER_TEMP/developer-id.p12"
           security set-key-partition-list -S apple-tool:,apple: -k "$keychain_password" "$keychain" > /dev/null
-          # Add the keychain to the search list, keeping the existing ones (word splitting is intended).
-          # shellcheck disable=SC2046
-          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          previous_keychains=()
+          while IFS= read -r previous_keychain; do previous_keychains+=("$previous_keychain"); done < "$RUNNER_TEMP/original-keychains.txt"
+          security list-keychains -d user -s "$keychain" "${previous_keychains[@]}"
 
           identity=$(security find-identity -v -p codesigning "$keychain" | grep "Developer ID Application" | grep "($APPLE_TEAM_ID)" | head -1 | sed -E 's/.*"(.*)".*/\1/')
           if [ -z "$identity" ]; then
@@ -630,12 +681,18 @@ jobs:
           # The Apple SDK signs the app and nested native code during publish.
           codesign --verify --deep --strict --verbose=2 "$app"
           codesign --display --entitlements :- "$app/Contents/MacOS/$executable" > "$RUNNER_TEMP/app-entitlements.plist"
-          if [[ "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.cs.allow-jit' "$RUNNER_TEMP/app-entitlements.plist")" != true ]]; then
-            echo "::error::The signed AppKit apphost is missing its JIT entitlement."
-            exit 1
-          fi
+          for entitlement in \
+            com.apple.security.cs.allow-jit \
+            com.apple.security.device.camera \
+            com.apple.security.personal-information.location; do
+            if [[ "$(/usr/libexec/PlistBuddy -c "Print :$entitlement" "$RUNNER_TEMP/app-entitlements.plist")" != true ]]; then
+              echo "::error::The signed AppKit apphost is missing entitlement $entitlement."
+              exit 1
+            fi
+          done
 
           notary_key="$RUNNER_TEMP/AuthKey_$APPLE_NOTARY_KEY_ID.p8"
+          trap 'rm -f "$notary_key"' EXIT
           printf '%s\n' "$APPLE_NOTARY_PRIVATE_KEY" > "$notary_key"
           zip="$RUNNER_TEMP/MauiGallery-$VERSION-$BUILD-$RID.zip"
           ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
@@ -643,46 +700,38 @@ jobs:
             --issuer "$APPLE_NOTARY_ISSUER_ID" --wait --timeout 15m
           xcrun stapler staple "$app"
           xcrun stapler validate "$app"
+          spctl --assess --type execute --verbose=2 "$app"
+          if [[ "$RID" == osx-x64 ]]; then smoke_arch=x86_64; else smoke_arch=arm64; fi
+          python3 eng/release/smoke-test-macos-app.py \
+            "$app/Contents/MacOS/$executable" \
+            --architecture "$smoke_arch"
 
       - name: Create the disk image
-        timeout-minutes: 5
+        timeout-minutes: 12
         env:
           BUILD: ${{ needs.version.outputs.build }}
           RID: ${{ matrix.rid }}
           VERSION: ${{ needs.version.outputs.display }}
         run: |
           umask 077
-          app="$RUNNER_TEMP/MAUI Gallery.app"
-          staging="$RUNNER_TEMP/dmg"
-          mkdir -p "$staging"
-          ditto "$app" "$staging/$(basename "$app")"
-          ln -s /Applications "$staging/Applications"
           dmg="$RUNNER_TEMP/release-assets/MauiGallery-$VERSION-$BUILD-macos-appkit-$RID.dmg"
-          mkdir -p "$(dirname "$dmg")"
-          # Disk image creation can fail transiently on hosted macOS runners.
-          for attempt in 1 2 3; do
-            if hdiutil create -volname ".NET MAUI Gallery" -srcfolder "$staging" -ov -format UDZO "$dmg"; then
-              break
-            fi
-            if (( attempt == 3 )); then
-              echo "::error::hdiutil failed to create the disk image after three attempts."
-              exit 1
-            fi
-            echo "::warning::hdiutil failed on attempt $attempt; retrying."
-            sleep $((attempt * 5))
-          done
+          python3 eng/release/create-macos-dmg.py "$RUNNER_TEMP/MAUI Gallery.app" "$dmg"
 
       - name: Sign and notarize the disk image
         timeout-minutes: 20
         env:
           APPLE_NOTARY_KEY_ID: ${{ vars.APPLE_NOTARY_KEY_ID }}
           APPLE_NOTARY_ISSUER_ID: ${{ vars.APPLE_NOTARY_ISSUER_ID }}
+          APPLE_NOTARY_PRIVATE_KEY: ${{ secrets.APPLE_NOTARY_PRIVATE_KEY }}
           BUILD: ${{ needs.version.outputs.build }}
           IDENTITY: ${{ steps.signing.outputs.identity }}
           RID: ${{ matrix.rid }}
           VERSION: ${{ needs.version.outputs.display }}
         run: |
+          umask 077
           notary_key="$RUNNER_TEMP/AuthKey_$APPLE_NOTARY_KEY_ID.p8"
+          trap 'rm -f "$notary_key"' EXIT
+          printf '%s\n' "$APPLE_NOTARY_PRIVATE_KEY" > "$notary_key"
           dmg="$RUNNER_TEMP/release-assets/MauiGallery-$VERSION-$BUILD-macos-appkit-$RID.dmg"
           codesign --force --timestamp --sign "$IDENTITY" "$dmg"
           codesign --verify --verbose=2 "$dmg"
@@ -692,7 +741,7 @@ jobs:
           xcrun stapler staple "$dmg"
           xcrun stapler validate "$dmg"
           spctl --assess --type open --context context:primary-signature --verbose=2 "$dmg"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: macos-appkit-${{ needs.version.outputs.display }}-${{ needs.version.outputs.build }}-${{ matrix.rid }}
           path: ${{ runner.temp }}/release-assets/*.dmg
@@ -701,9 +750,15 @@ jobs:
       - name: Remove the signing keychain
         if: always()
         run: |
+          if [[ -f "$RUNNER_TEMP/original-keychains.txt" ]]; then
+            previous_keychains=()
+            while IFS= read -r previous_keychain; do previous_keychains+=("$previous_keychain"); done < "$RUNNER_TEMP/original-keychains.txt"
+            security list-keychains -d user -s "${previous_keychains[@]}"
+          fi
           if [[ -f "$RUNNER_TEMP/signing.keychain-db" ]]; then
             security delete-keychain "$RUNNER_TEMP/signing.keychain-db"
           fi
+          rm -f "$RUNNER_TEMP/developer-id.p12" "$RUNNER_TEMP"/AuthKey_*.p8 "$RUNNER_TEMP/original-keychains.txt"
 
   # Store uploads. Each runs only after a required reviewer approves its environment, and the plan job skips it (with a
   # notice) when the store isn't configured or the package isn't signed. Uploading doesn't release anything: promote
@@ -887,30 +942,68 @@ jobs:
           msstore @arguments
           exit $LASTEXITCODE
 
+  release-validation:
+    name: Validate release asset staging
+    needs: [version, linux-appimage, macos-appkit]
+    if: inputs.direct_downloads_only == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.version.outputs.display }}
+      BUILD: ${{ needs.version.outputs.build }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: linux-*
+          path: artifacts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: macos-appkit-*
+          path: artifacts
+      - name: Prepare and verify release assets
+        run: |
+          eng/release/github-release.sh artifacts
+          cd "$RUNNER_TEMP/release-assets"
+          sha256sum --check SHA256SUMS
+          test "$(find . -maxdepth 1 -type f | wc -l | tr -d ' ')" -eq 7
+
   github-release:
     name: GitHub release
     needs: [version, linux-appimage, macos-appkit]
-    # Tag pushes only: a manual run on a tag mustn't replace the release's files.
+    # Published releases are tag pushes only. Manual direct-download validation stages assets without write permission.
     if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
       attestations: write
       id-token: write
+    env:
+      VERSION: ${{ needs.version.outputs.display }}
+      BUILD: ${{ needs.version.outputs.build }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
+          pattern: linux-*
           path: artifacts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: macos-appkit-*
+          path: artifacts
+      - name: Prepare final release assets
+        run: eng/release/github-release.sh artifacts
       - name: Attest the direct-download packages
         uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a
         with:
           subject-path: |
-            artifacts/linux-*/**/*.AppImage
-            artifacts/macos-appkit-*/**/*.dmg
+            ${{ runner.temp }}/release-assets/*.AppImage
+            ${{ runner.temp }}/release-assets/*.AppImage.zsync
+            ${{ runner.temp }}/release-assets/*.dmg
+            ${{ runner.temp }}/release-assets/SHA256SUMS
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.version.outputs.display }}
-          BUILD: ${{ needs.version.outputs.build }}
-        run: eng/release/github-release.sh artifacts
+        run: eng/release/github-release.sh artifacts --publish
