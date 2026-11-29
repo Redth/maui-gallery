@@ -4,10 +4,25 @@
         <VerticalStackLayout Style="{StaticResource PageContent}">
             <ControlPageHeader />
 
+            <Border Style="{StaticResource SubtlePanel}" IsVisible="{OnPlatform Android=True, iOS=True, Default=False}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Label Style="{StaticResource TextIcon}"
+                           Text="{x:Static FluentIconsRegular.CursorHover24}"
+                           TextColor="{DynamicResource ColorAccentText}"
+                           VerticalOptions="Start" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="{OnPlatform iOS='Tooltips never show on iPhone or iPad', Android='Long-press to see a tooltip'}"
+                               Style="{StaticResource TextBodyStrong}" />
+                        <Label Style="{StaticResource TextBodySecondary}"
+                               Text="{OnPlatform iOS='UIKit only shows tooltips when an app runs on a Mac or on Apple Vision Pro, so the samples below show nothing here, not even with a trackpad. Try this page on a Mac or a PC, and keep anything people need visible, not only in a tooltip.', Android='On Android a tooltip shows when you long-press the view, or hover over it with a mouse. Touch users rarely discover that, so keep anything people need visible, not only in a tooltip.'}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
             <!-- 1. The basics -->
             <ControlExample x:Name="BasicExample"
                             Title="Add a tooltip to a control"
-                            Description="Set ToolTipProperties.Text on any view. It shows on pointer hover on Windows, Mac and iPad, and on long-press on Android. iPhone has no pointer, so it never shows there."
+                            Description="Set ToolTipProperties.Text on any view. It shows on pointer hover on Windows and Mac, and on long-press or mouse hover on Android. iPhone and iPad never show it."
                             XamlSource="ToolTipBasic.xaml.txt"
                             CSharpSource="ToolTipBasic.cs.txt">
                 <Button x:Name="BasicButton"
