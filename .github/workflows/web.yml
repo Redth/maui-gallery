@@ -34,12 +34,9 @@ jobs:
       # Release builds AOT-compile to WebAssembly, which needs the wasm-tools workload.
       - run: dotnet workload install wasm-tools
       - run: dotnet publish src/MauiGallery.Web --configuration Release --output publish
-      # Pages serves the site from /<repository>/, so relative URLs resolve against that path. Jekyll would hide
-      # the _framework folder; .nojekyll turns it off.
+      # The custom domain serves the site from /. Jekyll would hide the _framework folder; .nojekyll turns it off.
       - name: Prepare for GitHub Pages
-        run: |
-          sed -i "s|<base href=\"/\" />|<base href=\"/${GITHUB_REPOSITORY#*/}/\" />|" publish/wwwroot/index.html
-          touch publish/wwwroot/.nojekyll
+        run: touch publish/wwwroot/.nojekyll
       - uses: actions/upload-pages-artifact@v4
         with:
           path: publish/wwwroot
