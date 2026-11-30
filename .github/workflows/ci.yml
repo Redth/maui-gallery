@@ -39,6 +39,13 @@ env:
   XCODE_VERSION: '27.2'
 
 jobs:
+  release-scripts:
+    name: Release script tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - run: python3 eng/release/tests/test_release_scripts.py
+
   test:
     name: Unit tests
     runs-on: ubuntu-latest

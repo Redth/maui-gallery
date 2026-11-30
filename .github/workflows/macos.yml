@@ -1,7 +1,7 @@
 name: macOS (AppKit)
 
 # Builds the native macOS version of the gallery (src/MauiGallery.MacOS, on the .NET MAUI macOS backend from
-# dotnet/maui-labs). Build only: it isn't packaged or published yet.
+# dotnet/maui-labs). This workflow only builds; the Release workflow packages and notarizes the app.
 # Skip documentation and agent-only changes, but always build when app resources change.
 
 on:
