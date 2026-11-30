@@ -43,7 +43,7 @@ the reference implementation. Read it before writing a new page.
   (one centered control with fixed text, an image, a symmetric shape, web content, a map). Windows mirrors control
   templates, translations and shapes that iOS doesn't. Check with the Debug-only DevFlow action `audit-rtl`
   (`maui_invoke_action actionName="audit-rtl" argsJson='["<id>"]'`): `Identical: true` with `Stable: true` means the
-  two directions looked the same with the default options, on that platform only.
+  two directions looked the same with the sample's current options, on that platform only.
 - Samples are centered at their own size. For adaptive samples that react to the space they get, set
   `FillStage="True"` and cap the sample with `MaximumWidthRequest` instead of an `OnIdiom` width: a foldable is both
   a phone and a tablet.

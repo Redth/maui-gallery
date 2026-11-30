@@ -12,16 +12,17 @@ public partial class ControlExample
     /// </summary>
     internal async Task<RtlAuditResult> AuditRtlAsync(string folder, string name, TimeSpan settle)
     {
-        var wasRtl = IsStageRtl;
+        var original = StageHost.FlowDirection;
         var ltrPath = Path.Combine(folder, name + "-ltr.png");
         var rtlPath = Path.Combine(folder, name + "-rtl.png");
         File.Delete(ltrPath);
         File.Delete(rtlPath);
 
-        // Platforms such as Android capture what's on screen, so the stage must be in view.
+        // Platforms such as Android capture what's on screen, so the stage must be in view and drawn.
         if (FindParentScrollView() is { } scrollView)
         {
-            await scrollView.ScrollToAsync(this, ScrollToPosition.Start, animated: false);
+            await scrollView.ScrollToAsync(StageHost, ScrollToPosition.Start, animated: false).WaitAsync(TimeSpan.FromSeconds(5));
+            await Task.Delay(settle);
         }
 
         byte[]? ltr, ltrAgain, rtl;
@@ -36,7 +37,9 @@ public partial class ControlExample
         }
         finally
         {
-            await SetStageRtlAsync(wasRtl, settle);
+            // Back through the toggle, so its label matches, then to the inherited direction it started with.
+            await SetStageRtlAsync(original == FlowDirection.RightToLeft, settle);
+            StageHost.FlowDirection = original;
         }
 
         var captured = ltr is not null && ltrAgain is not null && rtl is not null;
@@ -55,11 +58,12 @@ public partial class ControlExample
             Identical: captured && ltr.AsSpan().SequenceEqual(rtl));
     }
 
-    private bool IsStageRtl => StageHost.FlowDirection == FlowDirection.RightToLeft;
-
+    // Goes through the RTL toggle's own code. The stage starts out inheriting its direction (MatchParent), which the
+    // toggle treats as left-to-right, so compare against the explicit values.
     private async Task SetStageRtlAsync(bool rtl, TimeSpan settle)
     {
-        if (IsStageRtl != rtl)
+        var target = rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        for (var i = 0; i < 2 && StageHost.FlowDirection != target; i++)
         {
             OnRtlClicked(this, EventArgs.Empty);
             await Task.Delay(settle);

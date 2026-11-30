@@ -42,6 +42,11 @@ public static class RtlAuditActions
         var results = new List<RtlAuditResult>();
         for (var i = 0; i < examples.Count; i++)
         {
+            if (await MainThread.InvokeOnMainThreadAsync(() => shell.CurrentPage) != page)
+            {
+                throw new InvalidOperationException($"The page for {itemId} closed during the audit.");
+            }
+
             var example = examples[i];
             var name = $"{itemId}-{i}";
             results.Add(await MainThread.InvokeOnMainThreadAsync(() =>

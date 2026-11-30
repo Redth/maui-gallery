@@ -153,10 +153,10 @@ With DevFlow: `maui devflow ui navigate "//main/controls/{id}"`, then `maui devf
 To check the RTL toggles, Debug builds have a DevFlow action that captures each example's stage in both directions:
 invoke `audit-rtl` with the item id (with the DevFlow MCP tools: `maui_invoke_action` with `actionName: "audit-rtl"`
 and `argsJson: '["switch"]'`). It saves the images in the app's data folder (`Folder` in the report) and flags each
-example `Identical` when both directions look the same. That only counts when the example is also `Stable` (it
-looked the same twice in a row), and only for the default options, that window size and that platform. An identical example
-either has nothing that can mirror, or has a right-to-left bug worth a look. `list-sample-ids` returns every id, to
-audit the whole gallery.
+example `Identical` when both directions look the same. That only counts when the example is also `Stable` (it looked
+the same twice in a row), and only for the options the sample has at that moment, on that window size and platform. An
+identical example either has nothing that can mirror, or has a right-to-left bug worth a look. `list-sample-ids`
+returns every id, to audit the whole gallery.
 
 ### 5. Platform screenshots ("Same code, every platform")
 
