@@ -13,6 +13,7 @@ namespace MauiGallery.DesignSystem.Behaviors;
 /// trigger instances, so only the most recently styled element follows the window (dotnet/maui#14259). Here each
 /// element subscribes to its own window.
 /// </remarks>
+// TODO(maui-bug): dotnet/maui#14259; use AdaptiveTrigger in shared styles again once it's fixed.
 public static class WindowSizeStates
 {
     public static readonly BindableProperty IsEnabledProperty =

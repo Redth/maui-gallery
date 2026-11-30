@@ -189,6 +189,8 @@ The build treats warnings as errors and enforces code style, so `dotnet build` i
 - File-scoped namespaces, `sealed` classes, nullable reference types.
 - Chrome uses design-system resources; samples never do.
 - Logic without a MAUI dependency goes in `MauiGallery.Core`, with tests.
+- Mark code that works around a .NET MAUI bug with a `TODO(maui-bug):` comment that says what the bug is, so
+  `git grep "TODO(maui-bug)"` finds every workaround to retest after a .NET MAUI update.
 
 ## Commits and pull requests
 

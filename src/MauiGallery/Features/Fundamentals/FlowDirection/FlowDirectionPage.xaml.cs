@@ -13,6 +13,7 @@ public sealed partial class FlowDirectionPage : SamplePage
         ("he-IL", "ברוכים הבאים לגלריית MAUI. יש לך 3 הודעות חדשות.", "כתוב הודעה"),
     ];
 
+    // TODO(maui-bug): drop this notice once going back to MatchParent updates child views on iOS and Mac Catalyst.
     private const string StuckMirroredNotice =
         "On iOS and Mac Catalyst, .NET MAUI 11 doesn't update child views when a view goes from RightToLeft back to "
         + "MatchParent, so this sample stays mirrored. Set LeftToRight to switch it back.";

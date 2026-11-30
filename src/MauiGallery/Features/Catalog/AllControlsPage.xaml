@@ -4,6 +4,7 @@
              Style="{StaticResource PageChrome}">
     <CollectionView ItemsSource="{Sections}" AutomationId="all-controls-list">
         <CollectionView.ItemsLayout>
+            <!-- TODO(maui-bug): ItemSpacing, not an item Margin: Windows ignores the margin of an item's root view. -->
             <LinearItemsLayout Orientation="Vertical" ItemSpacing="{StaticResource Space32}" />
         </CollectionView.ItemsLayout>
         <CollectionView.Header>

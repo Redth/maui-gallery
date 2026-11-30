@@ -7,6 +7,7 @@ namespace MauiGallery.Services;
 /// On iOS and Mac Catalyst, MAUI applies <see cref="Application.UserAppTheme"/> only to the current view controller,
 /// so other windows, and windows opened later, keep the system style. Set it on every native window instead.
 /// </summary>
+// TODO(maui-bug): remove once UserAppTheme applies to every window on iOS and Mac Catalyst.
 public sealed partial class ThemeService
 {
     partial void RegisterNativeWindowStyle() =>

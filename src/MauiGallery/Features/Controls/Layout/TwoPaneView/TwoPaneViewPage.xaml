@@ -28,10 +28,10 @@
                             CSharpSource="TwoPaneViewWide.cs.txt">
                 <!--
                     The frame takes the stage's width, up to the chosen maximum, so the sample fits a folded phone and
-                    spans the hinge when unfolded. On a book-style foldable, a TwoPaneView that doesn't cross the fold
-                    pads its panes out of view in SinglePane and Tall mode, so both samples stay wide enough to span
-                    it. TwoPaneView only picks a mode when it is measured with a finite size, so the frame also sets
-                    the height.
+                    spans the hinge when unfolded. TODO(maui-bug): on a book-style foldable, a TwoPaneView that doesn't
+                    cross the fold pads its panes out of view in SinglePane and Tall mode, so both samples stay wide
+                    enough to span it. TwoPaneView only picks a mode when it is measured with a finite size, so the
+                    frame also sets the height.
                 -->
                 <Border Style="{StaticResource LayoutFrame}"
                         HorizontalOptions="Fill"

@@ -113,6 +113,8 @@ Known quirks:
 - Navigation uses Shell routes; receive parameters with `IQueryAttributable` (trim-safe), not `[QueryProperty]`.
 - Keep platform code behind interfaces or in `Platforms/` partial classes; avoid `#if` in shared code where possible.
 - Put logic that does not need MAUI in `MauiGallery.Core` and cover it with tests.
+- Mark every workaround for a .NET MAUI bug with a `TODO(maui-bug):` comment describing the bug. After a .NET MAUI
+  update, `git grep "TODO(maui-bug)"` and retest each one; remove those that are fixed.
 
 ## C# conventions
 

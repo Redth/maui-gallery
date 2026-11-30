@@ -241,9 +241,9 @@ public partial class ControlExample : ContentView
         using var trace = PageLoadTrace.Measure("realize");
         _isRealized = true;
 
-        // Build the native views before the body joins the page. Creating them can run a layout pass (on Windows,
-        // rendering a FontImageSource does), and a CollectionView measured while its handler is still being set up
-        // fails with "Element is already the child of another element".
+        // TODO(maui-bug): build the native views before the body joins the page. Creating them can run a layout pass
+        // (on Windows, rendering a FontImageSource does), and a CollectionView measured while its handler is still
+        // being set up fails with "Element is already the child of another element".
         if (Handler?.MauiContext is { } context)
         {
             Microsoft.Maui.Platform.ElementExtensions.ToPlatform(Body, context);
@@ -463,26 +463,63 @@ public partial class ControlExample : ContentView
     private void OnRtlClicked(object? sender, EventArgs e)
     {
         var rtl = StageHost.FlowDirection != FlowDirection.RightToLeft;
+        var itemsViews = StageHost.GetVisualTreeDescendants().OfType<ItemsView>().ToList();
+        var carouselPositions = OperatingSystem.IsIOS() // Mac Catalyst too
+            ? itemsViews.OfType<CarouselView>().Where(c => c.Loop).Select(c => (Carousel: c, c.Position)).ToList()
+            : [];
 
-        // Explicitly LeftToRight, not back to MatchParent: on iOS and Mac Catalyst, .NET MAUI only passes an explicit
-        // direction on to child views, so after MatchParent the sample would keep its inherited right-to-left layout.
+        // TODO(maui-bug): explicitly LeftToRight, not back to MatchParent: on iOS and Mac Catalyst, .NET MAUI only
+        // passes an explicit direction on to child views, so after MatchParent the sample would keep its inherited
+        // right-to-left layout.
         StageHost.FlowDirection = rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-        RefreshItemsViewsFlowDirection();
+        RefreshItemsViewsFlowDirection(itemsViews, carouselPositions);
+        Dispatcher.Dispatch(() => RedrawSliders(StageHost));
         RtlButton.Text = rtl ? "RTL" : "LTR";
         RtlButton.Style = (Style)Resources[rtl ? "SegmentButtonSelected" : "SegmentButton"];
         SemanticProperties.SetDescription(RtlButton, rtl ? "Layout direction: right to left" : "Layout direction: left to right");
     }
 
+    // TODO(maui-bug): everything in this method works around .NET MAUI bugs; remove each part once it is fixed.
     /// <summary>
-    /// Applies the stage's new direction to the lists on it again. On iOS and Mac Catalyst, .NET MAUI 11 updates a
-    /// CollectionView before the view around it, so its items take the previous direction, and recycled items mix
-    /// both after scrolling. Mapping the direction once more, now that the stage has it, mirrors every item.
+    /// Works around three .NET MAUI 11 issues on iOS and Mac Catalyst when the stage changes direction:
+    /// <list type="bullet">
+    /// <item>A CollectionView updates before the view around it, so its items take the previous direction, and
+    /// recycled items mix both after scrolling. Mapping the direction once more, now that the stage has it, mirrors
+    /// every item.</item>
+    /// <item>The list loses its selection on screen (the selected item stays selected, but leaves its Selected visual
+    /// state). Mapping the selection again restores it.</item>
+    /// <item>A CarouselView with Loop moves to another item. Setting its position back undoes that, though its
+    /// CurrentItemChanged and PositionChanged events still report the detour.</item>
+    /// </list>
     /// </summary>
-    private void RefreshItemsViewsFlowDirection()
+    private void RefreshItemsViewsFlowDirection(
+        IEnumerable<ItemsView> itemsViews, IEnumerable<(CarouselView Carousel, int Position)> carouselPositions)
     {
-        foreach (var itemsView in StageHost.GetVisualTreeDescendants().OfType<ItemsView>())
+        foreach (var itemsView in itemsViews)
         {
             itemsView.Handler?.UpdateValue(nameof(IView.FlowDirection));
+            if (itemsView is SelectableItemsView { SelectionMode: not SelectionMode.None } selectable)
+            {
+                selectable.Handler?.UpdateValue(selectable.SelectionMode == SelectionMode.Multiple
+                    ? nameof(SelectableItemsView.SelectedItems)
+                    : nameof(SelectableItemsView.SelectedItem));
+            }
+        }
+
+        foreach (var (carousel, position) in carouselPositions)
+        {
+            Dispatcher.Dispatch(() =>
+            {
+                if (carousel.Position != position)
+                {
+                    carousel.Position = position;
+                }
+            });
         }
     }
+
+    // Implemented in ControlExample.Apple.cs; other platforms need nothing.
+    // TODO(maui-bug): a ProgressBar without ProgressColor doesn't mirror either on iOS and Mac Catalyst, and has no
+    // workaround yet.
+    static partial void RedrawSliders(View stage);
 }
