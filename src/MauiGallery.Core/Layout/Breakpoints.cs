@@ -18,8 +18,9 @@ public static class Breakpoints
 
     /// <summary>
     /// Chooses the navigation for a window from its size, not the device type, so a foldable that opens up or an iPad
-    /// app in a narrow split view gets the navigation that fits. Small touch windows use bottom tabs; with a mouse and
-    /// keyboard, a narrow window keeps the sidebar as a flyout, as desktop apps do.
+    /// app in a narrow split view gets the navigation that fits. Touch windows use tabs until they are wide and tall
+    /// enough to dock the sidebar, so an open foldable keeps its tabs instead of hiding them behind a menu button; with a
+    /// mouse and keyboard, a narrower window keeps the sidebar as a flyout, as desktop apps do.
     /// </summary>
     /// <param name="width">The window width.</param>
     /// <param name="height">The window height, or 0 when it isn't known yet.</param>
@@ -27,9 +28,7 @@ public static class Breakpoints
     public static NavigationChrome ChromeFor(double width, double height, bool isDesktop) => Classify(width) switch
     {
         SizeClass.Expanded when height is 0 or >= CompactHeight => NavigationChrome.DockedSidebar,
-        SizeClass.Compact when isDesktop => NavigationChrome.FlyoutSidebar,
-        SizeClass.Compact => NavigationChrome.Tabs,
-        _ when !isDesktop && height is > 0 and < CompactHeight => NavigationChrome.Tabs,
-        _ => NavigationChrome.FlyoutSidebar,
+        _ when isDesktop => NavigationChrome.FlyoutSidebar,
+        _ => NavigationChrome.Tabs,
     };
 }

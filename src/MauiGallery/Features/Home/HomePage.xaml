@@ -2,7 +2,7 @@
              x:DataType="HomeViewModel"
              Title="Home"
              Style="{StaticResource PageChrome}">
-    <ScrollView>
+    <ScrollView Style="{StaticResource PageScroll}">
         <VerticalStackLayout x:Name="Sections" Style="{StaticResource PageContent}" Spacing="40">
 
             <!-- Hero -->

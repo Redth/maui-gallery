@@ -15,14 +15,17 @@
         <Setter Property="MinimumHeightRequest" Value="{OnIdiom Phone=44, Default=32}" />
     </Style>
 
-    <!--
-        Content keeps out of the left and right safe area: on a foldable such as the iPhone Duo, iOS draws the tab bar
-        and the navigation bar buttons as a floating rail along the side, and in landscape the notch is there. Top and
-        bottom stay open so content still scrolls behind the navigation and floating tab bars. Keep in sync with
-        SamplePage.
-    -->
     <Style x:Key="PageChrome" TargetType="ContentPage">
         <Setter Property="BackgroundColor" Value="{DynamicResource ColorBackground}" />
+    </Style>
+
+    <!--
+        A page's root ScrollView. It fills the window so its scroll indicator sits at the edge of the display, and keeps
+        its content out of the left and right safe area: on a foldable such as the iPhone Duo, iOS draws the tab bar and
+        the navigation bar buttons as a floating rail along the side, and in landscape the notch is there. Top and bottom
+        stay open so content still scrolls behind the navigation and floating tab bars. Keep in sync with SamplePage.
+    -->
+    <Style x:Key="PageScroll" TargetType="ScrollView">
         <Setter Property="SafeAreaEdges" Value="Container,None,Container,None" />
     </Style>
 

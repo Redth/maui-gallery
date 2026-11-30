@@ -9,7 +9,7 @@
             <Setter Property="Padding" Value="20,14" />
         </Style>
     </ContentPage.Resources>
-    <ScrollView>
+    <ScrollView Style="{StaticResource PageScroll}">
         <VerticalStackLayout Style="{StaticResource PageContent}" MaximumWidthRequest="760">
             <Label Text="Settings" Style="{StaticResource TextTitle1}" />
 

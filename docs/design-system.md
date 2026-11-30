@@ -93,13 +93,13 @@ All of these use stock layouts and styles; see [maui-gaps.md](maui-gaps.md) for 
 | Width | Size class | Navigation | Content |
 | --- | --- | --- | --- |
 | < 640 | Compact | Touch: bottom tabs. Desktop: overlay sidebar | One column, options under the stage |
-| 640–1099 | Medium | Overlay sidebar | Multi-column grids |
+| 640–1099 | Medium | Touch: tabs. Desktop: overlay sidebar | Multi-column grids |
 | ≥ 1100 | Expanded | Docked sidebar | Options beside the stage, up to four columns |
 
-On touch screens the navigation follows the window, not the device: bottom tabs when the window is compact (narrower
-than 640 or lower than 480), the sidebar otherwise, so a foldable switches when it opens and an iPad in a narrow split
-view gets tabs. Desktop windows never get tabs (`Breakpoints.ChromeFor`). Window-level decisions use
-`Window.SizeChanged`; components such as `AdaptiveGrid` and `ControlExample` react to their own width, so they
+On touch screens the navigation follows the window, not the device: tabs until the window is wide enough to dock the
+sidebar (at least 1100 wide and 480 tall), so an open foldable and an iPad in portrait or a narrow split view keep their
+tabs, and a landscape iPad docks the sidebar. Desktop windows never get tabs (`Breakpoints.ChromeFor`). Window-level
+decisions use `Window.SizeChanged`; components such as `AdaptiveGrid` and `ControlExample` react to their own width, so they
 work in narrow windows and next to the sidebar.
 
 ## Components

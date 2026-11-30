@@ -3,7 +3,7 @@
              Title="{Binding Category.Title}"
              Shell.NavBarIsVisible="True"
              Style="{StaticResource PageChrome}">
-    <ScrollView>
+    <ScrollView Style="{StaticResource PageScroll}">
         <VerticalStackLayout Style="{StaticResource PageContent}">
             <VerticalStackLayout Spacing="8">
                 <Label Text="{Binding Category.Title}" Style="{StaticResource TextTitle1}" />

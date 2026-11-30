@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using MauiGallery.Services;
 
 namespace MauiGallery.Features.Samples;
@@ -23,12 +24,20 @@ public class SamplePage : ContentPage
         Title = item.Title;
         Shell.SetNavBarIsVisible(this, true);
         SetDynamicResource(BackgroundColorProperty, "ColorBackground");
-
-        // Clear of side rails and the landscape notch, open at the top and bottom (see the PageChrome style).
-        SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.Container, SafeAreaRegions.None, SafeAreaRegions.Container, SafeAreaRegions.None);
     }
 
     protected SamplePageViewModel ViewModel { get; }
+
+    protected override void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+    {
+        base.OnPropertyChanged(propertyName);
+
+        // Clear of side rails and the landscape notch, open at the top and bottom (see the PageScroll style).
+        if (propertyName == nameof(Content) && Content is ScrollView scrollView && !scrollView.IsSet(ScrollView.SafeAreaEdgesProperty))
+        {
+            scrollView.SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.Container, SafeAreaRegions.None, SafeAreaRegions.Container, SafeAreaRegions.None);
+        }
+    }
 
     protected override void OnParentSet()
     {
