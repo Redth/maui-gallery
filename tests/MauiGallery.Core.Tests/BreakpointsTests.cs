@@ -15,7 +15,8 @@ public sealed class BreakpointsTests
     [Theory]
     [InlineData(402, 874, false, NavigationChrome.Tabs)]            // iPhone, portrait
     [InlineData(874, 402, false, NavigationChrome.Tabs)]            // iPhone, landscape: too short for a sidebar
-    [InlineData(951, 669, false, NavigationChrome.Tabs)]            // Foldable, open
+    [InlineData(951, 669, false, NavigationChrome.Tabs)]            // Foldable, open (iPhone Duo)
+    [InlineData(841, 701, false, NavigationChrome.Tabs)]            // Foldable, open (book-style)
     [InlineData(820, 1180, false, NavigationChrome.Tabs)]           // iPad, portrait
     [InlineData(320, 1024, false, NavigationChrome.Tabs)]           // iPad, narrow split view
     [InlineData(1366, 1024, false, NavigationChrome.DockedSidebar)] // iPad, landscape
