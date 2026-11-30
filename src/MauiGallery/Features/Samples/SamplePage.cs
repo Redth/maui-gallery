@@ -23,6 +23,9 @@ public class SamplePage : ContentPage
         Title = item.Title;
         Shell.SetNavBarIsVisible(this, true);
         SetDynamicResource(BackgroundColorProperty, "ColorBackground");
+
+        // Clear of side rails and the landscape notch, open at the top and bottom (see the PageChrome style).
+        SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.Container, SafeAreaRegions.None, SafeAreaRegions.Container, SafeAreaRegions.None);
     }
 
     protected SamplePageViewModel ViewModel { get; }
