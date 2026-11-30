@@ -64,7 +64,7 @@ public static class GalleryServices
             services.AddTransient(item.PageType);
             Routing.RegisterRoute(item.Id, item.PageType);
 
-            // Some IDs can't be pushed with a relative route; those pages get a second route that can.
+            // TODO(maui-bug): some IDs can't be pushed with a relative route; those pages get a second route that can.
             var pushRoute = ItemRoutes.ForPush(item.Id);
             if (pushRoute != item.Id)
             {

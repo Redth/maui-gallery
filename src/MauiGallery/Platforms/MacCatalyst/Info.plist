@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<!--
+		TODO(maui-bug): the iPad idiom (2), not the Mac idiom (6): in the Mac idiom Stepper, RefreshView and Picker crash
+		with _UICatalystUnsupportedMacIdiomBehavior, and buttons lose their custom backgrounds and borders.
+	-->
 	<key>UIDeviceFamily</key>
 	<array>
 		<integer>2</integer>

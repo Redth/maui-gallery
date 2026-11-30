@@ -63,7 +63,10 @@
                 </ControlExample.Substitutions>
             </ControlExample>
 
-            <!-- 2. Anchor -->
+            <!--
+                2. Anchor. TODO(maui-bug): RTL toggle off because AnchorX doesn't follow FlowDirection, so in
+                right-to-left the anchor marker no longer matches the card.
+            -->
             <ControlExample x:Name="AnchorExample"
                             Title="Scale and rotate around an anchor"
                             ShowRtlToggle="False"

@@ -131,8 +131,9 @@ public sealed partial class GeocodingViewModel(IGeocoding geocoding, IGeolocatio
         }
         catch (Exception ex)
         {
-            // The platform geocoders throw their own exception types when the service fails or is unreachable,
-            // and Apple's also when it finds nothing (kCLErrorDomain code 8).
+            // The platform geocoders throw their own exception types when the service fails or is unreachable.
+            // TODO(maui-bug): Apple's also throws when it finds nothing (kCLErrorDomain code 8) instead of returning
+            // no placemarks.
             return $"Nothing found, or the lookup failed: {ex.Message}";
         }
     }

@@ -1,6 +1,7 @@
 namespace MauiGallery.Core.Navigation;
 
 /// <summary>The Shell routes that push a gallery item onto the current navigation stack.</summary>
+// TODO(maui-bug): the alias works around Shell's "shell" route host; remove it once relative routes can use that name.
 public static class ItemRoutes
 {
     /// <summary>

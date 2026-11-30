@@ -241,9 +241,9 @@ public partial class ControlExample : ContentView
         using var trace = PageLoadTrace.Measure("realize");
         _isRealized = true;
 
-        // Build the native views before the body joins the page. Creating them can run a layout pass (on Windows,
-        // rendering a FontImageSource does), and a CollectionView measured while its handler is still being set up
-        // fails with "Element is already the child of another element".
+        // TODO(maui-bug): build the native views before the body joins the page. Creating them can run a layout pass
+        // (on Windows, rendering a FontImageSource does), and a CollectionView measured while its handler is still
+        // being set up fails with "Element is already the child of another element".
         if (Handler?.MauiContext is { } context)
         {
             Microsoft.Maui.Platform.ElementExtensions.ToPlatform(Body, context);
@@ -468,8 +468,9 @@ public partial class ControlExample : ContentView
             ? itemsViews.OfType<CarouselView>().Where(c => c.Loop).Select(c => (Carousel: c, c.Position)).ToList()
             : [];
 
-        // Explicitly LeftToRight, not back to MatchParent: on iOS and Mac Catalyst, .NET MAUI only passes an explicit
-        // direction on to child views, so after MatchParent the sample would keep its inherited right-to-left layout.
+        // TODO(maui-bug): explicitly LeftToRight, not back to MatchParent: on iOS and Mac Catalyst, .NET MAUI only
+        // passes an explicit direction on to child views, so after MatchParent the sample would keep its inherited
+        // right-to-left layout.
         StageHost.FlowDirection = rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         RefreshItemsViewsFlowDirection(itemsViews, carouselPositions);
         Dispatcher.Dispatch(() => RedrawSliders(StageHost));
@@ -478,6 +479,7 @@ public partial class ControlExample : ContentView
         SemanticProperties.SetDescription(RtlButton, rtl ? "Layout direction: right to left" : "Layout direction: left to right");
     }
 
+    // TODO(maui-bug): everything in this method works around .NET MAUI bugs; remove each part once it is fixed.
     /// <summary>
     /// Works around three .NET MAUI 11 issues on iOS and Mac Catalyst when the stage changes direction:
     /// <list type="bullet">
@@ -517,5 +519,7 @@ public partial class ControlExample : ContentView
     }
 
     // Implemented in ControlExample.Apple.cs; other platforms need nothing.
+    // TODO(maui-bug): a ProgressBar without ProgressColor doesn't mirror either on iOS and Mac Catalyst, and has no
+    // workaround yet.
     static partial void RedrawSliders(View stage);
 }

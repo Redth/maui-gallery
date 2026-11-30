@@ -14,6 +14,7 @@ namespace MauiGallery.Features.Media;
 /// web views are disconnected once they have loaded (see <see cref="WebViewTeardown"/>).</item>
 /// </list>
 /// </summary>
+// TODO(maui-bug): both are .NET MAUI bugs. The first is fixed in 11.0.10, so its workaround can go once verified.
 public sealed partial class HybridWebViewPage
 {
     partial void ConfigurePlatform()

@@ -10,6 +10,7 @@ namespace MauiGallery.Services;
 /// the app ends ("VirtualView cannot be null here"). A page registers its web views here instead: they are disconnected
 /// once they have finished loading.
 /// </summary>
+// TODO(maui-bug): remove once leaving a page with a starting WebView2 no longer ends the app.
 public static class WebViewTeardown
 {
     // Generous on purpose: work that finishes after the disconnect ends the app, while keeping a web view a little longer

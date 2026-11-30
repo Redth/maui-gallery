@@ -12,6 +12,11 @@
         <VerticalStackLayout Style="{StaticResource PageContent}">
             <ControlPageHeader />
 
+            <!--
+                TODO(maui-bug): the RTL toggles are off because iOS and Mac Catalyst mirror the whole canvas in
+                right-to-left, text included. Turn them back on once that's fixed.
+            -->
+
             <!-- 1. Chart -->
             <ControlExample x:Name="ChartExample"
                             Title="Draw a chart"

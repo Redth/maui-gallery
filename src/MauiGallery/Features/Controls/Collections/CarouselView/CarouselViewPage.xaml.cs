@@ -25,7 +25,7 @@ public sealed partial class CarouselViewPage : SamplePage
     {
         BasicCarousel.Loop = e.Value;
 
-        // Workaround: on iOS and Mac Catalyst the carousel keeps showing the looped neighbors after Loop changes at
+        // TODO(maui-bug): on iOS and Mac Catalyst the carousel keeps showing the looped neighbors after Loop changes at
         // runtime, so reload the items. Apps rarely change Loop after the carousel is shown.
         var position = BasicCarousel.Position;
         BasicCarousel.ItemsSource = null;
