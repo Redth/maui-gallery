@@ -7,7 +7,6 @@
             <!-- 1. The basics -->
             <ControlExample x:Name="BasicExample"
                             Title="A simple button"
-                            ShowRtlToggle="False"
                             Description="Set Text, and handle Clicked (or bind Command) to respond to taps, clicks and keyboard activation."
                             XamlSource="ButtonBasic.xaml.txt"
                             CSharpSource="ButtonBasic.cs.txt">

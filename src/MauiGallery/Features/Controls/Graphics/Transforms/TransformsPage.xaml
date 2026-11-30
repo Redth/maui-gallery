@@ -20,7 +20,6 @@
             <!-- 1. Rotation, Scale, Translation -->
             <ControlExample x:Name="BasicExample"
                             Title="Rotate, scale and move"
-                            ShowRtlToggle="False"
                             Description="Rotation, Scale, TranslationX and TranslationY transform a view after layout: it draws somewhere else, but the space it takes in the layout stays the same (the dashed outline)."
                             ShowStyleToggle="False"
                             XamlSource="TransformsBasic.xaml.txt"

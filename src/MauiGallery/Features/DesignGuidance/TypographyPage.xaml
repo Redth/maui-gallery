@@ -54,7 +54,6 @@
             </Border>
 
             <ControlExample Title="Use a custom font"
-                            ShowRtlToggle="False"
                             Description="Add the font file to Resources/Fonts, register it with an alias in MauiProgram, then use the alias as FontFamily. Text scales with the user's accessibility text size unless you set FontAutoScalingEnabled to false."
                             XamlSource="TypographyFont.xaml.txt"
                             CSharpSource="TypographyFont.cs.txt">

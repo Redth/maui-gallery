@@ -121,7 +121,6 @@
             <!-- 3. Pan and pinch -->
             <ControlExample x:Name="PanPinchExample"
                             Title="Drag and zoom"
-                            ShowRtlToggle="False"
                             Description="PanGestureRecognizer reports how far a finger or the mouse has moved since the drag started, and PinchGestureRecognizer how much two fingers or a trackpad pinch scale the view. Apply them to TranslationX, TranslationY and Scale, and keep the result in bounds."
                             ShowStyleToggle="False"
                             XamlSource="GesturesPanPinch.xaml.txt"

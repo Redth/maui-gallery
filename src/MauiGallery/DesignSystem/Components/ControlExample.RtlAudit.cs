@@ -1,39 +1,82 @@
-#if DEBUG
+#if DEVFLOW
 namespace MauiGallery.DesignSystem.Components;
 
-/// <summary>Debug-only support for the <c>audit-rtl</c> DevFlow action (see <see cref="Services.RtlAuditActions"/>).</summary>
+/// <summary>Support for the Debug-only <c>audit-rtl</c> DevFlow action (see <see cref="Services.RtlAuditActions"/>).</summary>
 public partial class ControlExample
 {
     internal bool IsRealized => _isRealized;
 
     /// <summary>
-    /// Captures the stage left-to-right twice (to catch animated or still-loading samples), then right-to-left through
-    /// the RTL toggle, and switches back. Writes the two images to <paramref name="folder"/>.
+    /// Captures the stage left-to-right twice (to catch animated or still-loading samples), then right-to-left, through
+    /// the same code as the RTL toggle, and restores the stage's direction. Writes the images to <paramref name="folder"/>.
     /// </summary>
     internal async Task<RtlAuditResult> AuditRtlAsync(string folder, string name, TimeSpan settle)
     {
-        var ltr = await CaptureStageAsync();
-        await Task.Delay(settle);
-        var ltrAgain = await CaptureStageAsync();
+        var wasRtl = IsStageRtl;
+        var ltrPath = Path.Combine(folder, name + "-ltr.png");
+        var rtlPath = Path.Combine(folder, name + "-rtl.png");
+        File.Delete(ltrPath);
+        File.Delete(rtlPath);
 
-        OnRtlClicked(this, EventArgs.Empty);
-        await Task.Delay(settle);
-        var rtl = await CaptureStageAsync();
-        OnRtlClicked(this, EventArgs.Empty);
-        await Task.Delay(settle);
-
-        if (ltr is not null && rtl is not null)
+        // Platforms such as Android capture what's on screen, so the stage must be in view.
+        if (FindParentScrollView() is { } scrollView)
         {
-            await File.WriteAllBytesAsync(Path.Combine(folder, name + "-ltr.png"), ltr);
-            await File.WriteAllBytesAsync(Path.Combine(folder, name + "-rtl.png"), rtl);
+            await scrollView.ScrollToAsync(this, ScrollToPosition.Start, animated: false);
+        }
+
+        byte[]? ltr, ltrAgain, rtl;
+        try
+        {
+            await SetStageRtlAsync(false, settle);
+            ltr = await CaptureStageAsync();
+            await Task.Delay(settle);
+            ltrAgain = await CaptureStageAsync();
+            await SetStageRtlAsync(true, settle);
+            rtl = await CaptureStageAsync();
+        }
+        finally
+        {
+            await SetStageRtlAsync(wasRtl, settle);
+        }
+
+        var captured = ltr is not null && ltrAgain is not null && rtl is not null;
+        if (captured)
+        {
+            await File.WriteAllBytesAsync(ltrPath, ltr!);
+            await File.WriteAllBytesAsync(rtlPath, rtl!);
         }
 
         return new RtlAuditResult(
             name,
             Title,
             ShowRtlToggle,
-            Stable: Same(ltr, ltrAgain),
-            Identical: Same(ltr, rtl));
+            captured,
+            Stable: captured && ltr.AsSpan().SequenceEqual(ltrAgain),
+            Identical: captured && ltr.AsSpan().SequenceEqual(rtl));
+    }
+
+    private bool IsStageRtl => StageHost.FlowDirection == FlowDirection.RightToLeft;
+
+    private async Task SetStageRtlAsync(bool rtl, TimeSpan settle)
+    {
+        if (IsStageRtl != rtl)
+        {
+            OnRtlClicked(this, EventArgs.Empty);
+            await Task.Delay(settle);
+        }
+    }
+
+    private ScrollView? FindParentScrollView()
+    {
+        for (var parent = Parent; parent is not null; parent = parent.Parent)
+        {
+            if (parent is ScrollView scrollView)
+            {
+                return scrollView;
+            }
+        }
+
+        return null;
     }
 
     private async Task<byte[]?> CaptureStageAsync()
@@ -48,13 +91,12 @@ public partial class ControlExample
         await stream.CopyToAsync(buffer);
         return buffer.ToArray();
     }
-
-    private static bool Same(byte[]? a, byte[]? b) => a is not null && b is not null && a.AsSpan().SequenceEqual(b);
 }
 
 /// <summary>
-/// One example's audit. <see cref="Identical"/> means the RTL toggle changed nothing on screen; it only counts when the
-/// example is <see cref="Stable"/>, that is, looked the same in two captures a moment apart.
+/// One example's audit. <see cref="Identical"/> means the stage looked the same in both directions; it only says
+/// something when the example was <see cref="Stable"/> (the same in two left-to-right captures a moment apart), and
+/// only for the current options, window size and platform.
 /// </summary>
-internal sealed record RtlAuditResult(string Name, string Title, bool ShowRtlToggle, bool Stable, bool Identical);
+internal sealed record RtlAuditResult(string Name, string Title, bool ShowRtlToggle, bool Captured, bool Stable, bool Identical);
 #endif

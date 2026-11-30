@@ -146,7 +146,6 @@
             <!-- 6. C# expressions -->
             <ControlExample x:Name="ExpressionsExample"
                             Title="C# expressions in XAML"
-                            ShowRtlToggle="False"
                             Description="New in .NET 11: write C# right in an attribute. A property path such as {Quantity} is a compiled binding; interpolated strings, operators and ternaries are computed one-way bindings that update when a property they read changes; events can take a lambda. They need x:DataType and XAML source generation, the .NET 11 default."
                             XamlSource="DataBindingExpressions.xaml.txt"
                             CSharpSource="DataBindingExpressions.cs.txt">

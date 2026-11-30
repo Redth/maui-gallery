@@ -133,7 +133,6 @@
             <!-- 3. IndicatorTemplate -->
             <ControlExample x:Name="TemplateExample"
                             Title="Design your own indicators"
-                            ShowRtlToggle="False"
                             Description="IndicatorTemplate replaces the platform dots with any view. Its root gets IndicatorColor or SelectedIndicatorColor as its background, and a Selected visual state lets the current one change shape."
                             XamlSource="IndicatorViewTemplate.xaml.txt"
                             CSharpSource="IndicatorViewTemplate.cs.txt">

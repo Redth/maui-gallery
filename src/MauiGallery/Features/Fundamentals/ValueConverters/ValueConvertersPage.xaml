@@ -14,7 +14,6 @@
             <!-- 1. IValueConverter -->
             <ControlExample x:Name="ConvertExample"
                             Title="Convert a value"
-                            ShowRtlToggle="False"
                             Description="When the source value isn't what the target needs, an IValueConverter translates it: here a number becomes a row of stars. Declare the converter as a resource and set the binding's Converter. .NET MAUI doesn't ship public converters; use StringFormat for plain formatting, or the .NET MAUI Community Toolkit for ready-made ones."
                             XamlSource="ValueConverterBasic.xaml.txt"
                             CSharpSource="ValueConverterBasic.cs.txt">
@@ -62,7 +61,6 @@
             <!-- 3. ConverterParameter -->
             <ControlExample x:Name="ParameterExample"
                             Title="Pass a ConverterParameter"
-                            ShowRtlToggle="False"
                             Description="ConverterParameter hands the converter an extra value, so one converter handles similar cases. This one adds a noun and pluralizes it. ConverterParameter isn't bindable; it's fixed when the binding is created."
                             XamlSource="ValueConverterParameter.xaml.txt"
                             CSharpSource="ValueConverterParameter.cs.txt">

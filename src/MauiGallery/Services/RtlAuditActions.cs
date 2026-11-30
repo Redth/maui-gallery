@@ -1,4 +1,4 @@
-#if DEBUG
+#if DEVFLOW
 using System.ComponentModel;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -28,10 +28,13 @@ public static class RtlAuditActions
         Directory.CreateDirectory(folder);
 
         var shell = Shell.Current;
-        await MainThread.InvokeOnMainThreadAsync(() =>
-            shell.GoToAsync($"{Routes.AllControls}/{ItemRoutes.ForPush(itemId)}", animate: false));
+        var page = await MainThread.InvokeOnMainThreadAsync(async () =>
+        {
+            await shell.GoToAsync($"{Routes.AllControls}/{ItemRoutes.ForPush(itemId)}", animate: false);
+            return shell.CurrentPage;
+        });
 
-        var examples = await WaitForExamplesAsync(shell, TimeSpan.FromSeconds(20));
+        var examples = await WaitForExamplesAsync(page, TimeSpan.FromSeconds(20));
 
         // Lets images and web content load.
         await Task.Delay(1500);
@@ -48,14 +51,13 @@ public static class RtlAuditActions
         return JsonSerializer.Serialize(new RtlAuditReport(itemId, folder, results), RtlAuditJsonContext.Default.RtlAuditReport);
     }
 
-    private static async Task<IReadOnlyList<ControlExample>> WaitForExamplesAsync(Shell shell, TimeSpan timeout)
+    private static async Task<IReadOnlyList<ControlExample>> WaitForExamplesAsync(Page page, TimeSpan timeout)
     {
         var deadline = DateTime.UtcNow + timeout;
-        IReadOnlyList<ControlExample> examples = [];
         while (DateTime.UtcNow < deadline)
         {
-            examples = await MainThread.InvokeOnMainThreadAsync(() =>
-                (IReadOnlyList<ControlExample>)(shell.CurrentPage?.GetVisualTreeDescendants().OfType<ControlExample>().ToList() ?? []));
+            var examples = await MainThread.InvokeOnMainThreadAsync(() =>
+                page.GetVisualTreeDescendants().OfType<ControlExample>().ToList());
             if (examples.Count > 0 && await MainThread.InvokeOnMainThreadAsync(() => examples.All(e => e.IsRealized)))
             {
                 return examples;
@@ -64,7 +66,7 @@ public static class RtlAuditActions
             await Task.Delay(250);
         }
 
-        return examples;
+        throw new TimeoutException($"The examples on {page.GetType().Name} weren't ready after {timeout.TotalSeconds} s.");
     }
 }
 

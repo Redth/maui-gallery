@@ -7,7 +7,6 @@
             <!-- 1. The basics -->
             <ControlExample x:Name="BasicExample"
                             Title="Pick a date"
-                            ShowRtlToggle="False"
                             Description="A DatePicker shows a date and opens the platform's calendar or wheel to change it. Format takes a .NET date format string."
                             XamlSource="DatePickerBasic.xaml.txt"
                             CSharpSource="DatePickerBasic.cs.txt">
@@ -42,7 +41,6 @@
             <!-- 2. Range -->
             <ControlExample x:Name="RangeExample"
                             Title="Limit the range"
-                            ShowRtlToggle="False"
                             Description="MinimumDate and MaximumDate keep the choice within bounds, such as the next few weeks for a booking. Dates outside the range can't be picked."
                             XamlSource="DatePickerRange.xaml.txt"
                             CSharpSource="DatePickerRange.cs.txt">

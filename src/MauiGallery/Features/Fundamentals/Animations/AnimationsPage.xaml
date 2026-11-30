@@ -43,7 +43,6 @@
             <!-- 1. One property -->
             <ControlExample x:Name="BasicExample"
                             Title="Animate a property"
-                            ShowRtlToggle="False"
                             Description="FadeToAsync, ScaleToAsync, RotateToAsync, TranslateToAsync and their siblings animate one property of any view to a target value over a length in milliseconds, following an easing curve. MAUI honors the system's reduce motion setting: when it's on, animations jump straight to their end value."
                             XamlSource="AnimationsBasic.xaml.txt"
                             CSharpSource="AnimationsBasic.cs.txt">

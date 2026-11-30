@@ -72,7 +72,6 @@
             <!-- 2. Start and End -->
             <ControlExample x:Name="AlignExample"
                             Title="Align with Start and End"
-                            ShowRtlToggle="False"
                             Description="There is no Left or Right alignment in .NET MAUI. Start and End, in HorizontalOptions and HorizontalTextAlignment, follow the flow direction, so one layout works in both directions. A FlexLayout row wraps from the right in right-to-left too."
                             ShowStyleToggle="False"
                             XamlSource="FlowDirectionAlign.xaml.txt"
@@ -110,7 +109,6 @@
             <!-- 3. RTL text -->
             <ControlExample x:Name="TextExample"
                             Title="Right-to-left languages"
-                            ShowRtlToggle="False"
                             Description="Arabic, Hebrew, Persian and Urdu read from right to left, but text alone doesn't change the layout: in a left-to-right view it lines up on the wrong side. Set FlowDirection from the culture, usually once for the whole page or window, and controls such as Entry follow."
                             ShowStyleToggle="False"
                             XamlSource="FlowDirectionText.xaml.txt"
