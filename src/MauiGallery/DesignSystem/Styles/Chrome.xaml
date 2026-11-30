@@ -20,13 +20,13 @@
     </Style>
 
     <!--
-        A page's root ScrollView. It fills the window so its scroll indicator sits at the edge of the display, and keeps
-        its content out of the left and right safe area: on a foldable such as the iPhone Duo, iOS draws the tab bar and
-        the navigation bar buttons as a floating rail along the side, and in landscape the notch is there. Top and bottom
-        stay open so content still scrolls behind the navigation and floating tab bars. Keep in sync with SamplePage.
+        A page's root ScrollView. It fills the window so its scroll indicator sits at the edge of the display, and insets
+        its content by the safe area on every edge: clear of the navigation bar at the top, the home indicator at the
+        bottom, and the side rail where iOS draws the tab bar on a foldable such as the iPhone Duo (or the notch in
+        landscape). The inset is on the content, so it still scrolls behind the bars. Keep in sync with SamplePage.
     -->
     <Style x:Key="PageScroll" TargetType="ScrollView">
-        <Setter Property="SafeAreaEdges" Value="Container,None,Container,None" />
+        <Setter Property="SafeAreaEdges" Value="Container" />
     </Style>
 
     <!-- Page body: centered, width-capped column whose padding grows with the window. -->

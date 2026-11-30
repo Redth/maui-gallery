@@ -2,10 +2,11 @@
              x:DataType="AllControlsViewModel"
              Title="All controls"
              Style="{StaticResource PageChrome}"
-             SafeAreaEdges="Container,None,Container,None">
+             SafeAreaEdges="Container,Container,Container,None">
     <!--
-        TODO(maui-bug): CollectionView has no SafeAreaEdges of its own on iOS, so the page keeps the list out of the
-        side safe area (see the PageScroll style), and its scroll indicator sits inside the side rail, not at the edge.
+        TODO(maui-bug): CollectionView has no SafeAreaEdges of its own on iOS, so the page keeps the list below the
+        navigation bar and out of the side safe area (see the PageScroll style), and its scroll indicator sits inside
+        the side rail, not at the edge.
         https://github.com/dotnet/maui/issues/32855
     -->
     <CollectionView ItemsSource="{Sections}" AutomationId="all-controls-list">

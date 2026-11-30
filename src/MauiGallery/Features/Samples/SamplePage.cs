@@ -32,10 +32,10 @@ public class SamplePage : ContentPage
     {
         base.OnPropertyChanged(propertyName);
 
-        // Clear of side rails and the landscape notch, open at the top and bottom (see the PageScroll style).
+        // Content inset by the safe area on every edge, still scrolling behind the bars (see the PageScroll style).
         if (propertyName == nameof(Content) && Content is ScrollView scrollView && !scrollView.IsSet(ScrollView.SafeAreaEdgesProperty))
         {
-            scrollView.SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.Container, SafeAreaRegions.None, SafeAreaRegions.Container, SafeAreaRegions.None);
+            scrollView.SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.Container);
         }
     }
 
