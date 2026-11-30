@@ -7,7 +7,10 @@ public static partial class MediaSamples
 {
     public static MauiAppBuilder UseMediaSamples(this MauiAppBuilder builder)
     {
-        ConfigureBlazorWebView(builder.Services.AddMauiBlazorWebView());
+        // Not inlined into the call below: C# removes a call to a partial method that has no implementation, together
+        // with its arguments, so wherever ConfigureBlazorWebView isn't implemented, AddMauiBlazorWebView would never run.
+        var blazorWebView = builder.Services.AddMauiBlazorWebView();
+        ConfigureBlazorWebView(blazorWebView);
 #if DEBUG
         // Lets Safari Web Inspector and Edge DevTools attach to BlazorWebView. Never ship it in Release builds.
         builder.Services.AddBlazorWebViewDeveloperTools();
