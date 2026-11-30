@@ -43,6 +43,7 @@
             <!-- 1. Tap -->
             <ControlExample x:Name="TapExample"
                             Title="Tap, double-tap and right-click"
+                            ShowRtlToggle="False"
                             Description="TapGestureRecognizer makes any view respond to taps and clicks. NumberOfTapsRequired turns it into a double or triple tap, and Buttons lets it answer the secondary (right) button of a mouse or trackpad on desktop, iPad and Android."
                             ShowStyleToggle="False"
                             XamlSource="GesturesTap.xaml.txt"
@@ -84,6 +85,7 @@
             <!-- 2. Long press -->
             <ControlExample x:Name="LongPressExample"
                             Title="Long press"
+                            ShowRtlToggle="False"
                             Description="LongPressGestureRecognizer, new in .NET MAUI 11, fires LongPressed when a finger or button stays down for MinimumPressDuration milliseconds without moving more than AllowableMovement, and LongPressing reports its stages. Android uses the system long-press timeout instead of MinimumPressDuration and reports only the Completed stage."
                             ShowStyleToggle="False"
                             XamlSource="GesturesLongPress.xaml.txt"
@@ -154,6 +156,7 @@
             <!-- 4. Swipe -->
             <ControlExample x:Name="SwipeExample"
                             Title="Swipe"
+                            ShowRtlToggle="False"
                             Description="SwipeGestureRecognizer fires once when a finger moves quickly in one Direction for at least Threshold device-independent units. Add one recognizer per direction you want to handle. To reveal actions behind an item, use SwipeView instead."
                             ShowStyleToggle="False"
                             XamlSource="GesturesSwipe.xaml.txt"
@@ -192,6 +195,7 @@
             <!-- 5. Pointer -->
             <ControlExample x:Name="PointerExample"
                             Title="Track the pointer"
+                            ShowRtlToggle="False"
                             Description="PointerGestureRecognizer reports when a mouse, trackpad or pen enters, moves over, presses on and leaves a view, with its position, for hover effects and custom input. Touch raises pressed, moved and released. Hover needs a pointer: a mouse on desktop, a trackpad or Apple Pencil on iPad, a mouse or stylus on Android."
                             ShowStyleToggle="False"
                             XamlSource="GesturesPointer.xaml.txt"

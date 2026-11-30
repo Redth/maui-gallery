@@ -29,6 +29,7 @@
 
             <!-- 1. Self -->
             <ControlExample Title="Bind to the element itself"
+                            ShowRtlToggle="False"
                             Description="RelativeSource Self makes the element its own source, so one property can follow another. Here HeightRequest follows WidthRequest and the box stays square."
                             XamlSource="RelativeBindingSelf.xaml.txt"
                             CSharpSource="RelativeBindingSelf.cs.txt">

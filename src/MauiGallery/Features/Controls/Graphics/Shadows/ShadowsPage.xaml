@@ -112,6 +112,7 @@
             <!-- 3. Shapes -->
             <ControlExample x:Name="ShapeExample"
                             Title="Cast a shadow from a shape"
+                            ShowRtlToggle="False"
                             Description="A shape's shadow has the shape's outline. Raise the offset and the blur radius together to suggest elevation: the higher the object, the farther and softer its shadow."
                             ShowStyleToggle="False"
                             XamlSource="ShadowsShape.xaml.txt"

@@ -8,6 +8,7 @@
             <!-- 1. A Razor component -->
             <ControlExample x:Name="CounterExample"
                             Title="Host a Razor component"
+                            ShowRtlToggle="False"
                             Description="BlazorWebView renders Razor components, the same ones you write for Blazor on the web, inside a native app. They run on .NET in the app's process, not in WebAssembly or on a server, and use the app's styles from wwwroot. HostPage is the HTML page that hosts them, and each RootComponent names a component and the CSS selector of the element it renders into."
                             ShowStyleToggle="False"
                             XamlSource="BlazorWebViewCounter.xaml.txt"

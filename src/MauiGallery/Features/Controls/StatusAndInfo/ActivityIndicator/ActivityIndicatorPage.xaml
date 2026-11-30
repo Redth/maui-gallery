@@ -54,6 +54,7 @@
             <!-- 3. Busy state from an async command -->
             <ControlExample x:Name="LoadExample"
                             Title="Show a busy state while loading"
+                            ShowRtlToggle="False"
                             Description="An async RelayCommand exposes IsRunning while its task is in flight. Bind the indicator to it; the button disables itself until the work is done."
                             XamlSource="ActivityIndicatorLoading.xaml.txt"
                             CSharpSource="ActivityIndicatorLoading.cs.txt">

@@ -138,6 +138,7 @@
             <!-- 3. Polygon -->
             <ControlExample x:Name="PolygonExample"
                             Title="Fill a polygon"
+                            ShowRtlToggle="False"
                             Description="Polygon closes its points into a filled outline. Where edges cross, FillRule decides what is inside: EvenOdd leaves this star's center empty, Nonzero fills it."
                             ShowStyleToggle="False"
                             XamlSource="ShapesPolygon.xaml.txt"

@@ -152,6 +152,11 @@
     <PackageReference Include="IconFont.Maui.FluentIcons" />
   </ItemGroup>
 
+  <!-- Code that uses the DevFlow agent (Debug only, and only in this head) is guarded with #if DEVFLOW. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DefineConstants>$(DefineConstants);DEVFLOW</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup Condition="'$(Configuration)' == 'Debug'">
     <PackageReference Include="Microsoft.Extensions.Logging.Debug" />
     <PackageReference Include="Microsoft.Maui.DevFlow.Agent" />

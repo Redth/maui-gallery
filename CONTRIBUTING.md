@@ -83,6 +83,10 @@ Guidelines:
   code-behind only when a value is composite (see the image position option on the Button page).
 - Raise `Output` for events (`MyExample.Output = "Toggled on"`), so readers see events happen.
 - If the sample is a layout, set `NativeTarget` to the control the native badge should describe.
+- Set `ShowRtlToggle="False"` only when switching to right-to-left can't change the sample on any platform, whatever
+  its options: one centered control with fixed text, an image, a symmetric shape, web content or a map. Keep it when
+  an option, user-entered text or a narrow window can make it direction-dependent, and remember that Windows
+  mirrors more than iOS (control templates such as Stepper and DatePicker, translations, shapes).
 - Give interactive sample controls an `AutomationId` starting with `sample-`, and options `option-`.
 
 ### 2. Add the code snippets
@@ -145,6 +149,14 @@ Then run the app and check the page on at least one mobile and one desktop targe
 
 With DevFlow: `maui devflow ui navigate "//main/controls/{id}"`, then `maui devflow ui screenshot`, and
 `maui devflow ui query --fields bounds` for anything that looks clipped. AI agents can follow the `add-gallery-sample` skill in `.github/skills`.
+
+To check the RTL toggles, Debug builds have a DevFlow action that captures each example's stage in both directions:
+invoke `audit-rtl` with the item id (with the DevFlow MCP tools: `maui_invoke_action` with `actionName: "audit-rtl"`
+and `argsJson: '["switch"]'`). It saves the images in the app's data folder (`Folder` in the report) and flags each
+example `Identical` when both directions look the same. That only counts when the example is also `Stable` (it looked
+the same twice in a row), and only for the options the sample has at that moment, on that window size and platform. An
+identical example either has nothing that can mirror, or has a right-to-left bug worth a look. `list-sample-ids`
+returns every id, to audit the whole gallery.
 
 ### 5. Platform screenshots ("Same code, every platform")
 

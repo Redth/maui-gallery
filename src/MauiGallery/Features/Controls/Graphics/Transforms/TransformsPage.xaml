@@ -66,6 +66,7 @@
             <!-- 2. Anchor -->
             <ControlExample x:Name="AnchorExample"
                             Title="Scale and rotate around an anchor"
+                            ShowRtlToggle="False"
                             Description="AnchorX and AnchorY set the point that rotation and scaling pivot around, relative to the view: 0.5,0.5 is the center and 0,0 the top-left corner. ScaleX and ScaleY stretch one axis."
                             ShowStyleToggle="False"
                             XamlSource="TransformsAnchor.xaml.txt"

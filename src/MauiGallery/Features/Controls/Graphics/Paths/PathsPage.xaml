@@ -67,6 +67,7 @@
             <!-- 2. Geometries -->
             <ControlExample x:Name="GroupExample"
                             Title="Combine geometries"
+                            ShowRtlToggle="False"
                             Description="EllipseGeometry, RectangleGeometry and PathGeometry describe outlines without drawing them. A GeometryGroup combines several into one Path; FillRule decides whether the overlaps are filled or cut out."
                             ShowStyleToggle="False"
                             XamlSource="PathsGeometryGroup.xaml.txt"
