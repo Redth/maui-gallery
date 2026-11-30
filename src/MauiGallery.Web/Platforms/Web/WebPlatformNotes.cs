@@ -39,9 +39,6 @@ internal sealed class WebPlatformNotes : IPlatformNotes
             "Sensors depend on the device and browser",
             "Computers usually have no motion sensors, and phones ask for permission first. Sensors that aren't available "
             + "report IsSupported as false."),
-        ["swipe-view"] = new(
-            "Swiping isn't supported in the browser yet",
-            "SwipeView shows its content, but swiping it to reveal the items isn't implemented by the web backend yet."),
         ["refresh-view"] = new(
             "No pull-to-refresh in the browser",
             "The web backend doesn't implement the pull gesture yet. RefreshView shows its spinner while IsRefreshing is "
