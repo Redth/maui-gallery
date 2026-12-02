@@ -15,11 +15,11 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <MauiWebVersion Condition="'$(MauiWebVersion)' == ''">0.8.0-beta1</MauiWebVersion>
+    <MauiWebVersion Condition="'$(MauiWebVersion)' == ''">0.8.0-beta2</MauiWebVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Web">
-    <!-- The browser (WebAssembly) head, src/MauiGallery.Web: https://github.com/shinyorg/mauiplatforms -->
+    <!-- The app's browser (WebAssembly) target, net11.0-browser in src/MauiGallery: https://github.com/shinyorg/mauiplatforms. Platform.Maui.Web.Sdk's version is in global.json. -->
     <PackageVersion Include="Platform.Maui.Web" Version="$(MauiWebVersion)" />
     <PackageVersion Include="Platform.Maui.Web.Essentials" Version="$(MauiWebVersion)" />
     <PackageVersion Include="Platform.Maui.Web.Maps" Version="$(MauiWebVersion)" />
