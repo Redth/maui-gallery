@@ -1,5 +1,4 @@
 using System.Runtime.InteropServices.JavaScript;
-using System.Runtime.Versioning;
 using Microsoft.Maui.Platform.Web;
 
 namespace MauiGallery;
@@ -8,7 +7,6 @@ namespace MauiGallery;
 /// Describes the DOM element behind a view on the web, where a handler's platform view is a <see cref="WebElement"/>
 /// wrapping a real HTML element: the badge shows the tag, and the inspector its JavaScript prototype chain.
 /// </summary>
-[SupportedOSPlatform("browser")]
 internal static partial class DomInfo
 {
     /// <summary>The element as markup, such as <c>&lt;button&gt;</c> or <c>&lt;input type="range"&gt;</c>.</summary>

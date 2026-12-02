@@ -9,7 +9,8 @@
   -->
 
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
+    <!-- The .NET SDK's browser platform: defines BROWSER and marks the assembly browser-only. -->
+    <TargetFramework>net11.0-browser</TargetFramework>
     <OutputType>Exe</OutputType>
     <RootNamespace>MauiGallery</RootNamespace>
     <AssemblyName>MauiGallery</AssemblyName>
@@ -61,6 +62,8 @@
                       LogicalName="MauiGallery.Images.night_sky.png" />
 
     <MauiIcon Include="..\MauiGallery\Resources\AppIcon\appicon.svg" />
+    <!-- The app's splash screen, shown while .NET loads. Its colors match the page background in index.html. -->
+    <MauiSplashScreen Include="..\MauiGallery\Resources\Splash\splash.svg" Color="#F6F5FA" DarkColor="#0E0C13" BaseSize="128,128" />
     <MauiImage Include="..\MauiGallery\Resources\Images\*" />
     <MauiFont Include="..\MauiGallery\Resources\Fonts\*" />
     <MauiAsset Include="..\MauiGallery\Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />

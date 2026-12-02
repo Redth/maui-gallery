@@ -13,4 +13,3 @@ globalThis.mauiGallery = {
 
 const { runMain } = await dotnet.create();
 await runMain();
-document.getElementById('maui-loading')?.remove();
