@@ -1,4 +1,4 @@
-<SwipeView x:DataType="local:CartLineViewModel">
+<SwipeView x:DataType="local:CartLineViewModel" Threshold="50">
     <SwipeView.RightItems>
         <SwipeItems SwipeBehaviorOnInvoked="RemainOpen">
             <SwipeItemView BackgroundColor="{AppThemeBinding Light=#E5E7EB, Dark=#3A3A3C}">

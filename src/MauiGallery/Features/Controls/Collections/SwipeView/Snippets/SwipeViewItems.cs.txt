@@ -14,6 +14,8 @@ var delete = new SwipeItem { Text = "Delete", BackgroundColor = Color.FromArgb("
 
 var swipeView = new SwipeView
 {
+    // How far to swipe before items open or execute (60% of their width by default). Not used on Windows.
+    Threshold = 50,
     LeftItems = new SwipeItems([archive])
     {
         Mode = SwipeMode.$(Mode),

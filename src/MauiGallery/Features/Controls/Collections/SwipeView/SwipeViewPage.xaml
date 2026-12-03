@@ -23,7 +23,7 @@
             <!-- 1. SwipeItems -->
             <ControlExample x:Name="InboxExample"
                             Title="Swipe to reveal actions"
-                            Description="Wrap a row in a SwipeView and add SwipeItems to the sides people can swipe from. Reveal mode shows the items; Execute mode runs the first one on a full swipe, like swipe to archive."
+                            Description="Wrap a row in a SwipeView and add SwipeItems to the sides people can swipe from. Reveal mode shows the items; Execute mode runs the first one once the swipe goes far enough, like swipe to archive. On Android, iOS and Mac Catalyst, Threshold sets that distance; by default it's 60% of the items' width, which is a long drag for two items on a narrow row."
                             XamlSource="SwipeViewItems.xaml.txt"
                             CSharpSource="SwipeViewItems.cs.txt">
                 <Border x:Name="InboxSample"
@@ -38,7 +38,7 @@
                                          ChildAdded="OnInboxRowAdded">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="InboxMessage">
-                                <SwipeView AutomationId="{$'sample-swipe-{Sender}'}">
+                                <SwipeView AutomationId="{$'sample-swipe-{Sender}'}" Threshold="50">
                                     <SwipeView.LeftItems>
                                         <SwipeItems>
                                             <SwipeItem Text="Archive"
@@ -138,7 +138,7 @@
                         StrokeShape="RoundRectangle 12"
                         StrokeThickness="0"
                         x:DataType="CartLineViewModel">
-                    <SwipeView x:Name="CartSwipe" AutomationId="sample-cart-swipe">
+                    <SwipeView x:Name="CartSwipe" AutomationId="sample-cart-swipe" Threshold="50">
                         <SwipeView.RightItems>
                             <SwipeItems SwipeBehaviorOnInvoked="RemainOpen">
                                 <SwipeItemView BackgroundColor="{AppThemeBinding Light=#E5E7EB, Dark=#3A3A3C}">
