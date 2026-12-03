@@ -27,16 +27,24 @@ public sealed partial class InboxViewModel : ObservableObject
     public event EventHandler<string>? ActionInvoked;
 
     [RelayCommand]
-    private void Archive(InboxMessage message)
+    private async Task Archive(InboxMessage message)
     {
-        Messages.Remove(message);
+        if (!await RemoveAfterSwipeAsync(message))
+        {
+            return;
+        }
+
         ActionInvoked?.Invoke(this, $"Archive invoked: {message.Sender}");
     }
 
     [RelayCommand]
-    private void Delete(InboxMessage message)
+    private async Task Delete(InboxMessage message)
     {
-        Messages.Remove(message);
+        if (!await RemoveAfterSwipeAsync(message))
+        {
+            return;
+        }
+
         ActionInvoked?.Invoke(this, $"Delete invoked: {message.Sender}");
     }
 
@@ -55,5 +63,12 @@ public sealed partial class InboxViewModel : ObservableObject
         Messages.Add(new("Kenji Sato", "Ryokan booking confirmed", "8:15"));
         Messages.Add(new("Travel Desk", "Your boarding pass is ready", "Yesterday"));
         Messages.Add(new("Lena Fischer", "Photos from the hike", "Mon"));
+    }
+
+    private async Task<bool> RemoveAfterSwipeAsync(InboxMessage message)
+    {
+        // TODO(maui-bug): MAUI's iOS SwipeView can call GetViewController on the detached row during TouchesEnded.
+        await Task.Yield();
+        return Messages.Remove(message);
     }
 }
