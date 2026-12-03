@@ -97,10 +97,11 @@
     <!-- Platform.Maui.Web comes from Directory.Packages.props, with the browser's other packages. -->
     <MauiWebImplicitPackageReference>false</MauiWebImplicitPackageReference>
   </PropertyGroup>
-  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'browser' and '$(Configuration)' == 'Release' and '$(_IsPublishing)' == 'true'">
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'browser' and '$(Configuration)' == 'Release' and ('$(_IsPublishing)' == 'true' or '$(WasmBuildingForNestedPublish)' == 'true')">
     <!--
       AOT-compile to WebAssembly on publish (wasm-tools workload). Code AOT can't handle falls back to the interpreter.
-      Publish only, so building every target framework in Release doesn't need the workload.
+      Publish only, so building every target framework in Release doesn't need the workload. The WebAssembly SDK
+      AOT-compiles in a nested publish that clears _IsPublishing and sets WasmBuildingForNestedPublish, so both count.
     -->
     <RunAOTCompilation>true</RunAOTCompilation>
   </PropertyGroup>
