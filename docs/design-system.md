@@ -69,6 +69,19 @@ All text scales with the system text size.
 Regular for chrome, Filled for selected states (for example a favorite star). Use the `TextIcon` style for glyphs in
 labels and `FontImageSource` for buttons.
 
+## Alignment
+
+- Buttons that act together go in an `ActionRow`, never a wrapping `FlexLayout` with margins: the group's edges line
+  up with its container at every width, and it never wraps raggedly. Actions in an options pane use `OptionButton`,
+  which spans the pane like the inputs above it.
+- Chips and tags go in a `WrapLayout`, whose gaps don't leave a margin after the last item or row.
+- A label next to an icon sets `LineHeight="1"`. A larger line height adds its extra leading above the text on iOS and
+  Mac Catalyst and below it on Android, so a centred label sits lower or higher than its icon depending on the
+  platform. When the text can wrap, align the icon to the top (`VerticalOptions="Start"`) so it stays with the first
+  line.
+- Text in two fonts or sizes on one line, such as the `NativeViewBadge`'s type and framework, is one label with
+  spans, so it shares a baseline.
+
 ## Responsive layout
 
 | Width | Size class | Navigation | Content |
@@ -94,6 +107,8 @@ work in narrow windows and next to the sidebar.
 | `SectionHeader` | Section title with an optional action |
 | `Chip` | Small metadata label |
 | `AdaptiveGrid` | Equal-width columns that follow the available width and balance rows |
+| `ActionRow` | A group of buttons that act together: equal-width columns spanning the group, as many as the widest button allows, with a shorter last row sharing the full width. `MaximumColumnWidth` caps the columns for a group that stands on its own |
+| `WrapLayout` | Chips and tags at their own size, wrapping with even gaps and none around the outside |
 | `SwatchPicker` | Color choice for options panes |
 | `DotGridView` | The stage's dotted canvas |
 | `DeferredView` | Creates its content from a template a frame after the page appears, for content further down a page |

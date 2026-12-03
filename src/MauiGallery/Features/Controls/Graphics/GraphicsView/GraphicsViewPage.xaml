@@ -40,7 +40,7 @@
                         <Label Text="Color" Style="{StaticResource OptionLabel}" />
                         <SwatchPicker x:Name="ChartColor" SelectedColor="#512BD4" />
                         <Button Text="New data"
-                                HorizontalOptions="Start"
+                                Style="{StaticResource OptionButton}"
                                 Clicked="OnChartRandomize"
                                 AutomationId="option-chart-randomize" />
                     </VerticalStackLayout>
@@ -118,7 +118,7 @@
                                Style="{StaticResource OptionLabel}" />
                         <Slider x:Name="SketchSize" Minimum="2" Maximum="24" Value="6" ValueChanged="OnSketchSizeChanged" AutomationId="option-sketch-size" />
                         <Button Text="Clear"
-                                HorizontalOptions="Start"
+                                Style="{StaticResource OptionButton}"
                                 Clicked="OnSketchClear"
                                 AutomationId="option-sketch-clear" />
                     </VerticalStackLayout>

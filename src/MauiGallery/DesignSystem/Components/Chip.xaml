@@ -6,7 +6,8 @@
             StrokeShape="{StaticResource ShapePill}"
             StrokeThickness="0"
             BackgroundColor="{DynamicResource ColorSurfaceAlt}">
-        <HorizontalStackLayout Spacing="6">
+        <!-- A Grid, not a HorizontalStackLayout, so a chip wider than its row wraps its text instead of overflowing. -->
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
             <Label x:Name="GlyphLabel"
                    Style="{StaticResource TextIcon}"
                    FontSize="14"
@@ -14,9 +15,11 @@
                    IsVisible="{Binding Glyph, Source={x:Reference Self}, Converter={StaticResource IsNotNullOrEmpty}}"
                    TextColor="{DynamicResource ColorTextSecondary}" />
             <Label x:Name="TextLabel"
+                   Grid.Column="1"
                    Style="{StaticResource TextCaptionStrong}"
+                   LineHeight="1"
                    VerticalTextAlignment="Center"
                    Text="{Binding Text, Source={x:Reference Self}}" />
-        </HorizontalStackLayout>
+        </Grid>
     </Border>
 </ContentView>

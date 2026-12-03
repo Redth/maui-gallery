@@ -71,6 +71,8 @@
         <Setter Property="FontSize" Value="11" />
         <Setter Property="CharacterSpacing" Value="1" />
         <Setter Property="TextTransform" Value="Uppercase" />
+        <!-- Always one line, so no extra leading: it would shift the text off centre next to icons and in rows. -->
+        <Setter Property="LineHeight" Value="1" />
         <Setter Property="TextColor" Value="{DynamicResource ColorTextTertiary}" />
     </Style>
 

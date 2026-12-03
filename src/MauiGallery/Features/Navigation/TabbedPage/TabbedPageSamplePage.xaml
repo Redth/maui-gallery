@@ -26,8 +26,8 @@
                         <Label Text="UnselectedTabColor" Style="{StaticResource OptionLabel}" />
                         <SwatchPicker x:Name="BasicUnselectedColor" AutomationId="option-basic-unselected" />
                         <Button Text="Use platform colors"
+                                Style="{StaticResource OptionButton}"
                                 Clicked="OnBasicResetClicked"
-                                HorizontalOptions="Start"
                                 AutomationId="option-basic-reset" />
                     </VerticalStackLayout>
                 </ControlExample.Options>

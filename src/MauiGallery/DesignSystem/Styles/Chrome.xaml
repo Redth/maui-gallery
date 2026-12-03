@@ -170,6 +170,17 @@
         <Setter Property="MinimumHeightRequest" Value="{OnIdiom Phone=44, Default=40}" />
     </Style>
 
+    <!--
+        Actions in an example's options pane. They span the pane, like the inputs above them, so every row of the pane
+        shares its edges; several side by side go in an ActionRow.
+    -->
+    <Style x:Key="OptionButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="MinimumHeightRequest" Value="{OnIdiom Phone=44, Default=36}" />
+        <Setter Property="HorizontalOptions" Value="Fill" />
+    </Style>
+
     <!-- Icon-only buttons in the chrome: page actions, copy, toolbar toggles. -->
     <Style x:Key="IconButton" TargetType="ImageButton">
         <Setter Property="BackgroundColor" Value="Transparent" />

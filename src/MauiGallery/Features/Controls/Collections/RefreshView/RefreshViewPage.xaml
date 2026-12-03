@@ -112,8 +112,8 @@
                 </RefreshView>
                 <ControlExample.Options>
                     <Button Text="Set IsRefreshing = true"
+                            Style="{StaticResource OptionButton}"
                             Clicked="OnBudgetRefreshClicked"
-                            HorizontalOptions="Start"
                             AutomationId="option-start-refresh" />
                 </ControlExample.Options>
             </ControlExample>

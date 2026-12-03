@@ -48,7 +48,7 @@
                 </VerticalStackLayout>
                 <ControlExample.Options>
                     <Button Text="Check again"
-                            HorizontalOptions="Start"
+                            Style="{StaticResource OptionButton}"
                             Clicked="OnCheckAgainClicked"
                             AutomationId="option-permissions-check" />
                 </ControlExample.Options>

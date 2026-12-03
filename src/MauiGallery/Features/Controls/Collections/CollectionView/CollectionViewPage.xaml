@@ -136,8 +136,8 @@
                                 SelectedIndex="1"
                                 AutomationId="option-selection-mode" />
                         <Button Text="Clear selection"
+                                Style="{StaticResource OptionButton}"
                                 Clicked="OnClearSelectionClicked"
-                                HorizontalOptions="Start"
                                 Margin="0,4,0,0"
                                 AutomationId="option-clear-selection" />
                     </VerticalStackLayout>
@@ -283,8 +283,8 @@
                                 Value="5"
                                 AutomationId="option-threshold" />
                         <Button x:Name="LoadMoreReset"
+                                Style="{StaticResource OptionButton}"
                                 Text="Start over"
-                                HorizontalOptions="Start"
                                 Margin="0,4,0,0"
                                 AutomationId="option-load-more-reset" />
                     </VerticalStackLayout>

@@ -26,19 +26,17 @@
                                Style="{StaticResource TextBody}"
                                FontSize="16"
                                TextColor="#EDE9FF" />
-                        <FlexLayout Wrap="Wrap" Margin="0,8,0,0">
+                        <ActionRow Spacing="12" MaximumColumnWidth="{StaticResource ActionColumnMaxWidth}" Margin="0,8,0,0">
                             <Button Text="Browse controls"
                                     Style="{StaticResource HeroButton}"
                                     Command="{Binding BrowseControlsCommand}"
-                                    Margin="0,0,12,8"
                                     AutomationId="home-browse" />
                             <Button Text="Get started"
                                     Style="{StaticResource HeroSecondaryButton}"
                                     Command="{Binding OpenLinkCommand}"
                                     CommandParameter="{Binding GetStarted[0]}"
-                                    Margin="0,0,12,8"
                                     AutomationId="home-get-started" />
-                        </FlexLayout>
+                        </ActionRow>
                     </VerticalStackLayout>
 
                     <!-- Live native controls, with the platform type each one became -->
@@ -139,7 +137,7 @@
                                                 <Label Text="{Category.Description}" Style="{StaticResource TextCaption}" />
                                             </VerticalStackLayout>
                                             <Grid ColumnDefinitions="*,Auto">
-                                                <Label Text="{CountText}" Style="{StaticResource TextCaption}" VerticalOptions="Center" />
+                                                <Label Text="{CountText}" Style="{StaticResource TextCaption}" LineHeight="1" VerticalTextAlignment="Center" />
                                                 <Label Grid.Column="1"
                                                        Text="{x:Static FluentIconsRegular.ChevronRight24}"
                                                        Style="{StaticResource TextIcon}"

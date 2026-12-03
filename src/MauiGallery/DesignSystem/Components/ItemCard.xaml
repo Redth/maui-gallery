@@ -22,7 +22,7 @@
                        Style="{StaticResource TextIcon}"
                        TextColor="{DynamicResource ColorAccentText}" />
             </Border>
-            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Start">
                 <Label Text="{Binding FeaturedTask}"
                        Style="{StaticResource TextOverline}"
                        TextColor="{DynamicResource ColorAccentText}"

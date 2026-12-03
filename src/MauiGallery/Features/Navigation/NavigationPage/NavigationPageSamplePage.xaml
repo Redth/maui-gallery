@@ -32,8 +32,8 @@
                             </Picker.ItemsSource>
                         </Picker>
                         <Button Text="Use platform colors"
+                                Style="{StaticResource OptionButton}"
                                 Clicked="OnStackResetClicked"
-                                HorizontalOptions="Start"
                                 AutomationId="option-stack-reset" />
                     </VerticalStackLayout>
                 </ControlExample.Options>
