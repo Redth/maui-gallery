@@ -94,9 +94,11 @@
             </WrapLayout>
         </VerticalStackLayout>
 
-        <!-- Equal widths sized to the widest link, not stretched: these are tertiary links, not a toolbar. -->
+        <!-- Equal widths sized to the widest link, not stretched: these are tertiary links, not a toolbar.
+             Short labels keep all three on one row at phone widths; screen readers get the full names. -->
         <ActionRow MaximumColumnWidth="0" Margin="0,4,0,0">
             <Button Text="Docs"
+                    SemanticProperties.Description="Documentation"
                     Style="{StaticResource HeaderLinkButton}"
                     Command="{Binding OpenLinkCommand}"
                     CommandParameter="{Binding Item.DocsUrl}"
@@ -106,7 +108,8 @@
                     <FontImageSource FontFamily="{x:Static FluentIconsRegular.FontFamily}" Glyph="{x:Static FluentIconsRegular.BookOpen24}" Color="{DynamicResource ColorTextPrimary}" Size="16" />
                 </Button.ImageSource>
             </Button>
-            <Button Text="API reference"
+            <Button Text="API"
+                    SemanticProperties.Description="API reference"
                     Style="{StaticResource HeaderLinkButton}"
                     Command="{Binding OpenLinkCommand}"
                     CommandParameter="{Binding Item.ApiUrl}"
@@ -116,7 +119,8 @@
                     <FontImageSource FontFamily="{x:Static FluentIconsRegular.FontFamily}" Glyph="{x:Static FluentIconsRegular.Code24}" Color="{DynamicResource ColorTextPrimary}" Size="16" />
                 </Button.ImageSource>
             </Button>
-            <Button Text="Sample source"
+            <Button Text="Source"
+                    SemanticProperties.Description="Sample source on GitHub"
                     Style="{StaticResource HeaderLinkButton}"
                     Command="{Binding OpenLinkCommand}"
                     CommandParameter="{Binding Item.SourceUrl}"
