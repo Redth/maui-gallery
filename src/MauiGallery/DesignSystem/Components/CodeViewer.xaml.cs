@@ -196,9 +196,18 @@ public partial class CodeViewer : ContentView
             return;
         }
 
-        await Clipboard.Default.SetTextAsync(CurrentCode);
-        CopyGlyph.Glyph = IconFont.Maui.FluentIcons.FluentIconsRegular.Checkmark24;
-        SemanticScreenReader.Announce("Code copied");
+        try
+        {
+            await Clipboard.Default.SetTextAsync(CurrentCode);
+            CopyGlyph.Glyph = IconFont.Maui.FluentIcons.FluentIconsRegular.Checkmark24;
+            SemanticScreenReader.Announce("Code copied");
+        }
+        catch (Exception ex)
+        {
+            CopyGlyph.Glyph = IconFont.Maui.FluentIcons.FluentIconsRegular.ErrorCircle24;
+            SemanticScreenReader.Announce($"Couldn't copy the code: {ex.Message}");
+        }
+
         await Task.Delay(CopiedFeedbackDuration);
         CopyGlyph.Glyph = IconFont.Maui.FluentIcons.FluentIconsRegular.Copy24;
     }

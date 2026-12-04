@@ -51,8 +51,18 @@ public sealed partial class FilePickerPage : SamplePage
     private async void OnSaveClicked(object? sender, EventArgs e)
     {
         var name = string.IsNullOrWhiteSpace(SaveName.Text) ? "notes.txt" : Path.GetFileName(SaveName.Text.Trim());
-        _savedPath = Path.Combine(_fileSystem.AppDataDirectory, name);
-        await File.WriteAllTextAsync(_savedPath, SaveContents.Text);
+        var path = Path.Combine(_fileSystem.AppDataDirectory, name);
+        try
+        {
+            await File.WriteAllTextAsync(path, SaveContents.Text);
+        }
+        catch (Exception ex)
+        {
+            SaveStatus.Text = $"Couldn't save {name}: {ex.Message}";
+            return;
+        }
+
+        _savedPath = path;
 
         OpenButton.IsEnabled = true;
         SaveStatus.Text = $"Saved {name} to AppDataDirectory";
@@ -66,12 +76,19 @@ public sealed partial class FilePickerPage : SamplePage
             return;
         }
 
-        var opened = await _launcher.OpenAsync(new OpenFileRequest
+        try
         {
-            Title = "Open the notes",
-            File = new ReadOnlyFile(_savedPath, "text/plain"),
-            PresentationSourceBounds = OpenButton.GetBoundsInWindow(),
-        });
-        SaveExample.Output = $"Launcher.OpenAsync returned {opened}";
+            var opened = await _launcher.OpenAsync(new OpenFileRequest
+            {
+                Title = "Open the notes",
+                File = new ReadOnlyFile(_savedPath, "text/plain"),
+                PresentationSourceBounds = OpenButton.GetBoundsInWindow(),
+            });
+            SaveExample.Output = $"Launcher.OpenAsync returned {opened}";
+        }
+        catch (Exception ex)
+        {
+            SaveExample.Output = $"Launcher.OpenAsync failed: {ex.Message}";
+        }
     }
 }

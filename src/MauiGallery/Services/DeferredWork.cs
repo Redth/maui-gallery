@@ -35,8 +35,17 @@ public static class DeferredWork
     {
         while (Pending.TryDequeue(out var item))
         {
-            if (item.Work())
+            try
             {
+                if (item.Work())
+                {
+                    break;
+                }
+            }
+            catch (Exception ex)
+            {
+                // A failure here would escape the dispatcher callback and end the app, and stop the queue for good.
+                System.Diagnostics.Debug.WriteLine($"Deferred work failed: {ex}");
                 break;
             }
         }

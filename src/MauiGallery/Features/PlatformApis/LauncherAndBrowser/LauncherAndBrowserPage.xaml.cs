@@ -54,13 +54,20 @@ public sealed partial class LauncherAndBrowserPage : SamplePage
             return;
         }
 
-        var opened = await _browser.OpenAsync(uri, new BrowserLaunchOptions
+        try
         {
-            LaunchMode = (BrowserLaunchMode)BrowserMode.SelectedItem,
-            PreferredToolbarColor = BrowserToolbar.SelectedColor,
-            PreferredControlColor = BrowserControl.SelectedColor,
-        });
-        BrowserExample.Output = $"OpenAsync returned {opened}";
+            var opened = await _browser.OpenAsync(uri, new BrowserLaunchOptions
+            {
+                LaunchMode = (BrowserLaunchMode)BrowserMode.SelectedItem,
+                PreferredToolbarColor = BrowserToolbar.SelectedColor,
+                PreferredControlColor = BrowserControl.SelectedColor,
+            });
+            BrowserExample.Output = $"OpenAsync returned {opened}";
+        }
+        catch (Exception ex)
+        {
+            BrowserExample.Output = $"OpenAsync failed: {ex.Message}";
+        }
     }
 
     private void OnBrowserModeChanged(object? sender, EventArgs e) =>

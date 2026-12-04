@@ -26,6 +26,13 @@ public sealed partial class LabelPage : SamplePage
     private async void OnLearnMoreTapped(object? sender, TappedEventArgs e)
     {
         SpansExample.Output = $"Tapped \"Learn more\", opening {LearnMoreUri}";
-        await Browser.Default.OpenAsync(LearnMoreUri, BrowserLaunchMode.SystemPreferred);
+        try
+        {
+            await Browser.Default.OpenAsync(LearnMoreUri, BrowserLaunchMode.SystemPreferred);
+        }
+        catch (Exception ex)
+        {
+            SpansExample.Output = $"Couldn't open {LearnMoreUri}: {ex.Message}";
+        }
     }
 }

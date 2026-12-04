@@ -18,29 +18,43 @@ public sealed partial class SharePage : SamplePage
 
     private async void OnShareTextClicked(object? sender, EventArgs e)
     {
-        await _share.RequestAsync(new ShareTextRequest
+        try
         {
-            Text = NullIfEmpty(TextText.Text),
-            Uri = NullIfEmpty(TextUri.Text),
-            Title = NullIfEmpty(TextTitle.Text),
-            PresentationSourceBounds = TextButton.GetBoundsInWindow(),
-        });
-        TextExample.Output = "Share sheet closed";
+            await _share.RequestAsync(new ShareTextRequest
+            {
+                Text = NullIfEmpty(TextText.Text),
+                Uri = NullIfEmpty(TextUri.Text),
+                Title = NullIfEmpty(TextTitle.Text),
+                PresentationSourceBounds = TextButton.GetBoundsInWindow(),
+            });
+            TextExample.Output = "Share sheet closed";
+        }
+        catch (Exception ex)
+        {
+            TextExample.Output = $"Sharing failed: {ex.Message}";
+        }
     }
 
     private async void OnShareFileClicked(object? sender, EventArgs e)
     {
         var name = string.IsNullOrWhiteSpace(FileName.Text) ? "shared.txt" : Path.GetFileName(FileName.Text.Trim());
         var path = Path.Combine(_fileSystem.CacheDirectory, name);
-        await File.WriteAllTextAsync(path, FileContents.Text);
-
-        await _share.RequestAsync(new ShareFileRequest
+        try
         {
-            Title = NullIfEmpty(FileTitle.Text),
-            File = new ShareFile(path),
-            PresentationSourceBounds = FileButton.GetBoundsInWindow(),
-        });
-        FileExample.Output = $"Shared {name} ({new FileInfo(path).Length} bytes)";
+            await File.WriteAllTextAsync(path, FileContents.Text);
+
+            await _share.RequestAsync(new ShareFileRequest
+            {
+                Title = NullIfEmpty(FileTitle.Text),
+                File = new ShareFile(path),
+                PresentationSourceBounds = FileButton.GetBoundsInWindow(),
+            });
+            FileExample.Output = $"Shared {name} ({new FileInfo(path).Length} bytes)";
+        }
+        catch (Exception ex)
+        {
+            FileExample.Output = $"Sharing {name} failed: {ex.Message}";
+        }
     }
 
     private static string? NullIfEmpty(string? text) => string.IsNullOrWhiteSpace(text) ? null : text;

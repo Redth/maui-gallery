@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.Input;
 using MauiGallery.Core.Catalog;
 using MauiGallery.Core.Navigation;
+using Microsoft.Extensions.Logging;
 
 namespace MauiGallery.Services;
 
@@ -9,7 +10,8 @@ public sealed partial class ItemActions(
     INavigationService navigation,
     IWindowService windows,
     IFavoritesService favorites,
-    IClipboard clipboard)
+    IClipboard clipboard,
+    ILogger<ItemActions> logger)
 {
     public bool CanOpenWindows => windows.CanOpenWindows;
 
@@ -25,5 +27,19 @@ public sealed partial class ItemActions(
     private void ToggleFavorite(GalleryItem item) => favorites.Toggle(item.Id);
 
     [RelayCommand]
-    private Task CopyLinkAsync(GalleryItem item) => clipboard.SetTextAsync(DeepLink.ForItem(item.Id).ToString());
+    private async Task CopyLinkAsync(GalleryItem item)
+    {
+        try
+        {
+            await clipboard.SetTextAsync(DeepLink.ForItem(item.Id).ToString());
+        }
+        catch (Exception ex)
+        {
+            LogCopyLinkFailed(logger, ex, item.Id);
+            SemanticScreenReader.Announce($"Couldn't copy the link to {item.Title}");
+        }
+    }
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Copying the link to '{ItemId}' failed")]
+    private static partial void LogCopyLinkFailed(ILogger logger, Exception exception, string itemId);
 }

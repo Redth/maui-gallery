@@ -155,10 +155,22 @@ public sealed partial class MapPage : SamplePage
             return;
         }
 
-        var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
-        if (status != PermissionStatus.Granted)
+        PermissionStatus status;
+        try
         {
-            status = await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
+            status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
+            if (status != PermissionStatus.Granted)
+            {
+                status = await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
+            }
+        }
+        catch (Exception ex)
+        {
+            UserShowing.IsToggled = false;
+            UserError.Text = $"Couldn't check location access: {ex.Message}";
+            UserError.IsVisible = true;
+            SemanticScreenReader.Announce(UserError.Text);
+            return;
         }
 
         // The switch may have been turned off, or the page closed, while the permission prompt was up.

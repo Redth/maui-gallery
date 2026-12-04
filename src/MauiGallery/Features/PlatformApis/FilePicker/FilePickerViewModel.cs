@@ -67,7 +67,7 @@ public sealed partial class FilePickerViewModel(IFilePicker filePicker) : Observ
 
             await ShowAsync(file);
         }
-        catch (Exception ex) when (ex is PermissionException or FeatureNotSupportedException or IOException)
+        catch (Exception ex)
         {
             Status = $"Couldn't pick a file: {ex.Message}";
         }
@@ -85,7 +85,7 @@ public sealed partial class FilePickerViewModel(IFilePicker filePicker) : Observ
                 PickedFiles.Add($"{file.FileName} ({file.ContentType})");
             }
         }
-        catch (Exception ex) when (ex is PermissionException or FeatureNotSupportedException)
+        catch (Exception ex)
         {
             PickedFiles.Clear();
             PickedFiles.Add($"Couldn't pick files: {ex.Message}");

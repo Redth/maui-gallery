@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using MauiGallery.Services;
+using Microsoft.Extensions.Logging;
 
 namespace MauiGallery.Features.Settings;
 
@@ -12,8 +13,15 @@ public sealed partial class SettingsViewModel : ObservableObject, IRecipient<The
 
     private readonly IThemeService _themeService;
     private readonly IBrowser _browser;
+    private readonly ILogger<SettingsViewModel> _logger;
 
-    public SettingsViewModel(IThemeService themeService, IBrowser browser, IAppInfo appInfo, IDeviceInfo deviceInfo, IMessenger messenger)
+    public SettingsViewModel(
+        IThemeService themeService,
+        IBrowser browser,
+        IAppInfo appInfo,
+        IDeviceInfo deviceInfo,
+        IMessenger messenger,
+        ILogger<SettingsViewModel> logger)
     {
         ArgumentNullException.ThrowIfNull(themeService);
         ArgumentNullException.ThrowIfNull(appInfo);
@@ -22,6 +30,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IRecipient<The
 
         _themeService = themeService;
         _browser = browser;
+        _logger = logger;
         Theme = themeService.Preference;
         AppVersion = $"{appInfo.VersionString} ({appInfo.BuildString})";
         DotNetVersion = Environment.Version.ToString();
@@ -73,9 +82,9 @@ public sealed partial class SettingsViewModel : ObservableObject, IRecipient<The
     private Task OpenPrivacyPolicyAsync() => OpenAsync($"{RepositoryUrl}/blob/main/docs/privacy.md");
 
     [RelayCommand]
-    private async Task OpenNoticeAsync(LicenseNotice notice) => await _browser.OpenAsync(notice.Url, BrowserLaunchMode.SystemPreferred);
+    private Task OpenNoticeAsync(LicenseNotice notice) => _browser.OpenOrLogAsync(notice.Url, _logger);
 
-    private async Task OpenAsync(string url) => await _browser.OpenAsync(new Uri(url), BrowserLaunchMode.SystemPreferred);
+    private Task OpenAsync(string url) => _browser.OpenOrLogAsync(new Uri(url), _logger);
 
     private static string InformationalVersion(Assembly assembly)
     {

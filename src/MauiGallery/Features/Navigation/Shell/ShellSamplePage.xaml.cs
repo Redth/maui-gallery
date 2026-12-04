@@ -128,7 +128,14 @@ public sealed partial class ShellSamplePage : SamplePage, IQueryAttributable
     {
         if (_shell is not null && RoutesPicker.SelectedItem is string route)
         {
-            await _shell.GoToAsync(route);
+            try
+            {
+                await _shell.GoToAsync(route);
+            }
+            catch (Exception ex)
+            {
+                RoutesExample.Output = $"GoToAsync(\"{route}\") failed: {ex.Message}";
+            }
         }
     }
 
@@ -144,7 +151,14 @@ public sealed partial class ShellSamplePage : SamplePage, IQueryAttributable
         var here = _shell.CurrentState.Location.OriginalString;
         var route = $"{here}/swatch/{color}?note={Uri.EscapeDataString(note)}";
         ParametersExample.Output = $"GoToAsync(\"{route}\")";
-        await _shell.GoToAsync(route);
+        try
+        {
+            await _shell.GoToAsync(route);
+        }
+        catch (Exception ex)
+        {
+            ParametersExample.Output = $"GoToAsync(\"{route}\") failed: {ex.Message}";
+        }
     }
 
     private void OnChromeChanged(object? sender, EventArgs e)

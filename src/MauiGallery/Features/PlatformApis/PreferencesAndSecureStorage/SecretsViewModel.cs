@@ -49,7 +49,16 @@ public sealed partial class SecretsViewModel(ISecureStorage secureStorage) : Obs
     [RelayCommand]
     private async Task RemoveAsync()
     {
-        Result = secureStorage.Remove(TokenKey) ? "Remove deleted the token" : "There was no token to remove";
+        try
+        {
+            Result = secureStorage.Remove(TokenKey) ? "Remove deleted the token" : "There was no token to remove";
+        }
+        catch (Exception ex)
+        {
+            Result = $"Remove failed: {ex.Message}";
+            return;
+        }
+
         await ReadAsync();
     }
 }

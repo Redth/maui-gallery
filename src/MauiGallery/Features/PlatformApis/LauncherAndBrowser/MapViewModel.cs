@@ -34,10 +34,17 @@ public sealed partial class MapViewModel(IMap map) : ObservableObject
     private async Task OpenMapAsync()
     {
         var options = new MapLaunchOptions { Name = Name, NavigationMode = NavigationMode };
-        var opened = UseAddress
-            ? await map.TryOpenAsync(RijksmuseumAddress, options)
-            : await map.TryOpenAsync(Rijksmuseum, options);
+        try
+        {
+            var opened = UseAddress
+                ? await map.TryOpenAsync(RijksmuseumAddress, options)
+                : await map.TryOpenAsync(Rijksmuseum, options);
 
-        Result = opened ? "Opened the map app" : "No map app is available";
+            Result = opened ? "Opened the map app" : "No map app is available";
+        }
+        catch (Exception ex)
+        {
+            Result = $"Opening the map failed: {ex.Message}";
+        }
     }
 }

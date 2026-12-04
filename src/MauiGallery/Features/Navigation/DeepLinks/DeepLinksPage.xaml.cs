@@ -53,8 +53,15 @@ public sealed partial class DeepLinksPage : SamplePage
     {
         if (LinkFor(CopyPicker) is { } link)
         {
-            await _clipboard.SetTextAsync(link.ToString());
-            CopyExample.Output = $"Copied {link}";
+            try
+            {
+                await _clipboard.SetTextAsync(link.ToString());
+                CopyExample.Output = $"Copied {link}";
+            }
+            catch (Exception ex)
+            {
+                CopyExample.Output = $"Copying {link} failed: {ex.Message}";
+            }
         }
     }
 
@@ -65,13 +72,27 @@ public sealed partial class DeepLinksPage : SamplePage
             return;
         }
 
-        var opened = await Launcher.Default.OpenAsync(link);
-        OpenExample.Output = $"Launcher.OpenAsync(\"{link}\") returned {opened}";
+        try
+        {
+            var opened = await Launcher.Default.OpenAsync(link);
+            OpenExample.Output = $"Launcher.OpenAsync(\"{link}\") returned {opened}";
+        }
+        catch (Exception ex)
+        {
+            OpenExample.Output = $"Launcher.OpenAsync(\"{link}\") failed: {ex.Message}";
+        }
     }
 
     private async void OnCopyCommandClicked(object? sender, EventArgs e)
     {
-        await _clipboard.SetTextAsync(ReceiveCommand.Text);
-        ReceiveExample.Output = "Copied the command";
+        try
+        {
+            await _clipboard.SetTextAsync(ReceiveCommand.Text);
+            ReceiveExample.Output = "Copied the command";
+        }
+        catch (Exception ex)
+        {
+            ReceiveExample.Output = $"Copying the command failed: {ex.Message}";
+        }
     }
 }

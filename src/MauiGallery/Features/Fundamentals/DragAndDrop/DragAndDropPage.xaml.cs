@@ -42,7 +42,17 @@ public sealed partial class DragAndDropPage : SamplePage
     private async void OnTextDrop(object? sender, DropEventArgs e)
     {
         TextTarget.Stroke = TargetBrush("TargetStroke");
-        var text = await e.Data.GetTextAsync();
+        string? text;
+        try
+        {
+            text = await e.Data.GetTextAsync();
+        }
+        catch (Exception ex)
+        {
+            TextExample.Output = $"Reading the dropped text failed: {ex.Message}";
+            return;
+        }
+
         TextTargetLabel.Text = string.IsNullOrEmpty(text) ? "That drop had no text" : text;
         TextExample.Output = $"Dropped \"{text}\"";
     }

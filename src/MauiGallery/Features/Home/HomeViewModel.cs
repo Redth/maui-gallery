@@ -7,6 +7,7 @@ using MauiGallery.Core.Catalog;
 using MauiGallery.Core.Collections;
 using MauiGallery.Features.Catalog;
 using MauiGallery.Services;
+using Microsoft.Extensions.Logging;
 
 namespace MauiGallery.Features.Home;
 
@@ -19,6 +20,7 @@ public sealed partial class HomeViewModel : ObservableObject,
     private readonly IRecentsService _recents;
     private readonly INavigationService _navigation;
     private readonly IBrowser _browser;
+    private readonly ILogger<HomeViewModel> _logger;
 
     public HomeViewModel(
         GalleryCatalog catalog,
@@ -26,7 +28,8 @@ public sealed partial class HomeViewModel : ObservableObject,
         IRecentsService recents,
         INavigationService navigation,
         IBrowser browser,
-        IMessenger messenger)
+        IMessenger messenger,
+        ILogger<HomeViewModel> logger)
     {
         ArgumentNullException.ThrowIfNull(messenger);
 
@@ -35,6 +38,7 @@ public sealed partial class HomeViewModel : ObservableObject,
         _recents = recents;
         _navigation = navigation;
         _browser = browser;
+        _logger = logger;
 
         Featured = [.. catalog.Featured];
         HasFeatured = Featured.Count > 0;
@@ -84,7 +88,7 @@ public sealed partial class HomeViewModel : ObservableObject,
     private Task BrowseControlsAsync() => _navigation.GoToAsync(Routes.AllControls);
 
     [RelayCommand]
-    private async Task OpenLinkAsync(GetStartedLink link) => await _browser.OpenAsync(link.Url, BrowserLaunchMode.SystemPreferred);
+    private Task OpenLinkAsync(GetStartedLink link) => _browser.OpenOrLogAsync(link.Url, _logger);
 
     private void RefreshFavorites()
     {

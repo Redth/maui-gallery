@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.Input;
 using MauiGallery.Features.Catalog;
 using MauiGallery.Services;
+using Microsoft.Extensions.Logging;
 
 namespace MauiGallery.Features.Chrome;
 
@@ -9,7 +10,8 @@ public sealed partial class AppShellViewModel(
     INavigationService navigation,
     IWindowService windows,
     IThemeService theme,
-    IBrowser browser)
+    IBrowser browser,
+    ILogger<AppShellViewModel> logger)
 {
     private const string RepositoryUrl = "https://github.com/jfversluis/maui-gallery";
 
@@ -25,13 +27,13 @@ public sealed partial class AppShellViewModel(
     private void SetTheme(ThemePreference preference) => theme.Preference = preference;
 
     [RelayCommand]
-    private async Task OpenDocsAsync() => await browser.OpenAsync(new Uri("https://learn.microsoft.com/dotnet/maui/"), BrowserLaunchMode.SystemPreferred);
+    private Task OpenDocsAsync() => browser.OpenOrLogAsync(new Uri("https://learn.microsoft.com/dotnet/maui/"), logger);
 
     [RelayCommand]
-    private async Task OpenRepositoryAsync() => await browser.OpenAsync(new Uri(RepositoryUrl), BrowserLaunchMode.SystemPreferred);
+    private Task OpenRepositoryAsync() => browser.OpenOrLogAsync(new Uri(RepositoryUrl), logger);
 
     [RelayCommand]
-    private async Task ReportIssueAsync() => await browser.OpenAsync(new Uri($"{RepositoryUrl}/issues/new"), BrowserLaunchMode.SystemPreferred);
+    private Task ReportIssueAsync() => browser.OpenOrLogAsync(new Uri($"{RepositoryUrl}/issues/new"), logger);
 
     public static string HomeRoute => Routes.Home;
 

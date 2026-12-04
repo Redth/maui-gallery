@@ -26,7 +26,19 @@ public sealed partial class DeepLinkRouter(
         }
 
         _pendingItemId = itemId;
-        MainThread.BeginInvokeOnMainThread(async () => await FlushAsync());
+        MainThread.BeginInvokeOnMainThread(FlushOrLog);
+    }
+
+    private async void FlushOrLog()
+    {
+        try
+        {
+            await FlushAsync();
+        }
+        catch (Exception ex)
+        {
+            LogFlushFailed(logger, ex);
+        }
     }
 
     /// <summary>Opens the pending link, if any, once a Shell is ready to navigate.</summary>
@@ -43,4 +55,7 @@ public sealed partial class DeepLinkRouter(
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Ignored link '{Uri}': not a gallery item")]
     private static partial void LogIgnored(ILogger logger, Uri? uri);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Opening a link failed")]
+    private static partial void LogFlushFailed(ILogger logger, Exception exception);
 }

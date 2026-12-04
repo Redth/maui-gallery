@@ -41,7 +41,17 @@ public sealed partial class TextToSpeechViewModel(ITextToSpeech textToSpeech) : 
             return;
         }
 
-        var locales = await textToSpeech.GetLocalesAsync();
+        IEnumerable<Locale> locales;
+        try
+        {
+            locales = await textToSpeech.GetLocalesAsync();
+        }
+        catch (Exception ex)
+        {
+            Status = $"Couldn't list the voices: {ex.Message}";
+            return;
+        }
+
         Voices = [.. locales.Select(l => new VoiceOption(l)).OrderBy(v => v.DisplayName, StringComparer.CurrentCulture)];
 
         // Start with a voice for the person's own language, when there is one.
@@ -52,6 +62,13 @@ public sealed partial class TextToSpeechViewModel(ITextToSpeech textToSpeech) : 
     [RelayCommand(IncludeCancelCommand = true)]
     private async Task SpeakAsync(CancellationToken cancellationToken)
     {
+        // SpeakAsync throws for empty text.
+        if (string.IsNullOrWhiteSpace(Text))
+        {
+            Status = "Type something to speak";
+            return;
+        }
+
         Status = "Speaking…";
         try
         {
@@ -67,6 +84,10 @@ public sealed partial class TextToSpeechViewModel(ITextToSpeech textToSpeech) : 
         catch (OperationCanceledException)
         {
             Status = "Stopped";
+        }
+        catch (Exception ex)
+        {
+            Status = $"Couldn't speak: {ex.Message}";
         }
     }
 }

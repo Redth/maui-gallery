@@ -176,15 +176,24 @@ public sealed partial class PlatformShowcase : ContentView
     {
         // A missing image shows as "Not captured yet"; the repository tests make sure none ships. Checking first
         // avoids platform-specific exceptions (Windows throws DirectoryNotFoundException, Android a Java exception).
-        if (!await FileSystem.Current.AppPackageFileExistsAsync(path))
+        try
         {
+            if (!await FileSystem.Current.AppPackageFileExistsAsync(path))
+            {
+                return null;
+            }
+
+            await using var stream = await FileSystem.Current.OpenAppPackageFileAsync(path);
+            using var buffer = new MemoryStream();
+            await stream.CopyToAsync(buffer);
+            return buffer.ToArray();
+        }
+        catch (Exception ex)
+        {
+            // This runs from async void handlers: an unreadable image shows as missing instead of ending the app.
+            System.Diagnostics.Debug.WriteLine($"Reading {path} failed: {ex}");
             return null;
         }
-
-        await using var stream = await FileSystem.Current.OpenAppPackageFileAsync(path);
-        using var buffer = new MemoryStream();
-        await stream.CopyToAsync(buffer);
-        return buffer.ToArray();
     }
 
     private static GalleryPlatforms CurrentPlatform() =>

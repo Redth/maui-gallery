@@ -43,8 +43,16 @@ public sealed partial class FlashlightViewModel(IFlashlight flashlight) : Observ
 
     public async Task CheckSupportAsync()
     {
-        IsSupported = await flashlight.IsSupportedAsync();
-        Message = IsSupported ? "The flashlight is off" : "This device has no flashlight.";
+        try
+        {
+            IsSupported = await flashlight.IsSupportedAsync();
+            Message = IsSupported ? "The flashlight is off" : "This device has no flashlight.";
+        }
+        catch (Exception ex)
+        {
+            IsSupported = false;
+            Message = $"Couldn't check for a flashlight: {ex.Message}";
+        }
     }
 
     [RelayCommand(CanExecute = nameof(IsSupported))]
@@ -133,6 +141,10 @@ public sealed partial class FlashlightViewModel(IFlashlight flashlight) : Observ
         {
             // On Android, the flashlight belongs to the camera, so it needs camera permission.
             Message = "The flashlight needs camera access. Turn it on in Settings.";
+        }
+        catch (Exception ex)
+        {
+            Message = $"Couldn't switch the flashlight: {ex.Message}";
         }
     }
 }

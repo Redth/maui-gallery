@@ -39,8 +39,16 @@ public sealed partial class IconBrowserViewModel(IClipboard clipboard) : Observa
     [RelayCommand]
     private async Task CopyAsync(IconTile icon)
     {
-        await clipboard.SetTextAsync(icon.Constant);
-        Status = $"Copied {icon.Constant}";
+        try
+        {
+            await clipboard.SetTextAsync(icon.Constant);
+            Status = $"Copied {icon.Constant}";
+        }
+        catch (Exception ex)
+        {
+            Status = $"Couldn't copy {icon.Constant}: {ex.Message}";
+        }
+
         SemanticScreenReader.Announce(Status);
     }
 }

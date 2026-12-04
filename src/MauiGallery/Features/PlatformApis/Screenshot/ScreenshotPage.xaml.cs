@@ -26,8 +26,18 @@ public sealed partial class ScreenshotPage : SamplePage
 
     private async void OnCaptureWindowClicked(object? sender, EventArgs e)
     {
-        var result = await _screenshot.CaptureAsync();
-        var bytes = await ReadAsync(result, ScreenshotFormat.Png, 100);
+        IScreenshotResult result;
+        byte[] bytes;
+        try
+        {
+            result = await _screenshot.CaptureAsync();
+            bytes = await ReadAsync(result, ScreenshotFormat.Png, 100);
+        }
+        catch (Exception ex)
+        {
+            WindowInfo.Text = $"Capturing the window failed: {ex.Message}";
+            return;
+        }
 
         WindowPreview.Source = ImageSource.FromStream(() => new MemoryStream(bytes));
         WindowPreview.IsVisible = true;
@@ -37,16 +47,26 @@ public sealed partial class ScreenshotPage : SamplePage
 
     private async void OnCaptureViewClicked(object? sender, EventArgs e)
     {
-        var result = await Card.CaptureAsync();
-        if (result is null)
-        {
-            ViewInfo.Text = "The card isn't on screen yet.";
-            return;
-        }
-
         var format = (ScreenshotFormat)ViewFormat.SelectedItem;
         var quality = (int)Math.Round(ViewQuality.Value);
-        var bytes = await ReadAsync(result, format, quality);
+        IScreenshotResult? result;
+        byte[] bytes;
+        try
+        {
+            result = await Card.CaptureAsync();
+            if (result is null)
+            {
+                ViewInfo.Text = "The card isn't on screen yet.";
+                return;
+            }
+
+            bytes = await ReadAsync(result, format, quality);
+        }
+        catch (Exception ex)
+        {
+            ViewInfo.Text = $"Capturing the card failed: {ex.Message}";
+            return;
+        }
 
         ViewPreview.Source = ImageSource.FromStream(() => new MemoryStream(bytes));
         ViewPreview.IsVisible = true;

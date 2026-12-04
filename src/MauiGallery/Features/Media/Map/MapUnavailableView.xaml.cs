@@ -44,6 +44,15 @@ public sealed partial class MapUnavailableView : ContentView
         KeyApplied?.Invoke(this, EventArgs.Empty);
     }
 
-    private async void OnHelpClicked(object? sender, EventArgs e) =>
-        await _browser.OpenAsync(KeyHelp, BrowserLaunchMode.SystemPreferred);
+    private async void OnHelpClicked(object? sender, EventArgs e)
+    {
+        try
+        {
+            await _browser.OpenAsync(KeyHelp, BrowserLaunchMode.SystemPreferred);
+        }
+        catch (Exception ex)
+        {
+            MessageLabel.Text = $"Couldn't open {KeyHelp}: {ex.Message}";
+        }
+    }
 }

@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.Messaging;
 using MauiGallery.Features.Catalog;
 using MauiGallery.Services;
+using Microsoft.Extensions.Logging;
 
 namespace MauiGallery.Features.Samples;
 
@@ -14,4 +15,5 @@ public sealed record SamplePageServices(
     IClipboard Clipboard,
     IWindowService Windows,
     IMessenger Messenger,
-    IPlatformNotes Notes);
+    IPlatformNotes Notes,
+    ILogger<SamplePageViewModel> Logger);

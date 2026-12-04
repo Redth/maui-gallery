@@ -29,14 +29,35 @@ public sealed partial class ClipboardViewModel(IClipboard clipboard) : Observabl
     public void Stop() => clipboard.ClipboardContentChanged -= OnClipboardContentChanged;
 
     [RelayCommand]
-    private Task CopyAsync() => clipboard.SetTextAsync(Text);
+    private Task CopyAsync() => SetAsync(Text);
 
     [RelayCommand]
-    private async Task PasteAsync() =>
-        Pasted = clipboard.HasText ? await clipboard.GetTextAsync() ?? string.Empty : "The clipboard has no text";
+    private async Task PasteAsync()
+    {
+        try
+        {
+            Pasted = clipboard.HasText ? await clipboard.GetTextAsync() ?? string.Empty : "The clipboard has no text";
+        }
+        catch (Exception ex)
+        {
+            Pasted = $"Pasting failed: {ex.Message}";
+        }
+    }
 
     [RelayCommand]
-    private Task ClearAsync() => clipboard.SetTextAsync(null);
+    private Task ClearAsync() => SetAsync(null);
+
+    private async Task SetAsync(string? text)
+    {
+        try
+        {
+            await clipboard.SetTextAsync(text);
+        }
+        catch (Exception ex)
+        {
+            Pasted = $"Setting the clipboard failed: {ex.Message}";
+        }
+    }
 
     private void OnClipboardContentChanged(object? sender, EventArgs e)
     {

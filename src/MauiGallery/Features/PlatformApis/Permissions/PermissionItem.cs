@@ -56,5 +56,9 @@ public sealed partial class PermissionItem(string name, Permissions.BasePermissi
         {
             Message = "Not available on this device";
         }
+        catch (Exception ex)
+        {
+            Message = ex.Message;
+        }
     }
 }

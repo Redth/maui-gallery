@@ -85,8 +85,17 @@ public sealed partial class WebViewPage : SamplePage
             && !string.Equals(target.Host, StartHost, StringComparison.OrdinalIgnoreCase))
         {
             e.Cancel = true;
-            UrlExample.Output = $"Navigating: {e.Url}, cancelled and opened in the browser";
-            await _launcher.OpenAsync(target);
+            try
+            {
+                UrlExample.Output = await _launcher.OpenAsync(target)
+                    ? $"Navigating: {e.Url}, cancelled and opened in the browser"
+                    : $"Navigating: {e.Url}, cancelled, but no app could open it";
+            }
+            catch (Exception ex)
+            {
+                UrlExample.Output = $"Navigating: {e.Url}, cancelled, but opening it failed: {ex.Message}";
+            }
+
             return;
         }
 
@@ -147,7 +156,18 @@ public sealed partial class WebViewPage : SamplePage
     private async void OnRunScriptClicked(object? sender, EventArgs e)
     {
         var script = ScriptPicker.SelectedItem as string ?? "addOne()";
-        var result = await ScriptWebView.EvaluateJavaScriptAsync(script);
+        string? result;
+        try
+        {
+            result = await ScriptWebView.EvaluateJavaScriptAsync(script);
+        }
+        catch (Exception ex)
+        {
+            ScriptResult.Text = "The script failed";
+            ScriptExample.Output = $"EvaluateJavaScriptAsync(\"{script}\") failed: {ex.Message}";
+            return;
+        }
+
         ScriptResult.Text = $"Result: {result}";
         ScriptExample.Output = $"EvaluateJavaScriptAsync(\"{script}\") returned \"{result}\"";
     }

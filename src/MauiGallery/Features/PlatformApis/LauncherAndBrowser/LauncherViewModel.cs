@@ -21,9 +21,16 @@ public sealed partial class LauncherViewModel(ILauncher launcher) : ObservableOb
         }
 
         // On iOS and Mac, CanOpenAsync only knows schemes listed under LSApplicationQueriesSchemes in Info.plist.
-        Result = await launcher.CanOpenAsync(uri)
-            ? $"An app can open {uri.Scheme}: links"
-            : $"No app is known to open {uri.Scheme}: links";
+        try
+        {
+            Result = await launcher.CanOpenAsync(uri)
+                ? $"An app can open {uri.Scheme}: links"
+                : $"No app is known to open {uri.Scheme}: links";
+        }
+        catch (Exception ex)
+        {
+            Result = $"CanOpenAsync failed: {ex.Message}";
+        }
     }
 
     [RelayCommand]
@@ -50,7 +57,14 @@ public sealed partial class LauncherViewModel(ILauncher launcher) : ObservableOb
     {
         if (TryParse(out var uri))
         {
-            Result = await launcher.TryOpenAsync(uri) ? "Opened" : $"No app opens {uri.Scheme}: links";
+            try
+            {
+                Result = await launcher.TryOpenAsync(uri) ? "Opened" : $"No app opens {uri.Scheme}: links";
+            }
+            catch (Exception ex)
+            {
+                Result = $"TryOpenAsync failed: {ex.Message}";
+            }
         }
     }
 

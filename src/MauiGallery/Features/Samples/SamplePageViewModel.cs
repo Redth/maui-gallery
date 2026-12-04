@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Messaging;
 using MauiGallery.Core.Catalog;
 using MauiGallery.Core.Navigation;
 using MauiGallery.Services;
+using Microsoft.Extensions.Logging;
 
 namespace MauiGallery.Features.Samples;
 
@@ -72,12 +73,22 @@ public sealed partial class SamplePageViewModel : ObservableObject, IRecipient<F
 
     [RelayCommand]
     private Task OpenLinkAsync(Uri? uri) =>
-        uri is null ? Task.CompletedTask : _services.Browser.OpenAsync(uri, BrowserLaunchMode.SystemPreferred);
+        uri is null ? Task.CompletedTask : _services.Browser.OpenOrLogAsync(uri, _services.Logger);
 
     [RelayCommand]
     private async Task CopyLinkAsync()
     {
-        await _services.Clipboard.SetTextAsync(Link);
+        try
+        {
+            await _services.Clipboard.SetTextAsync(Link);
+        }
+        catch (Exception ex)
+        {
+            LogCopyLinkFailed(_services.Logger, ex);
+            SemanticScreenReader.Announce("Couldn't copy the link");
+            return;
+        }
+
         LinkCopied = true;
         SemanticScreenReader.Announce("Link copied");
         await Task.Delay(TimeSpan.FromSeconds(1.5));
@@ -91,4 +102,7 @@ public sealed partial class SamplePageViewModel : ObservableObject, IRecipient<F
     private void OpenInNewWindow() => _services.Windows.OpenItem(Item.Id);
 
     private bool CanOpenInNewWindow() => _services.Windows.CanOpenWindows;
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Copying the page link failed")]
+    private static partial void LogCopyLinkFailed(ILogger logger, Exception exception);
 }

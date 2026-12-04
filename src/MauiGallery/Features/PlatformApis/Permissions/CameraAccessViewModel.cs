@@ -22,32 +22,40 @@ public sealed partial class CameraAccessViewModel(IDialogService dialogs, IAppIn
     [RelayCommand]
     private async Task EnableCameraAsync()
     {
-        Status = await Permissions.CheckStatusAsync<Permissions.Camera>();
-        if (Status == PermissionStatus.Granted)
+        try
         {
-            ShowReady();
-            return;
-        }
+            Status = await Permissions.CheckStatusAsync<Permissions.Camera>();
+            if (Status == PermissionStatus.Granted)
+            {
+                ShowReady();
+                return;
+            }
 
-        // Android says when the user has said no before but can still be asked: explain first.
-        if (Permissions.ShouldShowRationale<Permissions.Camera>()
-            && !await dialogs.ConfirmAsync("Use the camera?", "The camera reads the code. Nothing is recorded or saved.", "Continue", "Not now"))
+            // Android says when the user has said no before but can still be asked: explain first.
+            if (Permissions.ShouldShowRationale<Permissions.Camera>()
+                && !await dialogs.ConfirmAsync("Use the camera?", "The camera reads the code. Nothing is recorded or saved.", "Continue", "Not now"))
+            {
+                Message = "Okay, no camera for now.";
+                return;
+            }
+
+            Status = await Permissions.RequestAsync<Permissions.Camera>();
+            if (Status == PermissionStatus.Granted)
+            {
+                ShowReady();
+                return;
+            }
+
+            // Asking again won't show a prompt any more. Offer Settings instead, and say why.
+            Message = "Camera access is off. Turn it on in Settings to scan codes.";
+            CanOpenSettings = true;
+            SemanticScreenReader.Announce(Message);
+        }
+        catch (Exception ex)
         {
-            Message = "Okay, no camera for now.";
-            return;
+            Message = $"Couldn't check camera access: {ex.Message}";
+            SemanticScreenReader.Announce(Message);
         }
-
-        Status = await Permissions.RequestAsync<Permissions.Camera>();
-        if (Status == PermissionStatus.Granted)
-        {
-            ShowReady();
-            return;
-        }
-
-        // Asking again won't show a prompt any more. Offer Settings instead, and say why.
-        Message = "Camera access is off. Turn it on in Settings to scan codes.";
-        CanOpenSettings = true;
-        SemanticScreenReader.Announce(Message);
     }
 
     [RelayCommand]

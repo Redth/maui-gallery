@@ -1,11 +1,14 @@
+using Microsoft.Extensions.Logging;
+
 namespace MauiGallery.Services;
 
 /// <summary>Creates app windows. Each window gets its own Shell, so windows navigate independently.</summary>
-public sealed class GalleryWindowFactory(
+public sealed partial class GalleryWindowFactory(
     IServiceProvider services,
     ActiveWindowTracker windows,
     INavigationService navigation,
-    DeepLinkRouter deepLinks)
+    DeepLinkRouter deepLinks,
+    ILogger<GalleryWindowFactory> logger)
 {
     public Window Create(string? initialItemId = null)
     {
@@ -21,12 +24,22 @@ public sealed class GalleryWindowFactory(
         async void OnShellLoaded(object? sender, EventArgs e)
         {
             shell.Loaded -= OnShellLoaded;
-            if (initialItemId is not null)
+            try
             {
-                await navigation.GoToItemAsync(initialItemId);
-            }
+                if (initialItemId is not null)
+                {
+                    await navigation.GoToItemAsync(initialItemId);
+                }
 
-            await deepLinks.FlushAsync();
+                await deepLinks.FlushAsync();
+            }
+            catch (Exception ex)
+            {
+                LogInitialNavigationFailed(logger, ex);
+            }
         }
     }
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Opening the window's first page failed")]
+    private static partial void LogInitialNavigationFailed(ILogger logger, Exception exception);
 }
