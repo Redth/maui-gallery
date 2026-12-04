@@ -118,7 +118,7 @@ public sealed partial class ShellSamplePage : SamplePage, IQueryAttributable
         AdaptiveDepth.Text = $"{Navigation.NavigationStack.Count} pages";
         AdaptiveHint.Text = AppShell.IsDesktop
             ? $"Resize the window: the sidebar becomes a flyout below {Breakpoints.Expanded:0} wide."
-            : $"Bottom tabs below {Breakpoints.Medium:0} wide or {Breakpoints.CompactHeight:0} high, a sidebar above that: rotate the device, open a foldable or use split view.";
+            : $"Tabs until the window is {Breakpoints.Expanded:0} wide and {Breakpoints.CompactHeight:0} high, then a docked sidebar: rotate a tablet or use split view.";
     }
 
     private void OnRoutesPickerChanged(object? sender, EventArgs e) =>

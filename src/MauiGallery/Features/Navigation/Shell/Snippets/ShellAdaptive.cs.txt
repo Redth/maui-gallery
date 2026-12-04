@@ -10,13 +10,17 @@ protected override Window CreateWindow(IActivationState? activationState)
 }
 
 // AppShell.xaml.cs
-// Follow the window, not the device: a foldable opens up, an iPad app shares the screen
+// Follow the window, not the device: a tablet rotates, an iPad app shares the screen
 public void ApplyLayout(double windowWidth, double windowHeight)
 {
-    var isDesktop = DeviceInfo.Platform == DevicePlatform.WinUI || DeviceInfo.Platform == DevicePlatform.MacCatalyst;
-    var useTabs = !isDesktop && (windowWidth < 640 || windowHeight < 480);
-    FlyoutBehavior = useTabs ? FlyoutBehavior.Disabled
-        : windowWidth >= 1100 && windowHeight >= 480 ? FlyoutBehavior.Locked
+    var isDesktop = DeviceInfo.Platform == DevicePlatform.WinUI || DeviceInfo.Platform == DevicePlatform.MacCatalyst
+        || DeviceInfo.Platform == DevicePlatform.macOS || OperatingSystem.IsLinux();
+
+    // Touch screens keep their tabs until there's room to dock the sidebar; desktop windows never get tabs
+    var docked = windowWidth >= 1100 && windowHeight >= 480;
+    var useTabs = !docked && !isDesktop;
+    FlyoutBehavior = docked ? FlyoutBehavior.Locked
+        : useTabs ? FlyoutBehavior.Disabled
         : FlyoutBehavior.Flyout;
 
     foreach (var tab in Items.SelectMany(item => item.Items))

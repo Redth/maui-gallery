@@ -166,7 +166,7 @@
                             ShowNativeBadge="False"
                             ShowStyleToggle="False"
                             ShowRtlToggle="False"
-                            Description="One Shell serves every form factor in this app. Phones get bottom tabs. Wider windows hide the tabs and use the flyout as a sidebar: an overlay at medium widths, and Locked (always visible) when the window is wide. Shell itself is never measured, so the window's SizeChanged event drives the switch."
+                            Description="One Shell serves every form factor in this app. Touch screens get tabs until the window is wide enough to dock the flyout as a sidebar, Locked (always visible). Desktop windows never get tabs: narrower ones show the sidebar as an overlay. Shell itself is never measured, so the window's SizeChanged event drives the switch."
                             CSharpSource="ShellAdaptive.cs.txt">
                 <VerticalStackLayout Spacing="12" WidthRequest="{OnIdiom Phone=280, Default=420}">
                     <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="6">

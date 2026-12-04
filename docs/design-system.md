@@ -94,7 +94,7 @@ All of these use stock layouts and styles; see [maui-gaps.md](maui-gaps.md) for 
 | --- | --- | --- | --- |
 | < 640 | Compact | Touch: bottom tabs. Desktop: overlay sidebar | One column, options under the stage |
 | 640–1099 | Medium | Touch: tabs. Desktop: overlay sidebar | Multi-column grids |
-| ≥ 1100 | Expanded | Docked sidebar | Options beside the stage, up to four columns |
+| ≥ 1100 | Expanded | Docked sidebar (below 480 tall: touch keeps tabs, desktop an overlay sidebar) | Options beside the stage, up to four columns |
 
 On touch screens the navigation follows the window, not the device: tabs until the window is wide enough to dock the
 sidebar (at least 1100 wide and 480 tall), so an open foldable and an iPad in portrait or a narrow split view keep their

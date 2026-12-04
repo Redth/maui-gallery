@@ -40,7 +40,7 @@
                 <VerticalStackLayout Spacing="8">
                     <Label Text="Design for the window, not the device" Style="{StaticResource TextBodyStrong}" />
                     <Label Style="{StaticResource TextBodySecondary}"
-                           Text="A tablet in split view is as narrow as a phone, and a desktop window can be any size. So the gallery sorts the window's width into three size classes and lays out for those. Navigation follows the window too: bottom tabs when a touch screen is compact, a sidebar when it isn't, so a foldable switches as it opens." />
+                           Text="A tablet in split view is as narrow as a phone, and a desktop window can be any size. So the gallery sorts the window's width into three size classes and lays out for those. Navigation follows the window too: a touch screen keeps its tabs until the window is wide enough to dock the sidebar, so a tablet switches when you rotate it." />
                 </VerticalStackLayout>
             </Border>
 
@@ -82,7 +82,7 @@
                     <Grid x:Name="MediumRow" ColumnDefinitions="*,*,2*" ColumnSpacing="12" Padding="20,12">
                         <Label Text="Medium" Style="{StaticResource TextBodyStrong}" />
                         <Label Grid.Column="1" Text="640 to 1099" Style="{StaticResource TextBody}" />
-                        <Label Grid.Column="2" Text="Two or three columns, a sidebar that slides in." Style="{StaticResource TextBodySecondary}" />
+                        <Label Grid.Column="2" Text="Two or three columns. Touch screens: tabs. Desktop: a sidebar that slides in." Style="{StaticResource TextBodySecondary}" />
                     </Grid>
                     <BoxView Style="{StaticResource Divider}" />
                     <Grid x:Name="ExpandedRow" ColumnDefinitions="*,*,2*" ColumnSpacing="12" Padding="20,12">
@@ -97,7 +97,7 @@
             <VerticalStackLayout Spacing="12">
                 <SectionHeader Title="One Shell, three navigation styles" />
                 <Label Style="{StaticResource TextBodySecondary}"
-                       Text="The app has a single Shell. On a touch screen that is compact (narrower than 640 or lower than 480, like a phone or a folded foldable) it shows the bottom tab bar and turns the flyout off. Otherwise it hides the tabs and switches FlyoutBehavior with the window: Flyout below 1100, so the sidebar slides in over the page, and Locked above it, so the sidebar docks beside the content. Desktop windows never get tabs. Shell itself never gets a size, so the window's SizeChanged event drives this." />
+                       Text="The app has a single Shell. A touch screen shows the tab bar and turns the flyout off until the window is at least 1100 wide and 480 high, so phones, foldables and a tablet in portrait or split view keep their tabs. Then it hides the tabs and sets FlyoutBehavior to Locked, so the sidebar docks beside the content. Desktop windows never get tabs: the sidebar is a Flyout that slides in over the page below 1100 and Locked above it. Shell itself never gets a size, so the window's SizeChanged event drives this." />
                 <Label Style="{StaticResource TextBodySecondary}"
                        Text="Components don't need the window at all. AdaptiveGrid picks its column count from its own width and the sample cards move their options beside the stage when they're wide enough, so both work in a narrow window and next to a docked sidebar." />
             </VerticalStackLayout>
