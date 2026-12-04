@@ -22,10 +22,10 @@
                             <Switch x:Name="CalendarLimit" Grid.Column="1" Toggled="OnCalendarLimitToggled" AutomationId="option-native-calendar-limit" />
                         </Grid>
                         <Label Text="AnimateTo (a command)" Style="{StaticResource OptionLabel}" Margin="0,4,0,0" />
-                        <ActionRow>
+                        <VerticalStackLayout Spacing="8">
                             <Button Style="{StaticResource OptionButton}" Text="Today" Clicked="OnAnimateToTodayClicked" AutomationId="option-native-calendar-today" />
                             <Button Style="{StaticResource OptionButton}" Text="In 3 weeks" Clicked="OnAnimateToLaterClicked" AutomationId="option-native-calendar-later" />
-                        </ActionRow>
+                        </VerticalStackLayout>
                     </VerticalStackLayout>
                 </ControlExample.Options>
                 <ControlExample.Substitutions>

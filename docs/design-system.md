@@ -71,10 +71,16 @@ labels and `FontImageSource` for buttons.
 
 ## Alignment
 
-- Buttons that act together go in an `ActionRow`, never a wrapping `FlexLayout` with margins: the group's edges line
-  up with its container at every width, and it never wraps raggedly. Actions in an options pane use `OptionButton`,
-  which spans the pane like the inputs above it.
-- Chips and tags go in a `WrapLayout`, whose gaps don't leave a margin after the last item or row.
+All of these use stock layouts and styles; see [maui-gaps.md](maui-gaps.md) for where stock .NET MAUI falls short.
+
+- Buttons that act together and span their container go in a `FlexLayout` with the `ActionRow` style, each button
+  with `ActionRowButton`: one row of equal-width buttons from the Medium breakpoint up, a full-width stack in Compact,
+  never a ragged wrap. The Home hero's buttons use the same layout with `HeroButton` and `HeroSecondaryButton`, about
+  200 wide each. Actions in an options pane use `OptionButton`, which spans the pane like the inputs above it;
+  several stack in a `VerticalStackLayout`.
+- Chips, tags and links that wrap at their own size go in a `FlexLayout` with the `WrapRow` style, each item with
+  `Margin="{StaticResource WrapItemMargin}"` and no `WidthRequest` or `HeightRequest`. The row's negative margin
+  keeps the first and last items flush with the column.
 - A label next to an icon sets `LineHeight="1"`. A larger line height adds its extra leading above the text on iOS and
   Mac Catalyst and below it on Android, so a centred label sits lower or higher than its icon depending on the
   platform. When the text can wrap, align the icon to the top (`VerticalOptions="Start"`) so it stays with the first
@@ -106,9 +112,7 @@ work in narrow windows and next to the sidebar.
 | `ItemCard` | Tappable tile for a gallery item, with a desktop context menu |
 | `SectionHeader` | Section title with an optional action |
 | `Chip` | Small metadata label |
-| `AdaptiveGrid` | Equal-width columns that follow the available width and balance rows |
-| `ActionRow` | A group of buttons that act together: equal-width columns spanning the group, as many as the widest button allows, with a shorter last row sharing the full width. `MaximumColumnWidth` caps the columns for a group that stands on its own |
-| `WrapLayout` | Chips and tags at their own size, wrapping with even gaps and none around the outside |
+| `AdaptiveGrid` | Equal-width columns that follow the available width and balance rows (a custom layout: see [maui-gaps.md](maui-gaps.md)) |
 | `SwatchPicker` | Color choice for options panes |
 | `DotGridView` | The stage's dotted canvas |
 | `DeferredView` | Creates its content from a template a frame after the page appears, for content further down a page |

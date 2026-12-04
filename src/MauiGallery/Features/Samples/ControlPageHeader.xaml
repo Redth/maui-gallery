@@ -75,31 +75,33 @@
 
         <!-- Wide: every platform. Narrow: this platform's native type, with the others behind a disclosure. -->
         <VerticalStackLayout IsVisible="{HasNativeMappings}">
-            <WrapLayout x:Name="AllMappings" BindableLayout.ItemsSource="{NativeMappings}">
+            <FlexLayout x:Name="AllMappings" Style="{StaticResource WrapRow}" BindableLayout.ItemsSource="{NativeMappings}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="NativeMappingDisplay">
-                        <Chip Text="{Text}" />
+                        <Chip Text="{Text}" Margin="{StaticResource WrapItemMargin}" />
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
-            </WrapLayout>
-            <WrapLayout x:Name="CompactMappings" IsVisible="False">
-                <Chip x:Name="CurrentMapping" />
+            </FlexLayout>
+            <FlexLayout x:Name="CompactMappings" Style="{StaticResource WrapRow}" IsVisible="False">
+                <Chip x:Name="CurrentMapping" Margin="{StaticResource WrapItemMargin}" />
                 <Button x:Name="AllPlatformsButton"
                         Style="{StaticResource LinkButton}"
                         FontSize="13"
                         Padding="4,2"
                         MinimumHeightRequest="{OnIdiom Phone=44, Default=28}"
                         Clicked="OnAllPlatformsClicked"
+                        Margin="{StaticResource WrapItemMargin}"
                         AutomationId="page-all-platforms" />
-            </WrapLayout>
+            </FlexLayout>
         </VerticalStackLayout>
 
-        <!-- Equal widths sized to the widest link, not stretched: these are tertiary links, not a toolbar.
-             Short labels keep all three on one row at phone widths; screen readers get the full names. -->
-        <ActionRow MaximumColumnWidth="0" Margin="0,4,0,0">
+        <!-- Tertiary links at their own size, not a toolbar. Short labels keep all three on one row at phone widths;
+             screen readers get the full names. -->
+        <FlexLayout Style="{StaticResource WrapRow}" Margin="-4,0,-4,-4">
             <Button Text="Docs"
                     SemanticProperties.Description="Documentation"
                     Style="{StaticResource HeaderLinkButton}"
+                    Margin="{StaticResource WrapItemMargin}"
                     Command="{Binding OpenLinkCommand}"
                     CommandParameter="{Binding Item.DocsUrl}"
                     IsVisible="{Item.DocsUrl != null}"
@@ -111,6 +113,7 @@
             <Button Text="API"
                     SemanticProperties.Description="API reference"
                     Style="{StaticResource HeaderLinkButton}"
+                    Margin="{StaticResource WrapItemMargin}"
                     Command="{Binding OpenLinkCommand}"
                     CommandParameter="{Binding Item.ApiUrl}"
                     IsVisible="{Item.ApiUrl != null}"
@@ -122,6 +125,7 @@
             <Button Text="Source"
                     SemanticProperties.Description="Sample source on GitHub"
                     Style="{StaticResource HeaderLinkButton}"
+                    Margin="{StaticResource WrapItemMargin}"
                     Command="{Binding OpenLinkCommand}"
                     CommandParameter="{Binding Item.SourceUrl}"
                     IsVisible="{Item.SourceUrl != null}"
@@ -130,6 +134,6 @@
                     <FontImageSource FontFamily="{x:Static FluentIconsRegular.FontFamily}" Glyph="{x:Static FluentIconsRegular.Open24}" Color="{DynamicResource ColorTextPrimary}" Size="16" />
                 </Button.ImageSource>
             </Button>
-        </ActionRow>
+        </FlexLayout>
     </VerticalStackLayout>
 </ContentView>

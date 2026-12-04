@@ -188,6 +188,10 @@ The build treats warnings as errors and enforces code style, so `dotnet build` i
 - `x:DataType` on every page, view and template.
 - File-scoped namespaces, `sealed` classes, nullable reference types.
 - Chrome uses design-system resources; samples never do.
+- Build with stock .NET MAUI: controls, layouts, styles and visual states. If something really isn't possible, flag
+  it in your pull request before writing custom code, so we can decide whether to improve .NET MAUI, build it
+  ourselves for now, or both. Custom code that stays is marked `TODO(maui-gap):` and listed in
+  [docs/maui-gaps.md](docs/maui-gaps.md).
 - Logic without a MAUI dependency goes in `MauiGallery.Core`, with tests.
 - Mark code that works around a .NET MAUI bug with a `TODO(maui-bug):` comment that says what the bug is, so
   `git grep "TODO(maui-bug)"` finds every workaround to retest after a .NET MAUI update.

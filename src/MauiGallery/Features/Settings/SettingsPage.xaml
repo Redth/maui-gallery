@@ -53,11 +53,11 @@
                         </Grid>
                     </VerticalStackLayout>
                 </Border>
-                <ActionRow>
-                    <Button Text="Source on GitHub" Style="{StaticResource SecondaryButton}" Command="{Binding OpenRepositoryCommand}" />
-                    <Button Text="Report an issue" Style="{StaticResource SecondaryButton}" Command="{Binding ReportIssueCommand}" />
-                    <Button Text="Privacy policy" Style="{StaticResource SecondaryButton}" Command="{Binding OpenPrivacyPolicyCommand}" />
-                </ActionRow>
+                <FlexLayout Style="{StaticResource ActionRow}">
+                    <Button Text="Source on GitHub" Style="{StaticResource ActionRowButton}" Command="{Binding OpenRepositoryCommand}" />
+                    <Button Text="Report an issue" Style="{StaticResource ActionRowButton}" Command="{Binding ReportIssueCommand}" />
+                    <Button Text="Privacy policy" Style="{StaticResource ActionRowButton}" Command="{Binding OpenPrivacyPolicyCommand}" />
+                </FlexLayout>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="12">

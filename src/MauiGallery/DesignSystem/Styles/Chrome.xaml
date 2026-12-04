@@ -172,13 +172,75 @@
 
     <!--
         Actions in an example's options pane. They span the pane, like the inputs above them, so every row of the pane
-        shares its edges; several side by side go in an ActionRow.
+        shares its edges.
     -->
     <Style x:Key="OptionButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
         <Setter Property="FontSize" Value="14" />
         <Setter Property="Padding" Value="12,8" />
         <Setter Property="MinimumHeightRequest" Value="{OnIdiom Phone=44, Default=36}" />
         <Setter Property="HorizontalOptions" Value="Fill" />
+    </Style>
+
+    <!--
+        Gaps between FlexLayout items. FlexLayout has no gap property, so each item gets WrapItemMargin and the row
+        cancels the outer half with a negative margin, keeping the first and last items flush with the column.
+        The values assume MAUI's double-counted margins: a child margin of m lands 2m from the row's edge and 4m from
+        its neighbour, so 2 gives the 8 pt gap and the -4 row margin cancels it at the edges. Items must not set
+        WidthRequest or HeightRequest: FlexLayout then counts their margin once on arrange, and their gaps differ.
+    -->
+    <!-- TODO(maui-gap): FlexLayout has no gap (CSS column-gap/row-gap); see docs/maui-gaps.md. -->
+    <!--
+        TODO(maui-bug): FlexLayout counts a child's Margin twice. Its self-sizing returns the child's desired size,
+        which already includes the margin, and adds the margin again; on arrange, the child subtracts the margin
+        from a frame that already excludes it. Once that's fixed, WrapItemMargin becomes 4.
+    -->
+    <Thickness x:Key="WrapItemMargin">2</Thickness>
+
+    <!-- Items that flow onto the next line when they run out of room: chips, tags, links. Give each item WrapItemMargin. -->
+    <Style x:Key="WrapRow" TargetType="FlexLayout">
+        <Setter Property="Wrap" Value="Wrap" />
+        <Setter Property="AlignItems" Value="Center" />
+        <Setter Property="AlignContent" Value="Start" />
+        <Setter Property="Margin" Value="-4" />
+    </Style>
+
+    <!--
+        A group of equal actions that spans its container: one row of equal-width buttons from Medium up, a full-width
+        stack in Compact. Use it with ActionRowButton: Grow 1 with Basis 0 makes the widths equal, Basis 100% stacks.
+    -->
+    <!-- TODO(maui-bug): with the default AlignItems="Stretch", FlexLayout gives items with a fixed Basis no height. -->
+    <!-- TODO(maui-gap): no layout that stacks only when its items don't fit, so this follows the window; see docs/maui-gaps.md. -->
+    <Style x:Key="ActionRow" TargetType="FlexLayout">
+        <Setter Property="Wrap" Value="Wrap" />
+        <Setter Property="AlignItems" Value="Start" />
+        <Setter Property="AlignContent" Value="Start" />
+        <Setter Property="Margin" Value="-4" />
+    </Style>
+    <Style x:Key="ActionRowButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+        <Setter Property="Margin" Value="{StaticResource WrapItemMargin}" />
+        <Setter Property="FlexLayout.Grow" Value="1" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="WindowWidth">
+                    <VisualState x:Name="Compact">
+                        <VisualState.Setters>
+                            <Setter Property="FlexLayout.Basis" Value="100%" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Medium">
+                        <VisualState.Setters>
+                            <Setter Property="FlexLayout.Basis" Value="0" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Expanded">
+                        <VisualState.Setters>
+                            <Setter Property="FlexLayout.Basis" Value="0" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+        <Setter Property="WindowSizeStates.IsEnabled" Value="True" />
     </Style>
 
     <!-- Icon-only buttons in the chrome: page actions, copy, toolbar toggles. -->
@@ -193,12 +255,45 @@
     </Style>
 
     <!-- Buttons placed on the brand gradient. -->
-    <Style x:Key="HeroButton" TargetType="Button" BasedOn="{StaticResource AccentButton}">
-        <Setter Property="TextColor" Value="#2A1477" />
-        <Setter Property="BackgroundColor" Value="#FFFFFF" />
+    <!--
+        The Home hero's actions, in a FlexLayout with the ActionRow style: side by side at Basis 200 (about 200 wide, they
+        shrink equally when there's less room) from Medium up, a full-width stack in Compact so large text never clips.
+    -->
+    <Style x:Key="HeroActionButton" TargetType="Button" BasedOn="{StaticResource AccentButton}">
+        <Setter Property="Margin" Value="{StaticResource WrapItemMargin}" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="WindowWidth">
+                    <VisualState x:Name="Compact">
+                        <VisualState.Setters>
+                            <Setter Property="FlexLayout.Basis" Value="100%" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Medium">
+                        <VisualState.Setters>
+                            <Setter Property="FlexLayout.Basis" Value="200" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Expanded">
+                        <VisualState.Setters>
+                            <Setter Property="FlexLayout.Basis" Value="200" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+        <Setter Property="WindowSizeStates.IsEnabled" Value="True" />
     </Style>
 
-    <Style x:Key="HeroSecondaryButton" TargetType="Button" BasedOn="{StaticResource AccentButton}">
+    <Style x:Key="HeroButton" TargetType="Button" BasedOn="{StaticResource HeroActionButton}">
+        <Setter Property="TextColor" Value="#2A1477" />
+        <Setter Property="BackgroundColor" Value="#FFFFFF" />
+        <!-- The same 1 pt border as HeroSecondaryButton, in the fill color, so the pair measures the same height. -->
+        <Setter Property="BorderColor" Value="#FFFFFF" />
+        <Setter Property="BorderWidth" Value="1" />
+    </Style>
+
+    <Style x:Key="HeroSecondaryButton" TargetType="Button" BasedOn="{StaticResource HeroActionButton}">
         <Setter Property="TextColor" Value="#FFFFFF" />
         <Setter Property="BackgroundColor" Value="#33FFFFFF" />
         <Setter Property="BorderColor" Value="#66FFFFFF" />

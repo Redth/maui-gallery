@@ -26,7 +26,7 @@
                                Style="{StaticResource TextBody}"
                                FontSize="16"
                                TextColor="#EDE9FF" />
-                        <ActionRow Spacing="12" MaximumColumnWidth="{StaticResource ActionColumnMaxWidth}" Margin="0,8,0,0">
+                        <FlexLayout Style="{StaticResource ActionRow}" Margin="-4,4,-4,-4">
                             <Button Text="Browse controls"
                                     Style="{StaticResource HeroButton}"
                                     Command="{Binding BrowseControlsCommand}"
@@ -36,7 +36,7 @@
                                     Command="{Binding OpenLinkCommand}"
                                     CommandParameter="{Binding GetStarted[0]}"
                                     AutomationId="home-get-started" />
-                        </ActionRow>
+                        </FlexLayout>
                     </VerticalStackLayout>
 
                     <!-- Live native controls, with the platform type each one became -->

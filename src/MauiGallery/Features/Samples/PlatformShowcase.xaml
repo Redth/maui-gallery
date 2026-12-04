@@ -81,15 +81,15 @@
                             </Grid>
                             <BoxView Grid.Row="1" Style="{StaticResource Divider}" VerticalOptions="Start" />
                             <VerticalStackLayout Grid.Row="1" Padding="12,10" Spacing="2">
-                                <WrapLayout ColumnSpacing="6" RowSpacing="4">
-                                    <Label Text="{PlatformName}" Style="{StaticResource TextBodyStrong}" />
-                                    <Border Style="{StaticResource ThisDevicePill}" IsVisible="{IsCurrent}">
+                                <FlexLayout Style="{StaticResource WrapRow}">
+                                    <Label Text="{PlatformName}" Style="{StaticResource TextBodyStrong}" Margin="{StaticResource WrapItemMargin}" />
+                                    <Border Style="{StaticResource ThisDevicePill}" IsVisible="{IsCurrent}" Margin="{StaticResource WrapItemMargin}">
                                         <Label Text="This device"
                                                Style="{StaticResource TextCaptionStrong}"
                                                LineHeight="1"
                                                TextColor="{DynamicResource ColorAccentText}" />
                                     </Border>
-                                </WrapLayout>
+                                </FlexLayout>
                                 <Label Text="{NativeType}"
                                        Style="{StaticResource TextCaption}"
                                        FontFamily="{StaticResource FontCode}"

@@ -4,6 +4,7 @@ namespace MauiGallery.DesignSystem.Components;
 /// An <see cref="Entry"/> without its platform border or underline, for chrome that draws its own frame (such as
 /// the search box). Only this subclass is affected; regular entries keep their native look.
 /// </summary>
+// TODO(maui-gap): Entry has no property to hide its platform border; see docs/maui-gaps.md.
 public sealed class BorderlessEntry : Entry
 {
     private static bool s_registered;

@@ -1,6 +1,7 @@
 namespace MauiGallery;
 
 /// <summary>Native window setup that has no cross-platform MAUI API.</summary>
+// TODO(maui-gap): no cross-platform window backdrop or title visibility API; see docs/maui-gaps.md.
 internal static class WindowChrome
 {
     public static MauiAppBuilder ConfigureWindowChrome(this MauiAppBuilder builder)

@@ -228,11 +228,11 @@
                     </SwipeView>
                 </Border>
                 <ControlExample.Options>
-                    <ActionRow>
+                    <VerticalStackLayout Spacing="8">
                         <Button Style="{StaticResource OptionButton}" Text="Open left" Clicked="OnOpenLeftClicked" AutomationId="option-open-left" />
                         <Button Style="{StaticResource OptionButton}" Text="Open right" Clicked="OnOpenRightClicked" AutomationId="option-open-right" />
                         <Button Style="{StaticResource OptionButton}" Text="Close" Clicked="OnCloseClicked" AutomationId="option-close" />
-                    </ActionRow>
+                    </VerticalStackLayout>
                 </ControlExample.Options>
             </ControlExample>
 
