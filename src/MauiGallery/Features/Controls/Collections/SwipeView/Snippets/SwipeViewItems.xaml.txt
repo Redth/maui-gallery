@@ -1,6 +1,7 @@
 <!-- Inside the ItemTemplate of a CollectionView or BindableLayout -->
 <DataTemplate x:DataType="local:InboxMessage">
-    <SwipeView>
+    <!-- Threshold: how far to swipe before items open or execute (60% of their width by default). Not used on Windows. -->
+    <SwipeView Threshold="50">
         <SwipeView.LeftItems>
             <SwipeItems
                 Mode="$(Mode)"

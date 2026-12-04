@@ -23,6 +23,7 @@ stepper.SetAppThemeColor(VisualElement.BackgroundColorProperty, Color.FromArgb("
 
 var swipeView = new SwipeView
 {
+    Threshold = 50,
     RightItems = new SwipeItems([stepper]) { SwipeBehaviorOnInvoked = SwipeBehaviorOnInvoked.RemainOpen },
     Content = cartLineRow,
     BindingContext = cartLine,
