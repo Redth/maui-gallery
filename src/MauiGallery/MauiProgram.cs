@@ -7,7 +7,11 @@ using MauiGallery.Features.NativePower;
 using MauiGallery.Features.PlatformApis;
 using MauiGallery.Services;
 using Microsoft.Maui.Foldable;
-#if DEBUG
+#if BROWSER
+using Microsoft.Maui.Essentials.Web;
+using Microsoft.Maui.Platform.Web.Hosting;
+#endif
+#if DEBUG && !BROWSER
 using Microsoft.Extensions.Logging;
 using Microsoft.Maui.DevFlow.Agent;
 using Microsoft.Maui.DevFlow.Blazor;
@@ -22,9 +26,16 @@ public static class MauiProgram
         PageLoadTrace.BeginStartup();
         var builder = MauiApp.CreateBuilder();
         builder
+#if BROWSER
+            // The browser (Platform.Maui.Web): its app host, the browser's Essentials, and Maps drawn by Leaflet.
+            .UseMauiAppWeb<App>()
+            .UseWebEssentials()
+            .UseMauiMapsWeb()
+#else
             .UseMauiApp<App>()
-            .UseFluentIcons()
             .UseMauiMaps()
+#endif
+            .UseFluentIcons()
             .UseFoldable()
             .ConfigureFonts(fonts =>
             {
@@ -49,7 +60,8 @@ public static class MauiProgram
             .AddShell()
             .AddPages(catalog);
 
-#if DEBUG
+#if DEBUG && !BROWSER
+        // DevFlow and BlazorWebView have no browser build.
         builder.Logging.AddDebug();
         builder.AddMauiDevFlowAgent();
         builder.AddMauiBlazorDevFlowTools();
@@ -60,6 +72,14 @@ public static class MauiProgram
         return app;
     }
 
+#if BROWSER
+    // UseWebEssentials registers the browser's Preferences, Browser, Clipboard, AppInfo and DeviceInfo, and .NET MAUI
+    // connects their static facades when the app is built, so only the messenger and the browser's page notes are
+    // registered here.
+    private static IServiceCollection AddPlatformServices(this IServiceCollection services) => services
+        .AddSingleton<IMessenger>(WeakReferenceMessenger.Default)
+        .AddSingleton<IPlatformNotes, WebPlatformNotes>();
+#else
     private static IServiceCollection AddPlatformServices(this IServiceCollection services) => services
         .AddSingleton(Preferences.Default)
         .AddSingleton(Browser.Default)
@@ -67,4 +87,5 @@ public static class MauiProgram
         .AddSingleton(AppInfo.Current)
         .AddSingleton(DeviceInfo.Current)
         .AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
+#endif
 }

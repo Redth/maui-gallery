@@ -1,7 +1,7 @@
 import { dotnet } from './_framework/dotnet.js';
 
 globalThis.mauiGallery = {
-    // The DOM interfaces an element implements, for the native view badge and inspector (Platforms/Web/DomInfo.cs).
+    // The DOM interfaces an element implements, for the native view badge and inspector (Platforms/Browser/DomInfo.cs).
     prototypeChain: element => {
         const names = [];
         for (let p = Object.getPrototypeOf(element); p && p.constructor !== Node; p = Object.getPrototypeOf(p)) {

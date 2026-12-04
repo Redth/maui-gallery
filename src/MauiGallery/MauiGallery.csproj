@@ -1,8 +1,12 @@
-<Project Sdk="Microsoft.NET.Sdk.Razor">
-  <!-- The Razor SDK compiles the .razor components of the BlazorWebView sample. -->
+<Project Sdk="Platform.Maui.Web.Sdk;Microsoft.NET.Sdk.Razor">
+  <!--
+    Platform.Maui.Web.Sdk (versioned in global.json) builds net11.0-browser, the gallery in the browser on WebAssembly
+    (https://github.com/shinyorg/mauiplatforms), with the WebAssembly SDK, and every other target framework as usual.
+    The Razor SDK compiles the .razor components of the BlazorWebView sample, which the browser build leaves out.
+  -->
 
   <PropertyGroup>
-    <TargetFrameworks>net11.0-android</TargetFrameworks>
+    <TargetFrameworks>net11.0-android;net11.0-browser</TargetFrameworks>
     <TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
     <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
 
@@ -75,6 +79,34 @@
   </PropertyGroup>
 
   <!--
+    The browser build (net11.0-browser, Platform.Maui.Web). Its code is in Platforms/Browser, and its web root, with
+    index.html, is Platforms/Browser/wwwroot; wwwroot/ is BlazorWebView's content on the other platforms.
+  -->
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'browser'">
+    <!-- Keep full exception messages in trimmed builds. -->
+    <UseSystemResourceKeys>false</UseSystemResourceKeys>
+    <!-- IDE0005: usings that only the native #if branches need. -->
+    <NoWarn>$(NoWarn);IDE0005</NoWarn>
+    <!--
+      IL2026 stays visible as a warning instead of failing the build: .NET MAUI's XAML source generator only resolves
+      {OnPlatform} and {OnIdiom} at compile time for Android, iOS, macOS and Mac Catalyst, so for the browser it emits
+      the runtime markup extensions, which are marked RequiresUnreferencedCode. Any other trimming issue shows up beside
+      them. The Release publish (trimmed, AOT) is tested with them.
+    -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);IL2026</WarningsNotAsErrors>
+    <!-- Platform.Maui.Web comes from Directory.Packages.props, with the browser's other packages. -->
+    <MauiWebImplicitPackageReference>false</MauiWebImplicitPackageReference>
+  </PropertyGroup>
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'browser' and '$(Configuration)' == 'Release' and ('$(_IsPublishing)' == 'true' or '$(WasmBuildingForNestedPublish)' == 'true')">
+    <!--
+      AOT-compile to WebAssembly on publish (wasm-tools workload). Code AOT can't handle falls back to the interpreter.
+      Publish only, so building every target framework in Release doesn't need the workload. The WebAssembly SDK
+      AOT-compiles in a nested publish that clears _IsPublishing and sets WasmBuildingForNestedPublish, so both count.
+    -->
+    <RunAOTCompilation>true</RunAOTCompilation>
+  </PropertyGroup>
+
+  <!--
     Mac Catalyst entitlements. DevFlow needs an in-app HTTP server, which only Debug builds are entitled to.
     App Store builds are signed with a provisioning profile (CodesignProvision), which also allows the keychain access
     group SecureStorage needs; unsigned and ad-hoc signed builds can't carry that entitlement, so they don't get it.
@@ -127,10 +159,10 @@
   </ItemGroup>
 
   <!--
-    Dark launch screen on Android only: on iOS, MAUI 11's dark splash variant leaves the launch screen without its
-    image in both themes, so iOS keeps the light one.
+    Dark launch screen on Android and in the browser only: on iOS, MAUI 11's dark splash variant leaves the launch
+    screen without its image in both themes, so iOS keeps the light one.
   -->
-  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' or $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'browser'">
     <MauiSplashScreen Update="Resources\Splash\splash.svg" DarkColor="#0E0C13" />
   </ItemGroup>
 
@@ -146,19 +178,41 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" />
     <PackageReference Include="Microsoft.Maui.Controls.Foldable" />
     <PackageReference Include="Microsoft.Maui.Controls.Maps" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="IconFont.Maui.FluentIcons" />
   </ItemGroup>
 
-  <!-- Code that uses the DevFlow agent (Debug only, and only in this head) is guarded with #if DEVFLOW. -->
-  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'browser'">
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" />
+  </ItemGroup>
+
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'browser'">
+    <PackageReference Include="Platform.Maui.Web" />
+    <PackageReference Include="Platform.Maui.Web.Essentials" />
+    <PackageReference Include="Platform.Maui.Web.Maps" />
+  </ItemGroup>
+
+  <!--
+    The browser build has no BlazorWebView (it needs a native web view) and no native file picker: Platforms/Browser
+    has pages that explain why in their place, and its own MediaSamples.
+  -->
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'browser'">
+    <Compile Remove="Features\Media\BlazorWebView\**;Features\Media\MediaSamples.cs;Features\PlatformApis\FilePicker\FilePickerPage.xaml.cs" />
+    <MauiXaml Remove="Features\Media\BlazorWebView\**;Features\PlatformApis\FilePicker\FilePickerPage.xaml" />
+    <Content Remove="**\*.razor" />
+    <RazorComponent Remove="**\*.razor" />
+    <!-- The README hero doubles as the social card (Platforms/Browser/wwwroot/index.html). -->
+    <MauiAsset Include="..\..\.github\assets\readme-hero.png" LogicalName="social-preview.png" />
+  </ItemGroup>
+
+  <!-- Code that uses the DevFlow agent (Debug only, not in the browser) is guarded with #if DEVFLOW. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug' and $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'browser'">
     <DefineConstants>$(DefineConstants);DEVFLOW</DefineConstants>
   </PropertyGroup>
 
-  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+  <ItemGroup Condition="'$(Configuration)' == 'Debug' and $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'browser'">
     <PackageReference Include="Microsoft.Extensions.Logging.Debug" />
     <PackageReference Include="Microsoft.Maui.DevFlow.Agent" />
     <PackageReference Include="Microsoft.Maui.DevFlow.Blazor" />

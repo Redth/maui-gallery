@@ -1,6 +1,6 @@
 name: Web
 
-# Builds the browser version of the gallery (src/MauiGallery.Web, on the Platform.Maui.Web backend) and, from the
+# Builds the browser version of the gallery (src/MauiGallery's net11.0-browser target, on the Platform.Maui.Web backend) and, from the
 # default branch, publishes it to GitHub Pages: Settings > Pages > Source must be "GitHub Actions".
 # Skip documentation and agent-only changes, but always build when app resources change.
 
@@ -52,9 +52,10 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           global-json-file: global.json
-      # Release builds AOT-compile to WebAssembly, which needs the wasm-tools workload.
-      - run: dotnet workload install wasm-tools
-      - run: dotnet publish src/MauiGallery.Web --configuration Release --output publish
+      # Publishing AOT-compiles to WebAssembly, which needs the wasm-tools workload. Restoring the app project
+      # restores all its target frameworks, which on Linux includes Android (maui-android), as in ci.yml.
+      - run: dotnet workload install wasm-tools maui-android
+      - run: dotnet publish src/MauiGallery -f net11.0-browser --configuration Release --output publish
       # The custom domain serves the site from /. Jekyll would hide the _framework folder; .nojekyll turns it off.
       - name: Prepare for GitHub Pages
         run: touch publish/wwwroot/.nojekyll

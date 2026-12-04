@@ -61,16 +61,18 @@ versions run the same pages [in a web browser, on Linux and on native macOS](#pr
 
 ### Preview platforms
 
-The preview versions are separate app projects that compile the gallery's shared pages against a different .NET MAUI
-backend. The backends are new, so pages that work differently on one of them say what's missing and why.
+The preview versions run the gallery's shared pages on a different .NET MAUI backend. The browser is one more target
+framework of the app (`net11.0-browser`); Linux and native macOS are separate app projects. The backends are new, so
+pages that work differently on one of them say what's missing and why.
 
-- **Web browsers** (`src/MauiGallery.Web`): the pages run on WebAssembly through the community
+- **Web browsers** (`net11.0-browser` in `src/MauiGallery`): the pages run on WebAssembly through the community
   [Platform.Maui.Web](https://github.com/shinyorg/mauiplatforms) backend, which renders each control as an HTML element
   (a `<Switch />` is an `<input type="checkbox" role="switch">`). BlazorWebView needs a native web view, and the
   Permissions and File picker samples use APIs that .NET MAUI's platform-neutral build doesn't implement yet, so those
   pages explain that instead. Each push to `main` publishes it to
   [GitHub Pages](https://gallery.dotnetmaui.com). Link previews reuse the README hero, published as
-  `social-preview.png`; their Open Graph and Twitter/X metadata lives in `src/MauiGallery.Web/wwwroot/index.html`.
+  `social-preview.png`; their Open Graph and Twitter/X metadata lives in
+  `src/MauiGallery/Platforms/Browser/wwwroot/index.html`.
 - **Linux** (`src/MauiGallery.Linux`): the pages run on GTK4 through the
   [Linux.Gtk4](https://github.com/dotnet/maui-labs/tree/main/platforms/Linux.Gtk4) backend from .NET MAUI Labs, which
   renders each control as a GTK widget (a `<Switch />` is a `GtkSwitch`), and WebView and BlazorWebView as WebKitGTK.
@@ -115,7 +117,7 @@ Linux, run it with `sudo`.
 | iOS simulator | macOS | `dotnet run --project src/MauiGallery -f net11.0-ios` |
 | Android emulator or device | macOS, Windows or Linux | `dotnet run --project src/MauiGallery -f net11.0-android` |
 | Windows | Windows | `dotnet run --project src/MauiGallery -f net11.0-windows10.0.19041.0` |
-| Web browser (preview) | macOS, Windows or Linux | `dotnet run --project src/MauiGallery.Web` |
+| Web browser (preview) | macOS, Windows or Linux | `dotnet run --project src/MauiGallery -f net11.0-browser --launch-profile Browser` |
 | Linux, GTK4 (preview) | Linux (builds anywhere) | `dotnet run --project src/MauiGallery.Linux` |
 | macOS, native AppKit (preview) | macOS | `dotnet run --project src/MauiGallery.MacOS` |
 
