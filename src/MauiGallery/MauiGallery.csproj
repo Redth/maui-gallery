@@ -6,7 +6,13 @@
   -->
 
   <PropertyGroup>
-    <TargetFrameworks>net11.0-android;net11.0-browser</TargetFrameworks>
+    <TargetFrameworks>net11.0-android</TargetFrameworks>
+    <!--
+      Restore covers every target framework with the command line's global properties, even with -f. A RuntimeIdentifier
+      for another platform (publish -p:RuntimeIdentifier=win-x64) would make it look for a Mono runtime pack for that RID
+      for the browser build, and .NET 11 has none for Windows (NU1102), so leave the browser out of such builds.
+    -->
+    <TargetFrameworks Condition="'$(RuntimeIdentifier)' == '' or '$(RuntimeIdentifier)' == 'browser-wasm'">$(TargetFrameworks);net11.0-browser</TargetFrameworks>
     <TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
     <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
 
