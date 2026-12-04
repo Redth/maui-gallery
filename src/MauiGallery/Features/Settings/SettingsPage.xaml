@@ -1,8 +1,6 @@
 <ContentPage x:Class="MauiGallery.Features.Settings.SettingsPage"
              x:DataType="SettingsViewModel"
              Title="Settings"
-             xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
-             ios:Page.LargeTitleDisplay="Always"
              Style="{StaticResource PageChrome}">
     <ContentPage.Resources>
         <Style x:Key="SettingRow" TargetType="Grid">
@@ -13,6 +11,8 @@
     </ContentPage.Resources>
     <ScrollView Style="{StaticResource PageScroll}">
         <VerticalStackLayout Style="{StaticResource PageContent}" MaximumWidthRequest="760">
+            <Label Text="Settings" Style="{StaticResource TextTitle1}" />
+
             <VerticalStackLayout Spacing="12">
                 <SectionHeader Title="Appearance" />
                 <Border Style="{StaticResource Card}" Padding="20,16">
