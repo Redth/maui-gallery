@@ -6,6 +6,7 @@ namespace MauiGallery.DesignSystem.Layouts;
 /// Lays children out in equal-width columns. The column count follows the available width, so tiles reflow
 /// from one column on a phone to several on a desktop without any breakpoint code in the page.
 /// </summary>
+// TODO(maui-gap): no stock uniform grid whose column count follows its own width; see docs/maui-gaps.md.
 public sealed class AdaptiveGrid : Layout
 {
     public static readonly BindableProperty MinItemWidthProperty =

@@ -50,6 +50,7 @@
                                    Text="{Binding Notice, Source={x:Reference Self}}"
                                    Style="{StaticResource TextBody}"
                                    FontSize="14"
+                                   LineHeight="1"
                                    AutomationId="example-notice" />
                         </Grid>
                     </Border>
@@ -154,13 +155,16 @@
                           BackgroundColor="{DynamicResource ColorSurfaceAlt}"
                           IsVisible="{Binding Output, Source={x:Reference Self}, Converter={StaticResource IsNotNullOrEmpty}}">
                         <BoxView Grid.ColumnSpan="2" Style="{StaticResource Divider}" VerticalOptions="Start" Margin="-20,-10,-20,0" />
+                        <!-- Start, not centred: long output wraps, and the icon belongs with its first line. -->
                         <Label Style="{StaticResource TextIcon}"
                                FontSize="{StaticResource IconSizeSmall}"
                                TextColor="{DynamicResource ColorAccentText}"
-                               Text="{x:Static FluentIconsRegular.Flash24}" />
+                               Text="{x:Static FluentIconsRegular.Flash24}"
+                               VerticalOptions="Start" />
                         <Label Grid.Column="1"
                                Text="{Binding Output, Source={x:Reference Self}}"
                                Style="{StaticResource TextCode}"
+                               LineHeight="1"
                                TextColor="{DynamicResource ColorTextSecondary}"
                                VerticalTextAlignment="Center"
                                AutomationId="example-output" />

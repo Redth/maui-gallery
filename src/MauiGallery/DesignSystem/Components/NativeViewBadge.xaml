@@ -1,31 +1,42 @@
 <ContentView x:Class="MauiGallery.DesignSystem.Components.NativeViewBadge"
              x:Name="Self"
              x:DataType="NativeViewBadge">
+    <!-- 32 tall, like the Default/Styled and LTR pills next to it in a stage toolbar. -->
     <Border x:Name="Pill"
-            Padding="10,5"
+            Padding="10,0"
+            MinimumHeightRequest="32"
             StrokeShape="{StaticResource ShapePill}"
             Stroke="{DynamicResource BrushOutline}"
             BackgroundColor="{DynamicResource ColorSurface}"
             IsVisible="False"
             AutomationId="native-view-badge">
-        <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="6">
+        <!--
+            One label with two spans, not two labels: text in different fonts and sizes only shares a baseline when
+            it's laid out as one line. Two labels centred separately put the framework name lower than the type name.
+        -->
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
             <Label Style="{StaticResource TextIcon}"
                    FontSize="{StaticResource IconSizeSmall}"
                    TextColor="{DynamicResource ColorAccentText}"
                    Text="{x:Static FluentIconsRegular.DeveloperBoard24}" />
-            <Label x:Name="TypeNameLabel"
-                   Grid.Column="1"
-                   FontFamily="{StaticResource FontCode}"
-                   FontSize="12"
+            <Label Grid.Column="1"
                    VerticalTextAlignment="Center"
-                   TextColor="{DynamicResource ColorTextPrimary}" />
-            <Label x:Name="NamespaceLabel"
-                   Grid.Column="2"
-                   Style="{StaticResource TextCaption}"
                    LineBreakMode="TailTruncation"
-                   FontSize="11"
-                   VerticalTextAlignment="Center"
-                   TextColor="{DynamicResource ColorTextTertiary}" />
+                   MaxLines="1">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span x:Name="TypeNameSpan"
+                              FontFamily="{StaticResource FontCode}"
+                              FontSize="12"
+                              TextColor="{DynamicResource ColorTextPrimary}" />
+                        <Span Text="  " FontSize="11" />
+                        <Span x:Name="NamespaceSpan"
+                              FontFamily="{StaticResource FontRegular}"
+                              FontSize="11"
+                              TextColor="{DynamicResource ColorTextTertiary}" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
         </Grid>
     </Border>
 </ContentView>

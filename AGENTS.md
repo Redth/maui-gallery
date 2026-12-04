@@ -25,7 +25,7 @@ so code quality and visual polish both matter.
 | `src/MauiGallery.Core` | Platform-agnostic logic (catalog model, search, snippet templates, syntax highlighting). No MAUI dependency. |
 | `tests/MauiGallery.Core.Tests` | xUnit v3 tests for `MauiGallery.Core` (Microsoft.Testing.Platform). |
 | `.github/skills` | Agent skills from [dotnet/maui-labs](https://github.com/dotnet/maui-labs) (installed with `maui ai init`) and the repo's own `add-gallery-sample`. |
-| `docs/` | Design system, agent setup, privacy policy. |
+| `docs/` | Design system, .NET MAUI gaps, agent setup, privacy policy. |
 | `.maui/ai-assets.json` | Provenance of installed agent assets. Refresh with `maui ai update`. |
 
 ## Build, test, run
@@ -103,8 +103,18 @@ Known quirks:
 
 ## Architecture rules
 
-- **Branded chrome, native stage.** The design system styles the chrome only, through keyed styles and custom
-  components. Never add implicit (un-keyed) styles for core controls: samples must render with platform defaults.
+- **Stock .NET MAUI first.** The gallery shows what .NET MAUI does out of the box, so the chrome is built from stock
+  controls, layouts, styles, visual states and triggers, composed in XAML. Custom code (a `Layout` subclass, a handler
+  or handler-mapper customization, `PlatformView` access, or an attached property or behavior that makes up for a
+  missing API; see [docs/maui-gaps.md](docs/maui-gaps.md)) is the last resort, and this rule takes precedence over
+  skills that suggest handlers or platform code for chrome. If stock .NET MAUI really can't do something, don't write
+  the custom code yet: flag it in the pull request description (or ask) with what you tried and why it falls short,
+  so the maintainers can decide to improve .NET MAUI, build something custom for now, or both. Custom code that stays gets a `TODO(maui-gap):` comment and a row in
+  [docs/maui-gaps.md](docs/maui-gaps.md). Samples that teach custom code (Custom layout, handler customization,
+  native views) are exempt.
+- **Branded chrome, native stage.** The design system styles the chrome only, through keyed styles and components
+  composed from stock controls. Never add implicit (un-keyed) styles for core controls: samples must render with
+  platform defaults.
 - MVVM with `CommunityToolkit.Mvvm` source generators. Pages and view models are resolved through DI in
   `MauiProgram.cs`. No service locators, no `BuildServiceProvider()`.
 - Every XAML file sets `x:DataType`; bindings are compiled (`MauiStrictXamlCompilation` is on).

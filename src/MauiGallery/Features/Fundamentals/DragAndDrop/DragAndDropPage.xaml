@@ -118,7 +118,7 @@
                         <Label Text="AllowDrop" Style="{StaticResource OptionLabel}" />
                         <Switch x:Name="BasketAllowDrop" IsToggled="True" AutomationId="option-basket-allow-drop" />
                         <Button Text="Empty the basket"
-                                HorizontalOptions="Start"
+                                Style="{StaticResource OptionButton}"
                                 Clicked="OnBasketEmptyClicked"
                                 AutomationId="option-basket-empty" />
                     </VerticalStackLayout>

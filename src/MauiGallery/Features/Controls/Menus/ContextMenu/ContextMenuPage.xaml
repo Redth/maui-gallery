@@ -137,8 +137,8 @@
                 </VerticalStackLayout>
                 <ControlExample.Options>
                     <Button x:Name="ListRestore"
+                            Style="{StaticResource OptionButton}"
                             Text="Restore files"
-                            HorizontalOptions="Start"
                             AutomationId="option-list-restore" />
                 </ControlExample.Options>
             </ControlExample>

@@ -67,7 +67,7 @@
                        TextColor="{DynamicResource ColorWarning}"
                        VerticalOptions="Start" />
                 <VerticalStackLayout Grid.Column="1" Spacing="4">
-                    <Label Text="{Binding PlatformNote.Title}" Style="{StaticResource TextBodyStrong}" />
+                    <Label Text="{Binding PlatformNote.Title}" Style="{StaticResource TextBodyStrong}" LineHeight="1" />
                     <Label Text="{Binding PlatformNote.Message}" Style="{StaticResource TextBodySecondary}" />
                 </VerticalStackLayout>
             </Grid>
@@ -75,57 +75,60 @@
 
         <!-- Wide: every platform. Narrow: this platform's native type, with the others behind a disclosure. -->
         <VerticalStackLayout IsVisible="{HasNativeMappings}">
-            <FlexLayout x:Name="AllMappings"
-                        Wrap="Wrap"
-                        BindableLayout.ItemsSource="{NativeMappings}">
+            <FlexLayout x:Name="AllMappings" Style="{StaticResource WrapRow}" BindableLayout.ItemsSource="{NativeMappings}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="NativeMappingDisplay">
-                        <Chip Text="{Text}" Margin="0,0,8,8" />
+                        <Chip Text="{Text}" Margin="{StaticResource WrapItemMargin}" />
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
             </FlexLayout>
-            <FlexLayout x:Name="CompactMappings" Wrap="Wrap" AlignItems="Center" IsVisible="False">
-                <Chip x:Name="CurrentMapping" Margin="0,0,8,8" />
+            <FlexLayout x:Name="CompactMappings" Style="{StaticResource WrapRow}" IsVisible="False">
+                <Chip x:Name="CurrentMapping" Margin="{StaticResource WrapItemMargin}" />
                 <Button x:Name="AllPlatformsButton"
                         Style="{StaticResource LinkButton}"
                         FontSize="13"
                         Padding="4,2"
                         MinimumHeightRequest="{OnIdiom Phone=44, Default=28}"
-                        Margin="0,0,0,8"
                         Clicked="OnAllPlatformsClicked"
+                        Margin="{StaticResource WrapItemMargin}"
                         AutomationId="page-all-platforms" />
             </FlexLayout>
         </VerticalStackLayout>
 
-        <FlexLayout Wrap="Wrap" Margin="0,4,0,0">
+        <!-- Tertiary links at their own size, not a toolbar. Short labels keep all three on one row at phone widths;
+             screen readers get the full names. -->
+        <FlexLayout Style="{StaticResource WrapRow}" Margin="-4,0,-4,-4">
             <Button Text="Docs"
+                    SemanticProperties.Description="Documentation"
                     Style="{StaticResource HeaderLinkButton}"
+                    Margin="{StaticResource WrapItemMargin}"
                     Command="{Binding OpenLinkCommand}"
                     CommandParameter="{Binding Item.DocsUrl}"
                     IsVisible="{Item.DocsUrl != null}"
-                    Margin="0,0,8,8"
                     AutomationId="page-docs">
                 <Button.ImageSource>
                     <FontImageSource FontFamily="{x:Static FluentIconsRegular.FontFamily}" Glyph="{x:Static FluentIconsRegular.BookOpen24}" Color="{DynamicResource ColorTextPrimary}" Size="16" />
                 </Button.ImageSource>
             </Button>
-            <Button Text="API reference"
+            <Button Text="API"
+                    SemanticProperties.Description="API reference"
                     Style="{StaticResource HeaderLinkButton}"
+                    Margin="{StaticResource WrapItemMargin}"
                     Command="{Binding OpenLinkCommand}"
                     CommandParameter="{Binding Item.ApiUrl}"
                     IsVisible="{Item.ApiUrl != null}"
-                    Margin="0,0,8,8"
                     AutomationId="page-api">
                 <Button.ImageSource>
                     <FontImageSource FontFamily="{x:Static FluentIconsRegular.FontFamily}" Glyph="{x:Static FluentIconsRegular.Code24}" Color="{DynamicResource ColorTextPrimary}" Size="16" />
                 </Button.ImageSource>
             </Button>
-            <Button Text="Sample source"
+            <Button Text="Source"
+                    SemanticProperties.Description="Sample source on GitHub"
                     Style="{StaticResource HeaderLinkButton}"
+                    Margin="{StaticResource WrapItemMargin}"
                     Command="{Binding OpenLinkCommand}"
                     CommandParameter="{Binding Item.SourceUrl}"
                     IsVisible="{Item.SourceUrl != null}"
-                    Margin="0,0,8,8"
                     AutomationId="page-source">
                 <Button.ImageSource>
                     <FontImageSource FontFamily="{x:Static FluentIconsRegular.FontFamily}" Glyph="{x:Static FluentIconsRegular.Open24}" Color="{DynamicResource ColorTextPrimary}" Size="16" />

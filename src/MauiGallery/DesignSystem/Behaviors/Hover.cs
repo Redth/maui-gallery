@@ -10,6 +10,7 @@ namespace MauiGallery.DesignSystem.Behaviors;
 /// local value because <see cref="BindableObject.ClearValue(BindableProperty)"/> only removes local values: a value
 /// set with <c>SetDynamicResource</c> would stay after the pointer leaves.
 /// </remarks>
+// TODO(maui-bug): visual states in a Style keep the first value of a DynamicResource setter, so they miss theme switches.
 public static class Hover
 {
     public static readonly BindableProperty BackgroundProperty =

@@ -33,8 +33,8 @@
                         <Label Text="Title" Style="{StaticResource OptionLabel}" />
                         <Entry x:Name="BasicTitle" Text="Choose a size" AutomationId="option-basic-title" />
                         <Button Text="Clear selection"
+                                Style="{StaticResource OptionButton}"
                                 Clicked="OnBasicClearClicked"
-                                HorizontalOptions="Start"
                                 AutomationId="option-basic-clear" />
                     </VerticalStackLayout>
                 </ControlExample.Options>

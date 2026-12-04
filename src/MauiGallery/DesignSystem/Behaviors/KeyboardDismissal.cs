@@ -9,6 +9,7 @@ namespace MauiGallery.DesignSystem.Behaviors;
 /// box would leave people stuck on the page. Android and the desktops don't need this: Android has the system back
 /// gesture to close the keyboard, and the desktops use a hardware keyboard.
 /// </remarks>
+// TODO(maui-gap): scrolling views have no keyboard-dismiss mode; see docs/maui-gaps.md.
 public static partial class KeyboardDismissal
 {
     public static readonly BindableProperty OnScrollProperty =

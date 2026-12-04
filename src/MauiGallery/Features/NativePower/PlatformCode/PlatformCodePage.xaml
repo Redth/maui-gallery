@@ -55,7 +55,7 @@
                     </VerticalStackLayout>
                 </HorizontalStackLayout>
                 <ControlExample.Options>
-                    <Button Text="Read again" Clicked="OnReadAccentClicked" HorizontalOptions="Start" AutomationId="option-platform-accent-read" />
+                    <Button Style="{StaticResource OptionButton}" Text="Read again" Clicked="OnReadAccentClicked" AutomationId="option-platform-accent-read" />
                 </ControlExample.Options>
             </ControlExample>
 
@@ -79,7 +79,7 @@
                     <Label x:Name="OsThermal" Grid.Row="1" Grid.Column="1" FontSize="13" AutomationId="sample-platform-os-thermal" />
                 </Grid>
                 <ControlExample.Options>
-                    <Button Text="Refresh" Clicked="OnRefreshOsInfoClicked" HorizontalOptions="Start" AutomationId="option-platform-os-refresh" />
+                    <Button Style="{StaticResource OptionButton}" Text="Refresh" Clicked="OnRefreshOsInfoClicked" AutomationId="option-platform-os-refresh" />
                 </ControlExample.Options>
             </ControlExample>
 

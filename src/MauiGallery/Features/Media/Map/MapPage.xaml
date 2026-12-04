@@ -189,7 +189,7 @@
                             <Switch x:Name="PinsHideInfo" Grid.Column="1" AutomationId="option-map-hide-info" />
                         </Grid>
                         <Button Text="Remove dropped pins"
-                                Style="{StaticResource SecondaryButton}"
+                                Style="{StaticResource OptionButton}"
                                 Clicked="OnClearPinsClicked"
                                 AutomationId="option-map-clear-pins" />
                     </VerticalStackLayout>

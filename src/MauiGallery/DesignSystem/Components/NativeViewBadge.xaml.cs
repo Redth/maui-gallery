@@ -74,8 +74,8 @@ public partial class NativeViewBadge : ContentView
         if (platformView is Microsoft.Maui.Platform.Web.WebElement element)
         {
             var tag = DomInfo.Tag(element);
-            TypeNameLabel.Text = tag;
-            NamespaceLabel.Text = "HTML";
+            TypeNameSpan.Text = tag;
+            NamespaceSpan.Text = "HTML";
             Pill.IsVisible = true;
             var domDescription = $"Rendered natively as an HTML {tag} element ({DomInfo.InterfaceChain(element)[0]})";
             ToolTipProperties.SetText(Pill, domDescription);
@@ -86,8 +86,8 @@ public partial class NativeViewBadge : ContentView
 
         var actualType = platformView.GetType();
         var platformType = PlatformTypeOf(actualType);
-        TypeNameLabel.Text = platformType.Name;
-        NamespaceLabel.Text = FrameworkName(platformType.Namespace);
+        TypeNameSpan.Text = platformType.Name;
+        NamespaceSpan.Text = FrameworkName(platformType.Namespace);
         Pill.IsVisible = true;
 
         var description = actualType == platformType

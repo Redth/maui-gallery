@@ -15,6 +15,7 @@ namespace MauiGallery.DesignSystem.Components;
 /// </DeferredView>
 /// ]]></code>
 /// </example>
+// TODO(maui-gap): .NET MAUI has no deferred loading like WinUI's x:Load; see docs/maui-gaps.md.
 [ContentProperty(nameof(ContentTemplate))]
 public sealed class DeferredView : ContentView
 {

@@ -61,6 +61,7 @@
                                 BackgroundColor="{DynamicResource ColorAccentSubtle}">
                             <Label x:Name="SizeClassReadout"
                                    Style="{StaticResource TextCaptionStrong}"
+                                   LineHeight="1"
                                    TextColor="{DynamicResource ColorAccentText}"
                                    AutomationId="responsive-size-class" />
                         </Border>
